@@ -60,7 +60,11 @@
     button.disabled = true;
     button.textContent = t('Wysyłanie…');
     var languageToggle = document.getElementById('language-toggle');
-    languageToggle.disabled = true;
+    if (languageToggle) {
+      languageToggle.disabled = true;
+      languageToggle.setAttribute('aria-disabled', 'true');
+      if (languageToggle.style) languageToggle.style.pointerEvents = 'none';
+    }
     status.textContent = '';
     status.removeAttribute('data-state');
     track('form_submit_attempt', { form_id: 'cross_media' });
@@ -81,7 +85,11 @@
     } finally {
       window.clearTimeout(timeout);
       button.disabled = false;
-      languageToggle.disabled = false;
+      if (languageToggle) {
+        languageToggle.disabled = false;
+        languageToggle.removeAttribute('aria-disabled');
+        if (languageToggle.style) languageToggle.style.pointerEvents = '';
+      }
       button.innerHTML = buttonText;
       status.focus({ preventScroll: true });
     }

@@ -134,11 +134,19 @@
     if (!link) return;
 
     var href = link.getAttribute('href') || '';
+    var explicitLocation = link.getAttribute('data-cta-location') ||
+      (link.closest('[data-cta-location]') ? link.closest('[data-cta-location]').getAttribute('data-cta-location') : null) ||
+      (link.closest('[data-conversion-cta]') ? link.closest('[data-conversion-cta]').getAttribute('data-conversion-cta') : null);
     var section = link.closest('section');
-    var context = section && section.id ? section.id : 'site';
+    var context = explicitLocation || (section && section.id ? section.id : 'site');
 
-    if (href === '#kontakt') {
+    if (href === '#kontakt' || href.endsWith('#kontakt')) {
       window.innovaTrack('cta_click', { cta_target: 'contact', cta_location: context });
+      return;
+    }
+
+    if (link.getAttribute('data-cta') === 'nav_cross_media' || link.getAttribute('data-cta') === 'mobile_nav_cross_media' || href === './cross-media/' || href === '/cross-media/') {
+      window.innovaTrack('cta_click', { cta_target: 'cross_media', cta_location: context });
       return;
     }
 

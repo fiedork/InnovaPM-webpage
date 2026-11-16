@@ -1,7 +1,10 @@
 /* A sticky intro is useful only alongside the process cards, with enough vertical room. */
+.skip-link{position:fixed;top:12px;left:12px;z-index:99999;transform:translateY(-180%);background:#fff;color:#0284c7;padding:12px 18px;font-weight:700;border:2px solid #0284c7;border-radius:8px;box-shadow:0 10px 25px rgba(15,23,42,0.18);transition:transform .2s ease;text-decoration:none;font-family:Inter,system-ui,sans-serif;font-size:14px}
+.skip-link:focus{transform:none;outline:3px solid #38bdf8}
 @media (max-width:1023px), (max-height:899px) {
   .advisory-page #proces .sticky{position:static;top:auto}
 }
+:root{color-scheme:light}
 .advisory-page{scroll-padding-top:96px}
 .advisory-page section[id]{scroll-margin-top:96px}
 /* Contain the horizontal entrance animation without creating a sticky scroll container. */

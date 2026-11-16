@@ -33,6 +33,33 @@ assert.equal(
   'https://www.googletagmanager.com/gtag/js?id=G-MVWSMYMWL1',
 );
 assert.ok(production.listeners.click, 'production must register contact link tracking');
+
+const mockCtaLink = {
+  getAttribute: (name) => {
+    if (name === 'href') return '#kontakt';
+    if (name === 'data-cta-location') return 'wdrozenia';
+    return null;
+  },
+  closest: (sel) => (sel === 'a[href]' ? mockCtaLink : null),
+};
+production.listeners.click({ target: mockCtaLink });
+const ctaEvent = production.window.dataLayer.at(-1);
+assert.equal(ctaEvent[1], 'cta_click', 'CTA click must dispatch cta_click event');
+assert.equal(ctaEvent[2].cta_location, 'wdrozenia', 'CTA click must retain explicit data-cta-location');
+assert.equal(ctaEvent[2].cta_target, 'contact', 'CTA click must set cta_target');
+
+const mockCrossMediaLink = {
+  getAttribute: (name) => {
+    if (name === 'href') return './cross-media/';
+    if (name === 'data-cta') return 'nav_cross_media';
+    return null;
+  },
+  closest: (sel) => (sel === 'a[href]' ? mockCrossMediaLink : null),
+};
+production.listeners.click({ target: mockCrossMediaLink });
+const crossMediaEvent = production.window.dataLayer.at(-1);
+assert.equal(crossMediaEvent[1], 'cta_click', 'Cross-media transition must dispatch cta_click');
+assert.equal(crossMediaEvent[2].cta_target, 'cross_media', 'Cross-media transition must set cta_target to cross_media');
 assert.ok(
   production.window.dataLayer.some((entry) => entry[0] === 'consent' && entry[1] === 'default'),
   'production must set default consent',

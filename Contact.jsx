@@ -28,6 +28,7 @@ const Contact = () => {
     rodo: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [rodoError, setRodoError] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -36,18 +37,22 @@ const Contact = () => {
 
   const handleCheckboxChange = (checked) => {
     setFormData(prev => ({ ...prev, rodo: checked }));
+    if (checked) setRodoError(false);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.rodo) {
+      setRodoError(true);
       toast({
         variant: 'destructive',
         title: 'Błąd walidacji',
         description: 'Zgoda na przetwarzanie danych jest wymagana.',
       });
+      document.getElementById('rodo')?.focus();
       return;
     }
+    setRodoError(false);
 
     setIsSubmitting(true);
 
@@ -205,19 +210,29 @@ const Contact = () => {
               </div>
 
               {/* RODO */}
-              <div className="flex items-start space-x-3">
-                <Checkbox
-                  id="rodo"
-                  checked={formData.rodo}
-                  onCheckedChange={handleCheckboxChange}
-                  disabled={isSubmitting}
-                />
-                <Label htmlFor="rodo" className="text-sm text-slate-500 font-normal leading-relaxed">
-                  {t('contact.rodo_label')}{' '}
-                  <a href="/polityka-prywatnosci/" target="_blank" rel="noreferrer" className="text-sky-600 underline hover:text-sky-700 font-semibold">
-                    {t('contact.privacy_policy_link') || 'Polityka prywatności'}
-                  </a>
-                </Label>
+              <div className="space-y-1">
+                <div className="flex items-start space-x-3">
+                  <Checkbox
+                    id="rodo"
+                    checked={formData.rodo}
+                    onCheckedChange={handleCheckboxChange}
+                    disabled={isSubmitting}
+                    required
+                    aria-invalid={rodoError}
+                    aria-describedby={rodoError ? "rodo-error" : undefined}
+                  />
+                  <Label htmlFor="rodo" className="text-sm text-slate-500 font-normal leading-relaxed">
+                    {t('contact.rodo_label')}{' '}
+                    <a href="/polityka-prywatnosci/" target="_blank" rel="noreferrer" className="text-sky-600 underline hover:text-sky-700 font-semibold">
+                      {t('contact.privacy_policy_link') || 'Polityka prywatności'}
+                    </a>
+                  </Label>
+                </div>
+                {rodoError && (
+                  <p id="rodo-error" className="text-xs text-red-500 pl-7 font-medium" role="alert">
+                    Zgoda na przetwarzanie danych jest wymagana.
+                  </p>
+                )}
               </div>
 
               {/* NOWY submit button */}

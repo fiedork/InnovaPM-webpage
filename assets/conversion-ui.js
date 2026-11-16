@@ -44,6 +44,7 @@
     var block = document.createElement('aside');
     block.className = 'conversion-cta';
     block.setAttribute('data-conversion-cta', config.id);
+    block.setAttribute('data-cta-location', config.id);
 
     var content = document.createElement('div');
     content.className = 'conversion-cta__content';
@@ -61,6 +62,7 @@
     link.className = 'conversion-cta__link';
     link.href = '#kontakt';
     link.setAttribute('data-cta-link', '');
+    link.setAttribute('data-cta-location', config.id);
 
     content.append(copy, link);
     block.append(content);
