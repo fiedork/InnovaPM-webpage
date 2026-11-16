@@ -26,6 +26,7 @@ const Contact = () => {
     phone: '',
     challenge: '',
     rodo: false,
+    _gotcha: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [rodoError, setRodoError] = useState(false);
@@ -61,6 +62,7 @@ const Contact = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          _gotcha:          formData._gotcha,
           Imię_i_nazwisko:  formData.name,
           Firma:            formData.company,
           Email:            formData.email,
@@ -84,7 +86,7 @@ const Contact = () => {
           title: 'Wiadomość wysłana!',
           description: 'Dziękujemy za zapytanie. Odezwiemy się w ciągu 24 godzin.',
         });
-        setFormData({ name: '', company: '', email: '', phone: '', challenge: '', rodo: false });
+        setFormData({ name: '', company: '', email: '', phone: '', challenge: '', rodo: false, _gotcha: '' });
       } else {
         throw new Error('Błąd wysyłki');
       }
@@ -126,6 +128,17 @@ const Contact = () => {
             className="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-lg text-left shadow-2xl"
           >
             <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Honeypot field for bot/spam protection */}
+              <input
+                type="text"
+                name="_gotcha"
+                value={formData._gotcha}
+                onChange={handleInputChange}
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
 
               {/* Row 1: Imię (wymagane) + E-mail (wymagane) */}
               <div className="grid sm:grid-cols-2 gap-5">
