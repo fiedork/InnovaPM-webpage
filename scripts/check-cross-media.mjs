@@ -5,28 +5,43 @@ import vm from 'node:vm';
 
 const root = resolve(import.meta.dirname, '..');
 const html = readFileSync(resolve(root, 'cross-media/index.html'), 'utf8');
+const enHtml = readFileSync(resolve(root, 'cross-media/en/index.html'), 'utf8');
 const source = readFileSync(resolve(root, 'cross-media/cross-media.js'), 'utf8');
+const translationsSource = readFileSync(resolve(root, 'cross-media/translations.js'), 'utf8');
 const stylesheet = readFileSync(resolve(root, 'cross-media/cross-media.css'), 'utf8');
 for (const [, selector] of stylesheet.matchAll(/(?:^|[{}])([^{}]*\bnav\b[^{}]*)\{/g)) {
   assert.ok(selector.trim().startsWith('.site-header nav'), `Header navigation CSS must not affect footer: ${selector}`);
 }
-const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
-assert.equal(new Set(ids).size, ids.length, 'IDs must be unique');
-assert.equal((html.match(/<h1\b/g) || []).length, 1);
-for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-  if (value.startsWith('#')) assert.ok(ids.includes(value.slice(1)), `Missing anchor ${value}`);
-  else if (!/^(https?:|mailto:|tel:)/.test(value)) {
-    assert.ok(existsSync(resolve(root, 'cross-media', value.split(/[?#]/)[0])), `Missing asset ${value}`);
+for (const [page, locale, baseDir] of [
+  [html, 'pl', resolve(root, 'cross-media')],
+  [enHtml, 'en', resolve(root, 'cross-media/en')],
+]) {
+  const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length, `${locale} IDs must be unique`);
+  assert.equal((page.match(/<h1\b/g) || []).length, 1, `${locale} must have exactly one h1`);
+  for (const [, value] of page.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (value.startsWith('#')) assert.ok(ids.includes(value.slice(1)), `${locale} missing anchor ${value}`);
+    else if (!/^(https?:|mailto:|tel:)/.test(value)) {
+      assert.ok(existsSync(resolve(baseDir, value.split(/[?#]/)[0])), `${locale} missing asset ${value}`);
+    }
   }
+  assert.equal((page.match(/class="channel-card"/g) || []).length, 6, `${locale} must keep 6 channel cards`);
+  assert.equal(new Set([...page.matchAll(/(?:\.\.?\/)logos\/([^" ]+)/g)].map(m => m[1])).size, 7, `${locale} must include all 7 logos`);
+  assert.ok(page.includes('https://www.grupazpr.pl/#kontakt'), `${locale} must preserve Grupa ZPR Media official contact`);
+  assert.equal((page.match(/class="brand-owner-note"/g) || []).length, 1, `${locale} must preserve brand-owner-note`);
+  assert.ok(page.includes('<table class="comparison-table">'), `${locale} must render comparison table`);
+  assert.equal((page.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) || []).length, 5, `${locale} comparison table must have 5 rows`);
 }
 assert.ok(html.includes('https://innova.pm/cross-media/'));
 assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
 assert.ok(html.includes('name="robots" content="index,follow,max-image-preview:large"'));
 const polishUrl = 'https://innova.pm/cross-media/';
 const englishUrl = `${polishUrl}en/`;
+const expectedFaqCount = 10;
+const faqByLocale = {};
 for (const [page, locale, url] of [
   [html, 'pl', polishUrl],
-  [readFileSync(resolve(root, 'cross-media/en/index.html'), 'utf8'), 'en', englishUrl],
+  [enHtml, 'en', englishUrl],
 ]) {
   assert.deepEqual(Object.fromEntries([...page.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)]
     .map(([, language, href]) => [language, href])), { pl: polishUrl, en: englishUrl, 'x-default': polishUrl });
@@ -42,14 +57,29 @@ for (const [page, locale, url] of [
 
   const faq = graph.find(node => node['@type'] === 'FAQPage').mainEntity;
   const visibleFaq = [...page.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)];
-  assert.equal(visibleFaq.length, 8, `${locale} must render all eight campaign answers in HTML`);
+  assert.equal(faq.length, expectedFaqCount, `${locale} JSON-LD FAQPage must include ${expectedFaqCount} items`);
+  assert.equal(visibleFaq.length, faq.length, `${locale} visible FAQ count must match JSON-LD FAQPage count (${faq.length})`);
   assert.deepEqual(visibleFaq.map(([, question, answer]) => [question, answer]),
     faq.map(item => [item.name, item.acceptedAnswer.text]), `${locale} FAQ metadata must match visible copy`);
+  faqByLocale[locale] = faq;
 }
+assert.equal(faqByLocale.pl.length, faqByLocale.en.length, 'PL and EN FAQ counts must match');
+const translationsSandbox = { window: {} };
+vm.runInNewContext(translationsSource, translationsSandbox);
+const enDictionary = translationsSandbox.window.crossMediaEnglish;
+assert.ok(enDictionary && typeof enDictionary === 'object', 'translations.js must define window.crossMediaEnglish');
+for (let i = 0; i < faqByLocale.pl.length; i++) {
+  assert.equal(enDictionary[faqByLocale.pl[i].name], faqByLocale.en[i].name, `translations.js missing/mismatched FAQ question #${i + 1}`);
+  assert.equal(enDictionary[faqByLocale.pl[i].acceptedAnswer.text], faqByLocale.en[i].acceptedAnswer.text, `translations.js missing/mismatched FAQ answer #${i + 1}`);
+}
+assert.ok(enHtml.includes('<title>Advertise in Poland:'), 'EN title must target international advertisers in Poland');
+assert.ok(enHtml.includes('independent advisor'), 'EN hero must clarify independent advisor positioning');
+const plComparisonCells = [...html.match(/<table class="comparison-table">[\s\S]*?<\/table>/)[0].matchAll(/<t[hd][^>]*>([^<]+)<\/t[hd]>/g)].map(m => m[1]);
+const enComparisonCells = [...enHtml.match(/<table class="comparison-table">[\s\S]*?<\/table>/)[0].matchAll(/<t[hd][^>]*>([^<]+)<\/t[hd]>/g)].map(m => m[1].replace(/&amp;/g, '&'));
+assert.equal(plComparisonCells.length, 18, 'Comparison table must have 3 header cells + 5*3 body cells');
+assert.deepEqual(plComparisonCells.map(text => enDictionary[text]), enComparisonCells, 'Comparison table PL->EN translations must stay synchronized');
 assert.equal((html.match(/src="\.\.\/assets\/analytics\.js(?:\?v=\d+)?"/g) || []).length, 1);
 assert.ok(readFileSync(resolve(root, 'sitemap.xml'), 'utf8').includes('https://innova.pm/cross-media/'));
-assert.equal((html.match(/class="channel-card"/g) || []).length, 6);
-assert.equal(new Set([...html.matchAll(/\.\/logos\/([^" ]+)/g)].map(m => m[1])).size, 7);
 assert.ok(!html.includes('Jeden cel. Dobrany zestaw kanałów.'));
 assert.ok(!html.includes('Marki i znaki należą do ich właścicieli.'));
 assert.ok(html.includes('Prawa do marek i znaków przysługują właściwym spółkom z Grupy ZPR Media.'));
@@ -132,4 +162,4 @@ for (const [, params] of success.events) {
   assert.equal(params.service_line, 'zpr_cross_media');
   assert.ok(!['name', 'email', 'phone', 'company', 'campaign_area'].some(key => key in params), 'No contact data in analytics');
 }
-console.log('Cross-media checks passed: assets, anchors, 7 logos, 6 channels, success, HTTP/network/timeout errors, validation, duplicate guard, blocked storage, analytics privacy. No requests sent.');
+console.log(`Cross-media checks passed: assets, anchors, 7 logos, 6 channels, comparison table, ${expectedFaqCount} PL/EN FAQs, translations sync, success, HTTP/network/timeout errors, validation, duplicate guard, blocked storage, analytics privacy. No requests sent.`);
