@@ -7,10 +7,9 @@ const required = [
   'index.html',
   'robots.txt',
   'sitemap.xml',
-  'assets/index-cfc00eb1.js',
+  'assets/home.js',
   'assets/index-445a0a2a.css',
   'assets/analytics.js',
-  'assets/conversion-ui.js',
   'assets/conversion-ui.css',
   'assets/card-system.css',
   'assets/card-images/audience-strategy.webp',
@@ -45,15 +44,15 @@ for (const pattern of [
   /<meta\s+name="twitter:card"/,
   /<script\s+type="application\/ld\+json">/,
   /<script\s+src="\.\/assets\/analytics\.js(?:\?v=\d+)?"><\/script>/,
-  /<script\s+src="\.\/assets\/conversion-ui\.js"><\/script>/,
-  /<link\s+rel="stylesheet"\s+href="\.\/assets\/conversion-ui\.css"/,
+  /<script\s+src="\.\/assets\/home\.js"><\/script>/,
+  /<link\s+rel="stylesheet"\s+href="\.\/assets\/conversion-ui\.css(?:\?v=\d+)?"/,
   /<link\s+rel="stylesheet"\s+href="\.\/assets\/card-system\.css\?v=\d+"/,
 ]) {
   if (!pattern.test(html)) errors.push(`missing index requirement: ${pattern}`);
 }
 
 const analytics = readFileSync(resolve(root, 'assets/analytics.js'), 'utf8');
-const bundle = readFileSync(resolve(root, 'assets/index-cfc00eb1.js'), 'utf8');
+const homeScript = readFileSync(resolve(root, 'assets/home.js'), 'utf8');
 const cardSystem = readFileSync(resolve(root, 'assets/card-system.css'), 'utf8');
 for (const pattern of [
   /#dla-kogo/,
@@ -84,13 +83,13 @@ for (const pattern of [
   /ad_user_data: 'denied'/,
   /ad_personalization: 'denied'/,
 ]) {
-  if (!pattern.test(analytics) && !pattern.test(bundle)) {
+  if (!pattern.test(analytics) && !pattern.test(homeScript)) {
     errors.push(`missing analytics requirement: ${pattern}`);
   }
 }
 
-if (bundle.includes('form_submit')) {
-  errors.push('legacy form_submit event remains in the production bundle');
+if (/index-cfc00eb1\.js/.test(html)) {
+  errors.push('index.html must not mount the previous client-rendered page');
 }
 
 for (const pattern of [
@@ -102,6 +101,20 @@ for (const pattern of [
 }
 if ((html.match(/<h1\b/g) || []).length !== 1) {
   errors.push('index.html must expose exactly one static h1 for crawlers');
+}
+const main = html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, '')
+  .match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
+for (const value of ['id="uslugi"', 'id="proces"', 'id="wdrozenia"', 'id="o-mnie"', 'id="faq"', 'id="kontakt"',
+  'mailto:krzysztof@innova.pm', 'tel:+48608103902']) {
+  if (!main.includes(value)) errors.push(`missing static home content: ${value}`);
+}
+const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+const homeGraph = graphs.length === 1 ? JSON.parse(graphs[0][1])['@graph'] : [];
+for (const [type, fragment] of [['Organization', 'organization'], ['Person', 'krzysztof-fiedorowicz'], ['WebSite', 'website'], ['WebPage', 'webpage']]) {
+  const nodes = homeGraph.filter(node => node['@type'] === type);
+  if (nodes.length !== 1 || nodes[0]['@id'] !== `https://innova.pm/#${fragment}`) {
+    errors.push(`index.html must have one ${type} node with a stable ID`);
+  }
 }
 if (html.includes('innova_cookie_consent_v2')) {
   errors.push('index.html must not duplicate the consent-banner logic owned by analytics.js');
@@ -142,22 +155,21 @@ for (const page of ['index.html', '404.html', 'polityka-prywatnosci/index.html',
   }
 }
 
-const conversionUi = readFileSync(resolve(root, 'assets/conversion-ui.js'), 'utf8');
 for (const section of ['uslugi', 'wdrozenia', 'faq']) {
-  if (!conversionUi.includes(`id: '${section}'`)) {
+  if (!html.includes(`data-conversion-cta="${section}"`)) {
     errors.push(`missing repeated CTA after section: ${section}`);
   }
 }
 
 for (const copy of [
-  'Umów bezpłatną diagnozę 30 min',
-  'Book a free 30-minute diagnosis',
+  'Umów bezpłatną konsultację 30 min',
+  'Book a free 30-min consultation',
   'Zobacz przykłady wdrożeń',
   'See implementation examples',
-  'Poproś o termin diagnozy',
-  'Request a diagnosis slot',
+  'Poproś o termin konsultacji',
+  'Request a consultation slot',
 ]) {
-  if (!conversionUi.includes(copy) && !bundle.includes(copy)) {
+  if (!html.includes(copy) && !homeScript.includes(copy)) {
     errors.push(`missing conversion copy: ${copy}`);
   }
 }
@@ -168,6 +180,24 @@ for (const ref of localRefs) {
 }
 
 const sitemap = readFileSync(resolve(root, 'sitemap.xml'), 'utf8');
+const siteOrigin = 'https://innova.pm';
+for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const { origin, pathname } = new URL(url);
+  const file = pathname === '/' ? 'index.html' : `${pathname.slice(1)}index.html`;
+  if (origin !== siteOrigin || !pathname.endsWith('/') || !existsSync(resolve(root, file))) {
+    errors.push(`sitemap URL does not map to a site document: ${url}`);
+    continue;
+  }
+
+  const page = readFileSync(resolve(root, file), 'utf8');
+  const canonicals = [...page.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)];
+  if (canonicals.length !== 1 || canonicals[0][1] !== url) {
+    errors.push(`${file} must have exactly one self-referencing canonical`);
+  }
+  if ((page.match(/<meta\s+name="description"/g) || []).length !== 1) {
+    errors.push(`${file} must have exactly one meta description`);
+  }
+}
 if (!sitemap.includes('https://innova.pm/polityka-prywatnosci/')) {
   errors.push('sitemap is missing the canonical privacy URL');
 }

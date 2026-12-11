@@ -22,9 +22,30 @@ for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
 assert.ok(html.includes('https://innova.pm/cross-media/'));
 assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
 assert.ok(html.includes('name="robots" content="index,follow,max-image-preview:large"'));
-const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-assert.ok(schema['@graph'].some(item => item['@type'] === 'WebPage'));
-assert.ok(schema['@graph'].some(item => item['@type'] === 'Service'));
+const polishUrl = 'https://innova.pm/cross-media/';
+const englishUrl = `${polishUrl}en/`;
+for (const [page, locale, url] of [
+  [html, 'pl', polishUrl],
+  [readFileSync(resolve(root, 'cross-media/en/index.html'), 'utf8'), 'en', englishUrl],
+]) {
+  assert.deepEqual(Object.fromEntries([...page.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)]
+    .map(([, language, href]) => [language, href])), { pl: polishUrl, en: englishUrl, 'x-default': polishUrl });
+  const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const webPage = graph.find(node => node['@type'] === 'WebPage');
+  const service = graph.find(node => node['@type'] === 'Service');
+  assert.equal(webPage.url, url);
+  assert.equal(webPage.inLanguage, locale);
+  assert.equal(webPage.isPartOf['@id'], 'https://innova.pm/#website');
+  assert.equal(webPage.mainEntity['@id'], service['@id']);
+  assert.equal(service['@id'], `${polishUrl}#service`);
+  assert.equal(service.provider['@id'], 'https://innova.pm/#organization');
+
+  const faq = graph.find(node => node['@type'] === 'FAQPage').mainEntity;
+  const visibleFaq = [...page.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g)];
+  assert.equal(visibleFaq.length, 8, `${locale} must render all eight campaign answers in HTML`);
+  assert.deepEqual(visibleFaq.map(([, question, answer]) => [question, answer]),
+    faq.map(item => [item.name, item.acceptedAnswer.text]), `${locale} FAQ metadata must match visible copy`);
+}
 assert.equal((html.match(/src="\.\.\/assets\/analytics\.js(?:\?v=\d+)?"/g) || []).length, 1);
 assert.ok(readFileSync(resolve(root, 'sitemap.xml'), 'utf8').includes('https://innova.pm/cross-media/'));
 assert.equal((html.match(/class="channel-card"/g) || []).length, 6);
