@@ -5,7 +5,8 @@
   "description": "Static InnovaPM website",
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-site.mjs && node scripts/check-analytics.mjs && node scripts/check-cross-media.mjs"
+    "check": "node scripts/check-site.mjs && node scripts/check-analytics.mjs && node scripts/check-cross-media.mjs && node scripts/check-utm.mjs",
+    "utm": "node scripts/utm.mjs"
   },
   "engines": {
     "node": ">=20"
