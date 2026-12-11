@@ -123,6 +123,11 @@ assert.equal(blocked.node('cookie-banner').hidden, false);
 blocked.node('cookie-reject').handlers.click();
 assert.equal(blocked.consent[0], 'denied');
 assert.equal(blocked.node('cookie-banner').hidden, true);
+const accepted = setup({ ok: true }, null, false);
+assert.equal(accepted.node('cookie-banner').hidden, false);
+accepted.node('cookie-accept').handlers.click();
+assert.deepEqual(accepted.consent, ['granted']);
+assert.equal(accepted.node('cookie-banner').hidden, true);
 for (const [, params] of success.events) {
   assert.equal(params.service_line, 'zpr_cross_media');
   assert.ok(!['name', 'email', 'phone', 'company', 'campaign_area'].some(key => key in params), 'No contact data in analytics');

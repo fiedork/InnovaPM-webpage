@@ -2,8 +2,13 @@
   'use strict';
 
   var measurementId = 'G-MVWSMYMWL1';
+  // Paste the Cloudflare Web Analytics beacon token here when ready.
+  // Leave empty until configured so no beacon script is injected and no 400 requests fire.
+  // Optional <meta name="cf-beacon-token" content="..."> fallback is used only when this constant is empty.
+  var cloudflareBeaconToken = '';
   var consentKey = 'innova_cookie_consent_v2';
   var isProduction = window.location.hostname === 'innova.pm';
+  var consentedPageViewSent = false;
   var path = window.location.pathname || '/';
   var isMedia = /^\/cross-media(?:\/|$)/.test(path);
   var isHome = path === '/' || path === '/index.html' || path === '/InnovaPM-webpage/';
@@ -33,18 +38,56 @@
     }
   }
 
-  window.innovaTrack = function (eventName, parameters) {
-    if (!isProduction) return;
-    window.gtag('event', eventName, Object.assign({}, parameters || {}, pageContext));
-  };
+  function resolveCloudflareBeaconToken() {
+    var constantToken = typeof cloudflareBeaconToken === 'string' ? cloudflareBeaconToken.trim() : '';
+    if (constantToken) return constantToken;
+    if (typeof document.querySelector === 'function') {
+      var meta = document.querySelector('meta[name="cf-beacon-token"]');
+      var metaContent = meta && typeof meta.getAttribute === 'function' ? meta.getAttribute('content') : '';
+      if (typeof metaContent === 'string' && metaContent.trim()) return metaContent.trim();
+    }
+    return '';
+  }
 
-  window.innovaSetAnalyticsConsent = function (value) {
+  function injectCloudflareBeacon() {
+    var beaconToken = resolveCloudflareBeaconToken();
+    var beaconSrc = 'https://static.cloudflareinsights.com/beacon.min.js';
+    if (!isProduction || !beaconToken) return;
+    if (window.__innovaCfBootstrapped) return;
+    if (typeof document.querySelector === 'function' && document.querySelector('script[src="' + beaconSrc + '"]')) return;
+
+    var target = document.head || document.body;
+    if (!target) return;
+
+    window.__innovaCfBootstrapped = true;
+    var cfBeacon = document.createElement('script');
+    cfBeacon.defer = true;
+    cfBeacon.src = beaconSrc;
+    cfBeacon.setAttribute('data-cf-beacon', JSON.stringify({ token: beaconToken, spa: false }));
+    target.appendChild(cfBeacon);
+  }
+
+  function applyConsentUpdate(value) {
+    if (!isProduction) return;
     window.gtag('consent', 'update', {
       analytics_storage: value,
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     });
+  }
+
+  window.innovaTrack = function (eventName, parameters) {
+    if (!isProduction) return;
+    window.gtag('event', eventName, Object.assign({}, parameters || {}, pageContext));
+  };
+
+  window.innovaSetAnalyticsConsent = function (value) {
+    applyConsentUpdate(value);
+    if (value === 'granted' && isProduction && !consentedPageViewSent) {
+      consentedPageViewSent = true;
+      window.innovaTrack('page_view');
+    }
   };
 
   function setBannerVisible(visible) {
@@ -70,7 +113,9 @@
 
     var stored = readConsent();
     if (stored === 'granted' || stored === 'denied') {
-      window.innovaSetAnalyticsConsent(stored);
+      if (stored === 'denied' || !consentedPageViewSent) {
+        window.innovaSetAnalyticsConsent(stored);
+      }
       setBannerVisible(false);
     } else {
       setBannerVisible(true);
@@ -116,7 +161,8 @@
   }
 
   if (readConsent() === 'granted') {
-    window.innovaSetAnalyticsConsent('granted');
+    applyConsentUpdate('granted');
+    consentedPageViewSent = true;
   }
 
   // content_group and service_line must reach every hit. Passing them as config
@@ -127,6 +173,8 @@
   window.gtag('config', measurementId, Object.assign({ send_page_view: false }, pageContext));
   window.gtag('set', pageContext);
   window.innovaTrack('page_view');
+
+  injectCloudflareBeacon();
 
   document.addEventListener('click', function (event) {
     var target = event.target;

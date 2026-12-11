@@ -127,11 +127,89 @@ if (!existsSync(notFound)) {
   const page = readFileSync(notFound, 'utf8');
   for (const pattern of [
     /name="robots" content="noindex,follow"/,
-    /src="\/assets\/analytics\.js"/,
+    /src="\/assets\/analytics\.js\?v=20261211"/,
     /href="\/cross-media\/"/,
   ]) {
     if (!pattern.test(page)) errors.push(`404 requirement missing: ${pattern}`);
   }
+}
+
+function parseCspDirectives(policy) {
+  const directives = new Map();
+  for (const rawDirective of policy.split(';')) {
+    const trimmed = rawDirective.trim();
+    if (!trimmed) continue;
+    const [name, ...sources] = trimmed.split(/\s+/);
+    directives.set(name, new Set(sources));
+  }
+  return directives;
+}
+
+function verifyCsp(label, policy, expectedDirectives) {
+  if (!policy) {
+    errors.push(`${label} is missing Content-Security-Policy`);
+    return;
+  }
+  const directives = parseCspDirectives(policy);
+  for (const [directiveName, requiredTokens] of Object.entries(expectedDirectives)) {
+    const actualTokens = directives.get(directiveName);
+    if (!actualTokens) {
+      errors.push(`${label} CSP is missing directive: ${directiveName}`);
+      continue;
+    }
+    for (const token of requiredTokens) {
+      if (!actualTokens.has(token)) {
+        errors.push(`${label} CSP ${directiveName} is missing token: ${token}`);
+      }
+    }
+  }
+}
+
+const requiredCspDirectives = {
+  'default-src': ["'self'"],
+  'script-src': ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com', 'https://static.cloudflareinsights.com'],
+  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+  'font-src': ['https://fonts.gstatic.com'],
+  'img-src': ["'self'", 'data:', 'https:'],
+  'connect-src': [
+    "'self'",
+    'https://formspree.io',
+    'https://*.google-analytics.com',
+    'https://*.analytics.google.com',
+    'https://*.googletagmanager.com',
+    'https://cloudflareinsights.com',
+  ],
+  'object-src': ["'none'"],
+  'base-uri': ["'self'"],
+};
+
+const htmlPagesWithAnalytics = [
+  ['index.html', './assets/analytics.js?v=20261211'],
+  ['404.html', '/assets/analytics.js?v=20261211'],
+  ['polityka-prywatnosci/index.html', '/assets/analytics.js?v=20261211'],
+  ['cross-media/index.html', '../assets/analytics.js?v=20261211'],
+  ['cross-media/en/index.html', '../../assets/analytics.js?v=20261211'],
+];
+
+for (const [page, analyticsSrc] of htmlPagesWithAnalytics) {
+  const content = readFileSync(resolve(root, page), 'utf8');
+  if (!content.includes(`<script src="${analyticsSrc}"></script>`)) {
+    errors.push(`${page} must reference ${analyticsSrc}`);
+  }
+  const cspMatch = content.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
+  verifyCsp(page, cspMatch?.[1] || '', requiredCspDirectives);
+}
+
+const headersFile = resolve(root, '_headers');
+if (!existsSync(headersFile)) {
+  errors.push('missing _headers file');
+} else {
+  const headersContent = readFileSync(headersFile, 'utf8');
+  const headersCsp = headersContent.match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1]?.trim() || '';
+  verifyCsp('_headers', headersCsp, {
+    ...requiredCspDirectives,
+    'frame-ancestors': ["'none'"],
+  });
 }
 
 for (const pattern of [
