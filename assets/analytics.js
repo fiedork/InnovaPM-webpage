@@ -5,7 +5,7 @@
   // Paste the Cloudflare Web Analytics beacon token here when ready.
   // Leave empty until configured so no beacon script is injected and no 400 requests fire.
   // Optional <meta name="cf-beacon-token" content="..."> fallback is used only when this constant is empty.
-  var cloudflareBeaconToken = '';
+  var cloudflareBeaconToken = '8e175a82a0da460cbf7d78f74dd4762d';
   var consentKey = 'innova_cookie_consent_v2';
   var isProduction = window.location.hostname === 'innova.pm';
   var consentedPageViewSent = false;

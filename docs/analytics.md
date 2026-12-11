@@ -18,11 +18,8 @@ The production site (`innova.pm`) runs two complementary measurement layers in p
    - If the visitor starts without consent (`null` or `'denied'`), the initial `page_view` is sent once in cookieless/denied mode. When the visitor later clicks **„Akceptuję”** (Accept) in the cookie banner (either via [`assets/analytics.js`](../assets/analytics.js) or [`cross-media/cross-media.js`](../cross-media/cross-media.js)), `window.innovaSetAnalyticsConsent('granted')` updates GA4 consent and fires one follow-up `page_view` so the consented session is recorded. Reopening cookie settings and accepting again in the same page session does not send a second follow-up `page_view`.
 2. **Cookieless Cloudflare Web Analytics** — privacy-first aggregate traffic baseline:
    - Runs independently of cookie consent and without cookies or personal data, giving baseline page-view visibility even for visitors who decline GA4 cookies or block Google tags.
-   - Configured near the top of [`assets/analytics.js`](../assets/analytics.js) directly under `measurementId` via:
-     ```js
-     var cloudflareBeaconToken = '';
-     ```
-   - While `cloudflareBeaconToken` is empty (`''`), no Cloudflare `<script>` tag is added to the DOM (preventing 400/failed beacon requests before setup). Once a token is set, `assets/analytics.js` injects `https://static.cloudflareinsights.com/beacon.min.js` (`defer`, `data-cf-beacon` with `{ token, spa: false }`) once per page load on `innova.pm` only.
+   - Configured near the top of [`assets/analytics.js`](../assets/analytics.js) directly under `measurementId` with the active production token for `innova.pm` (`'8e175a82a0da460cbf7d78f74dd4762d'`).
+   - When `cloudflareBeaconToken` is empty (`''`), no Cloudflare `<script>` tag is added to the DOM (preventing 400/failed beacon requests); with the token configured, `assets/analytics.js` injects `https://static.cloudflareinsights.com/beacon.min.js` (`defer`, `data-cf-beacon` with `{ token, spa: false }`) once per page load on `innova.pm` only.
    - Content Security Policy headers and page `<meta>` policies allow `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src`.
    - Owner setup instructions (without changing DNS or Cloudflare proxy) are in [`docs/gsc-cloudflare-setup.md`](gsc-cloudflare-setup.md).
 

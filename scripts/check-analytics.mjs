@@ -104,10 +104,15 @@ preview.trigger('DOMContentLoaded');
 assert.equal(preview.window.dataLayer.length, 0, 'preview must not queue analytics events');
 
 const production = runAnalytics('innova.pm', 'granted');
-assert.equal(production.scripts.length, 1, 'production must load the GA4 library once without empty beacon');
 assert.equal(
-  production.scripts[0].src,
-  'https://www.googletagmanager.com/gtag/js?id=G-MVWSMYMWL1',
+  production.scripts.filter((script) => script.src === 'https://www.googletagmanager.com/gtag/js?id=G-MVWSMYMWL1').length,
+  1,
+  'production must load the GA4 library once',
+);
+assert.equal(
+  production.scripts.filter((script) => script.src === cfBeaconUrl).length,
+  1,
+  'production with configured token must load the Cloudflare beacon once',
 );
 assert.ok(production.listeners.click?.length, 'production must register contact link tracking');
 
@@ -202,13 +207,9 @@ function runBootstrap(sources, hostname, storedConsent = null, pathname = '/', o
 
 const bootstrapped = runBootstrap([...inlineTags, source], 'innova.pm', 'granted');
 assert.equal(
-  bootstrapped.scripts.length,
+  bootstrapped.scripts.filter((script) => script.src === 'https://www.googletagmanager.com/gtag/js?id=G-MVWSMYMWL1').length,
   1,
   'the inline tag and analytics.js must not load the GA4 library twice',
-);
-assert.equal(
-  bootstrapped.scripts[0].src,
-  'https://www.googletagmanager.com/gtag/js?id=G-MVWSMYMWL1',
 );
 assert.equal(
   bootstrapped.window.__innovaTagBootstrapped,
@@ -302,15 +303,26 @@ assert.equal(
 );
 
 // Cloudflare Web Analytics beacon checks.
+const tokenPattern = /var cloudflareBeaconToken = '[^']*';/;
+assert.match(source, /var cloudflareBeaconToken = '[0-9a-f]{32}';/, 'production Cloudflare beacon token must be configured');
+
+const productionCookieless = runBootstrap([...inlineTags, source], 'innova.pm', null, '/');
+const productionCfScripts = productionCookieless.scripts.filter((script) => script.src === cfBeaconUrl);
+assert.equal(productionCfScripts.length, 1, 'production must load Cloudflare beacon once without cookie consent');
+assert.equal(productionCfScripts[0].defer, true);
+assert.equal(productionCookieless.window.__innovaCfBootstrapped, true);
+
+const emptyTokenSource = source.replace(tokenPattern, "var cloudflareBeaconToken = '';");
+const emptyTokenRun = runBootstrap([...inlineTags, emptyTokenSource], 'innova.pm', 'granted');
 assert.equal(
-  bootstrapped.scripts.some((script) => script.src === cfBeaconUrl),
+  emptyTokenRun.scripts.some((script) => script.src === cfBeaconUrl),
   false,
   'empty cloudflareBeaconToken must not inject Cloudflare beacon script',
 );
-assert.equal(bootstrapped.window.__innovaCfBootstrapped, undefined);
+assert.equal(emptyTokenRun.window.__innovaCfBootstrapped, undefined);
 
 const whitespaceSource = source.replace(
-  "var cloudflareBeaconToken = '';",
+  tokenPattern,
   "var cloudflareBeaconToken = '   ';",
 );
 const whitespaceRun = runBootstrap([...inlineTags, whitespaceSource], 'innova.pm', null);
@@ -321,7 +333,7 @@ assert.equal(
 );
 
 const cfConfiguredSource = source.replace(
-  "var cloudflareBeaconToken = '';",
+  tokenPattern,
   "var cloudflareBeaconToken = '  cf-test-token-123  ';",
 );
 const cfCookielessRun = runBootstrap([...inlineTags, cfConfiguredSource], 'innova.pm', null, '/');
@@ -357,7 +369,7 @@ assert.equal(cfPreviewRun.scripts.length, 0, 'Cloudflare beacon must never load 
 assert.equal(cfPreviewRun.window.__innovaCfBootstrapped, undefined);
 assert.equal(cfPreviewRun.window.dataLayer.length, 0);
 
-const cfMetaRun = runBootstrap([...inlineTags, source], 'innova.pm', 'denied', '/', {
+const cfMetaRun = runBootstrap([...inlineTags, emptyTokenSource], 'innova.pm', 'denied', '/', {
   metaToken: 'cf-meta-token-456',
 });
 const cfMetaScripts = cfMetaRun.scripts.filter((script) => script.src === cfBeaconUrl);
