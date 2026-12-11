@@ -10,18 +10,18 @@ W audytach (`2026-09-24` i `2026-11-25`) zweryfikowana była wyłącznie usługa
 
 - **`https://innova.pm/`** — **zweryfikowano** (`siteOwner` na koncie `real.fiedork@gmail.com`, metoda: Plik HTML [`google78eab240175cfa7c.html`](../google78eab240175cfa7c.html)).
 - **`https://innova.pm/sitemap.xml`** — **zgłoszono i pobrano pomyślnie** (`4` adresy URL, `0` błędów, `0` ostrzeżeń).
-- **`sc-domain:innova.pm`** — wymaga jedynie dodania poniższego rekordu `TXT` w strefie DNS domeny w Hostinger (panel Hostinger wymaga jeszcze logowania).
+- **`sc-domain:innova.pm`** — **zweryfikowano** (`siteOwner` na koncie `real.fiedork@gmail.com`, rekord DNS `TXT` w Hostinger).
 
-### A. Weryfikacja usługi domeny (`sc-domain:innova.pm`) przez rekord `TXT` w Hostinger
+### A. Weryfikacja usługi domeny (`sc-domain:innova.pm`) przez rekord `TXT` w Hostinger — wykonane (`2026-12-11`)
 
-1. Zaloguj się do panelu **Hostinger** (strefa DNS dla `innova.pm` obsługiwana przez `ns1.dns-parking.com` / `ns2.dns-parking.com`) → **Domeny → Zarządzaj → DNS / Serwery nazw → Rekordy DNS**.
-2. Dodaj nowy rekord:
-   - **Typ:** `TXT`
-   - **Nazwa / Host:** `@` (domena główna `innova.pm`)
-   - **Wartość TXT:** `google-site-verification=Jjq36EmQMYc8Psev57IQGbaB99ST3sKcEu4jbO-YHbI`
-   - **TTL:** domyślny (np. `300` lub `3600`)
-   - **Nie modyfikuj** istniejących rekordów `A` / `CNAME` wskazujących na GitHub Pages.
-3. Po zapisaniu odczekaj kilka minut (propagację można sprawdzić poleceniem `dig +short TXT innova.pm @ns1.dns-parking.com`) i kliknij **Weryfikuj** przy `sc-domain:innova.pm` w GSC.
+W strefie DNS domeny `innova.pm` w panelu **Hostinger** (`ns1.dns-parking.com` / `ns2.dns-parking.com`) dodano rekord weryfikacyjny (bez modyfikacji rekordów `A` / `CNAME` wskazujących na GitHub Pages oraz rekordów pocztowych):
+
+- **Typ:** `TXT`
+- **Nazwa / Host:** `@`
+- **Wartość TXT:** `google-site-verification=Jjq36EmQMYc8Psev57IQGbaB99ST3sKcEu4jbO-YHbI`
+- **TTL:** `14400`
+
+Nie usuwaj tego rekordu TXT ze strefy DNS (wymagany do utrzymania weryfikacji `sc-domain:innova.pm`).
 
 ### B. Weryfikacja usługi z prefiksem URL (`https://innova.pm/`) — wykonane (`2026-12-11`)
 
