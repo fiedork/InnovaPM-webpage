@@ -69,8 +69,8 @@ Cloudflare Web Analytics działa równolegle z GA4 w trybie całkowicie bezciast
 
 1. Zaloguj się do **Google Analytics 4** i wybierz usługę **InnovaPM (`509107239`)**.
 2. Przejdź do **Administracja (Admin) → Wyświetlanie danych (Data display) → Zdarzenia (Events)** (oraz sekcji **Kluczowe zdarzenia / Key events**).
-3. **Odznacz `purchase`** jako kluczowe zdarzenie (*Mark as key event* → wyłącz) — witryna nie prowadzi sprzedaży e-commerce, a aktywne `purchase` zniekształca sumy konwersji.
-4. **Zostaw `generate_lead`** włączone jako jedyne kluczowe zdarzenie (*key event*) dla zapytań z formularzy kontaktowych (`/` i `/cross-media/`).
-5. Przy okazji (pozycje otwarte z wcześniejszego audytu `2026-09-24`):
-   - W **Administracja → Zbieranie i modyfikacja danych → Strumienie danych → InnovaPM (`G-MVWSMYMWL1`)** upewnij się, że URL witryny to `https://innova.pm` (bez `www`).
-   - W Hostingerze na kopii `innovapm.pl` usuń stary tag GA4 lub ustaw przekierowanie `301` na `https://innova.pm/`.
+3. **Odznacz `purchase`** jako kluczowe zdarzenie (*Mark as key event* → wyłącz) — witryna nie prowadzi sprzedaży e-commerce, a według bieżącego odczytu API `purchase` nadal widnieje jako jedyne kluczowe zdarzenie.
+4. **Włącz/zostaw `generate_lead`** jako jedyne kluczowe zdarzenie (*key event*) dla zapytań z formularzy kontaktowych (`/` i `/cross-media/`).
+5. Stan pozostałych punktów z wcześniejszych audytów (stan na `2026-12-11`):
+   - URL strumienia `G-MVWSMYMWL1` w GA4 jest już ustawiony poprawnie na `https://innova.pm` (zaktualizowano `2026-09-25`).
+   - Domena `innovapm.pl` nie rozwiązuje się obecnie w DNS (brak ruchu od `2026-09-25`); jeśli kiedykolwiek zostanie przywrócona, należy ją przekierować `301` na `https://innova.pm/`, a nie serwować starej kopii bez Consent Mode.
