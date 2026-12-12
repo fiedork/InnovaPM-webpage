@@ -11,10 +11,11 @@
   var consentedPageViewSent = false;
   var path = window.location.pathname || '/';
   var isMedia = /^\/cross-media(?:\/|$)/.test(path);
+  var isKnowledge = /^\/wiedza(?:\/|$)/.test(path);
   var isHome = path === '/' || path === '/index.html' || path === '/InnovaPM-webpage/';
   var pageContext = {
-    content_group: isMedia ? 'Cross-media' : isHome ? 'Doradztwo' : 'Pozostale',
-    service_line: isMedia ? 'zpr_cross_media' : isHome ? 'advisory' : 'other'
+    content_group: isMedia ? 'Cross-media' : isKnowledge ? 'Wiedza' : isHome ? 'Doradztwo' : 'Pozostale',
+    service_line: isMedia ? 'zpr_cross_media' : (isHome || isKnowledge) ? 'advisory' : 'other'
   };
 
   window.dataLayer = window.dataLayer || [];

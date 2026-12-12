@@ -1,17 +1,28 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const errors = [];
+const knowledgePages = [
+  'wiedza/diagnostyka-fazy-zero/index.html',
+  'wiedza/wdrozenie-ai-msp/index.html',
+  'wiedza/dotacje-feng-sciezka-smart/index.html',
+  'wiedza/lekkie-pmo-msp/index.html',
+];
 const required = [
   'index.html',
   'robots.txt',
   'sitemap.xml',
+  'llms.txt',
+  'scripts/indexnow-ping.mjs',
   'assets/home.js',
   'assets/index-445a0a2a.css',
   'assets/analytics.js',
   'assets/conversion-ui.css',
   'assets/card-system.css',
+  'assets/knowledge.css',
+  'assets/knowledge.js',
+  ...knowledgePages,
   'assets/card-images/audience-strategy.webp',
   'assets/card-images/audience-ai.webp',
   'assets/card-images/audience-product.webp',
@@ -104,9 +115,17 @@ if ((html.match(/<h1\b/g) || []).length !== 1) {
 }
 const main = html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, '')
   .match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
-for (const value of ['id="uslugi"', 'id="proces"', 'id="wdrozenia"', 'id="o-mnie"', 'id="faq"', 'id="kontakt"',
-  'mailto:krzysztof@innova.pm', 'tel:+48608103902']) {
+for (const value of ['id="uslugi"', 'id="proces"', 'id="wdrozenia"', 'id="o-mnie"', 'id="faq"', 'id="wiedza"', 'id="kontakt"',
+  'mailto:krzysztof@innova.pm', 'tel:+48608103902',
+  '/wiedza/diagnostyka-fazy-zero/', '/wiedza/wdrozenie-ai-msp/',
+  '/wiedza/dotacje-feng-sciezka-smart/', '/wiedza/lekkie-pmo-msp/',
+  'https://www.linkedin.com/company/innovapmconsulting']) {
   if (!main.includes(value)) errors.push(`missing static home content: ${value}`);
+}
+for (const [, i18nKey] of html.matchAll(/data-i18n(?:-[a-z]+)?="([^"]+)"/g)) {
+  if (!homeScript.includes(`'${i18nKey}'`)) {
+    errors.push(`index.html data-i18n key missing English translation in assets/home.js: ${i18nKey}`);
+  }
 }
 const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 const homeGraph = graphs.length === 1 ? JSON.parse(graphs[0][1])['@graph'] : [];
@@ -189,10 +208,13 @@ const htmlPagesWithAnalytics = [
   ['polityka-prywatnosci/index.html', '/assets/analytics.js?v=20261211'],
   ['cross-media/index.html', '../assets/analytics.js?v=20261211'],
   ['cross-media/en/index.html', '../../assets/analytics.js?v=20261211'],
+  ...knowledgePages.map((page) => [page, '../../assets/analytics.js?v=20261211']),
 ];
 
 for (const [page, analyticsSrc] of htmlPagesWithAnalytics) {
-  const content = readFileSync(resolve(root, page), 'utf8');
+  const fullPath = resolve(root, page);
+  if (!existsSync(fullPath)) continue;
+  const content = readFileSync(fullPath, 'utf8');
   if (!content.includes(`<script src="${analyticsSrc}"></script>`)) {
     errors.push(`${page} must reference ${analyticsSrc}`);
   }
@@ -222,14 +244,36 @@ for (const pattern of [
 
 // The Google tag is inline on every page that loads analytics.js, so crawlers and
 // Search Console verification can see it in the HTML source.
-for (const page of ['index.html', '404.html', 'polityka-prywatnosci/index.html', 'cross-media/index.html', 'cross-media/en/index.html']) {
-  const content = readFileSync(resolve(root, page), 'utf8');
+for (const page of ['index.html', '404.html', 'polityka-prywatnosci/index.html', 'cross-media/index.html', 'cross-media/en/index.html', ...knowledgePages]) {
+  const fullPath = resolve(root, page);
+  if (!existsSync(fullPath)) continue;
+  const content = readFileSync(fullPath, 'utf8');
   for (const pattern of [
     /https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-MVWSMYMWL1/,
     /window\.location\.hostname === 'innova\.pm'/,
     /__innovaTagBootstrapped/,
   ]) {
     if (!pattern.test(content)) errors.push(`${page} must carry the inline Google tag: ${pattern}`);
+  }
+}
+
+for (const page of knowledgePages) {
+  const fullPath = resolve(root, page);
+  if (!existsSync(fullPath)) continue;
+  const content = readFileSync(fullPath, 'utf8');
+  if ((content.match(/<h1\b/g) || []).length !== 1) {
+    errors.push(`${page} must expose exactly one h1`);
+  }
+  if (!/<link\b[^>]*href="\.\.\/\.\.\/assets\/knowledge\.css(?:\?v=\d+)?"/.test(content)) {
+    errors.push(`${page} must link internally to ../../assets/knowledge.css`);
+  }
+  if (!/<script\b[^>]*src="\.\.\/\.\.\/assets\/knowledge\.js(?:\?v=\d+)?"/.test(content)) {
+    errors.push(`${page} must link internally to ../../assets/knowledge.js`);
+  }
+  for (const id of ['cookie-banner', 'cookie-accept', 'cookie-reject', 'cookie-settings']) {
+    if (!content.includes(`id="${id}"`)) {
+      errors.push(`${page} must include cookie control id="${id}"`);
+    }
   }
 }
 
@@ -279,8 +323,42 @@ for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 if (!sitemap.includes('https://innova.pm/polityka-prywatnosci/')) {
   errors.push('sitemap is missing the canonical privacy URL');
 }
+for (const slug of ['diagnostyka-fazy-zero', 'wdrozenie-ai-msp', 'dotacje-feng-sciezka-smart', 'lekkie-pmo-msp']) {
+  if (!sitemap.includes(`https://innova.pm/wiedza/${slug}/`)) {
+    errors.push(`sitemap is missing knowledge guide URL: /wiedza/${slug}/`);
+  }
+}
 if (sitemap.includes('prywatno\u015bci')) {
   errors.push('sitemap must not declare the legacy Unicode privacy URL');
+}
+
+const llmsPath = resolve(root, 'llms.txt');
+if (existsSync(llmsPath)) {
+  const llms = readFileSync(llmsPath, 'utf8');
+  for (const requiredRef of [
+    'https://innova.pm/',
+    'https://innova.pm/wiedza/diagnostyka-fazy-zero/',
+    'https://innova.pm/wiedza/wdrozenie-ai-msp/',
+    'https://innova.pm/wiedza/dotacje-feng-sciezka-smart/',
+    'https://innova.pm/wiedza/lekkie-pmo-msp/',
+    'https://innova.pm/cross-media/',
+    'https://innova.pm/cross-media/en/',
+    'krzysztof@innova.pm',
+  ]) {
+    if (!llms.includes(requiredRef)) errors.push(`llms.txt is missing required reference: ${requiredRef}`);
+  }
+}
+
+const indexNowKeyFiles = readdirSync(root).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+if (indexNowKeyFiles.length !== 1) {
+  errors.push(`expected exactly 1 32-char hex IndexNow key file in root, found ${indexNowKeyFiles.length}`);
+} else {
+  const keyFile = indexNowKeyFiles[0];
+  const expectedKey = keyFile.slice(0, 32);
+  const actualKey = readFileSync(resolve(root, keyFile), 'utf8').trim();
+  if (actualKey !== expectedKey) {
+    errors.push(`IndexNow key file ${keyFile} contents do not match its filename key`);
+  }
 }
 
 // Legacy Unicode URL (declared in the sitemap until 2026-09-08 and indexed by Google)

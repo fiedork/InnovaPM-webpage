@@ -1,0 +1,32 @@
+# InnovaPM
+
+> Niezależna firma doradcza Krzysztofa Fiedorowicza (Warszawa, Polska): doradztwo strategiczne i technologiczne dla MŚP, lekkie PMO, bezpieczne wdrożenia AI i automatyzacji, finansowanie innowacji (FENG, Ścieżka SMART, DigIT, ulga B+R) oraz doradztwo w planowaniu kampanii cross-media w mediach Grupy ZPR Media.
+
+## O firmie i prowadzącym
+
+- **Założyciel i doradca prowadzący:** Krzysztof Fiedorowicz — ponad 20 lat praktyki w projektach strategicznych, PMO/P3O, zarządzaniu produktami, transformacji cyfrowej, wdrożeniach AI i automatyzacji dla sektorów przemysłu, energetyki i OZE, finansów oraz usług B2B.
+- **Model pracy:** bezpłatna 30-minutowa konsultacja wstępna -> diagnoza fazy zero (do 7 dni) -> 90-dniowa mapa działań z KPI -> pilotaż PoC/MVP lub wdrożenie (zwykle 4–8 tygodni do pierwszych efektów) -> transfer kompetencji do zespołu klienta.
+- **Rozliczenia i bezpieczeństwo:** umowy B2B (ryczałt, stawka godzinowa, w wybranych projektach z jasno zdefiniowanymi KPI także success fee) oraz interim management; standardowo NDA, RODO i ograniczenie ekspozycji danych wrażliwych.
+- **Wybrane efekty zanonimizowanych wdrożeń:** automatyzacja I linii wsparcia technicznego (-25% awarii, +40% satysfakcji), komercjalizacja produktu SaaS (MVP w 3 miesiące), centralne PMO i finansowanie portfela B+R w OZE (3 mln zł pozyskanego wsparcia).
+- **Dane rejestrowe i kontakt:** InnovaPM, ul. Skoroszewska 4/39, 02-495 Warszawa | NIP: 7542663516 | REGON: 542921230 | E-mail: krzysztof@innova.pm | Tel.: +48 608 103 902 | LinkedIn: https://www.linkedin.com/in/kfiedorowicz
+
+## Strona główna — doradztwo strategiczne, technologia i AI
+
+- [InnovaPM — strona główna](https://innova.pm/): pełna oferta czterech linii doradczych (`Strategia+`, `Cyfrowy Skok`, `Finansowy Impuls`, `Kompetencje360`), proces współpracy, zanonimizowane wdrożenia, FAQ i formularz konsultacji wstępnej (wersja PL oraz przełącznik EN).
+
+## Baza wiedzy (/wiedza/)
+
+- [Diagnostyka fazy zero — przewodnik zmiany i checklista gotowości MŚP](https://innova.pm/wiedza/diagnostyka-fazy-zero/): metoda 7-dniowej diagnozy przed startem transformacji i budowy 90-dniowej mapy działań oraz interaktywna 12-punktowa checklista gotowości MŚP z funkcją wydruku / zapisu jako PDF.
+- [Wdrożenie AI w MŚP bez własnego działu IT](https://innova.pm/wiedza/wdrozenie-ai-msp/): wybór pierwszego procesu do automatyzacji (wolumen, powtarzalność, jakość danych, czas zwrotu), struktura wyceny pilotażu PoC/MVP bez zmyślonych stawek, harmonogram 7 dni diagnozy + 4–8 tygodni pilotażu oraz wymogi RODO/NDA.
+- [Dotacje FENG, Ścieżka SMART, DigIT i ulga B+R — ocena gotowości MŚP](https://innova.pm/wiedza/dotacje-feng-sciezka-smart/): ocena kwalifikowalności projektów B+R, wdrożeń innowacji i cyfryzacji przed przygotowaniem dokumentacji wniosku, najczęstsze powody odrzuceń oraz lista przygotowań na 7 dni przed startem prac.
+- [Lekkie PMO w MŚP — porządek w portfelu projektów i raportowanie w 30 dni](https://innova.pm/wiedza/lekkie-pmo-msp/): wdrożenie lekkiego PMO bez korporacyjnej biurokracji, kluczowe raporty i wskaźniki zarządcze w pierwszym miesiącu, rytm decyzji oraz rola interim managementu w transformacji cyfrowej średniej firmy.
+
+## Kampanie reklamowe cross-media (Grupa ZPR Media)
+
+- [Kampanie cross-media ZPR w Polsce (PL)](https://innova.pm/cross-media/): niezależne doradztwo i punkt kontaktu w doborze kampanii łączących radio (Radio ESKA, ESKA2, ESKA ROCK, VOX FM, Radio PLUS), portale (Super Express, Murator i serwisy tematyczne), social media, prasę, branded content oraz projekty specjalne lokalnie i ogólnopolsko.
+- [Advertise in Poland — ZPR Cross-Media Advisory (EN)](https://innova.pm/cross-media/en/): angielskojęzyczna strona dla zagranicznych marek i agencji planujących kampanie radiowe, digitalowe i prasowe w mediach Grupy ZPR Media w Polsce. Prawa do marek i znaków przysługują właściwym spółkom z Grupy ZPR Media.
+
+## Dokumenty formalne i techniczne
+
+- [Polityka prywatności](https://innova.pm/polityka-prywatnosci/): zasady przetwarzania danych z formularza kontaktowego oraz analityki GA4 i Cloudflare Web Analytics.
+- [Mapa witryny XML](https://innova.pm/sitemap.xml): lista kanonicznych adresów URL witryny `innova.pm`.

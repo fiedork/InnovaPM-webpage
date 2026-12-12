@@ -178,7 +178,20 @@ assert.equal(
   'the automatic page_view must stay disabled while the explicit one is used',
 );
 
-for (const [path, group, line] of [['/', 'Doradztwo', 'advisory'], ['/index.html', 'Doradztwo', 'advisory'], ['/cross-media/', 'Cross-media', 'zpr_cross_media'], ['/cross-media/index.html', 'Cross-media', 'zpr_cross_media'], ['/polityka-prywatnosci/', 'Pozostale', 'other'], ['/cross-media-other/', 'Pozostale', 'other']]) {
+for (const [path, group, line] of [
+  ['/', 'Doradztwo', 'advisory'],
+  ['/index.html', 'Doradztwo', 'advisory'],
+  ['/wiedza/', 'Wiedza', 'advisory'],
+  ['/wiedza/diagnostyka-fazy-zero/', 'Wiedza', 'advisory'],
+  ['/wiedza/wdrozenie-ai-msp/', 'Wiedza', 'advisory'],
+  ['/wiedza/dotacje-feng-sciezka-smart/', 'Wiedza', 'advisory'],
+  ['/wiedza/lekkie-pmo-msp/', 'Wiedza', 'advisory'],
+  ['/wiedza-other/', 'Pozostale', 'other'],
+  ['/cross-media/', 'Cross-media', 'zpr_cross_media'],
+  ['/cross-media/index.html', 'Cross-media', 'zpr_cross_media'],
+  ['/polityka-prywatnosci/', 'Pozostale', 'other'],
+  ['/cross-media-other/', 'Pozostale', 'other'],
+]) {
   const run = runAnalytics('innova.pm', null, path);
   const config = run.window.dataLayer.filter((entry) => entry[0] === 'config');
   assert.equal(config.length, 1);
@@ -271,6 +284,23 @@ assert.equal(
   2,
   're-accepting consent in the same session must be idempotent',
 );
+
+// Knowledge hub flow: /wiedza/* sets content_group='Wiedza', service_line='advisory', and syncs consent page_view.
+const knowledgeGuide = runBootstrap([...inlineTags, source], 'innova.pm', null, '/wiedza/diagnostyka-fazy-zero/');
+knowledgeGuide.trigger('DOMContentLoaded');
+knowledgeGuide.elements['cookie-accept'].handlers.click();
+const knowledgePageViews = knowledgeGuide.window.dataLayer.filter(
+  (entry) => entry[0] === 'event' && entry[1] === 'page_view',
+);
+assert.equal(knowledgePageViews.length, 2, 'knowledge guide delayed grant must send second page_view');
+assert.equal(knowledgePageViews[1][2].content_group, 'Wiedza');
+assert.equal(knowledgePageViews[1][2].service_line, 'advisory');
+knowledgeGuide.window.innovaTrack('cta_click', { cta_target: 'print_checklist', cta_location: 'wiedza_diagnostyka_print' });
+const knowledgeClick = knowledgeGuide.window.dataLayer.at(-1);
+assert.equal(knowledgeClick[1], 'cta_click');
+assert.equal(knowledgeClick[2].content_group, 'Wiedza');
+assert.equal(knowledgeClick[2].service_line, 'advisory');
+assert.equal(knowledgeGuide.scripts.filter((script) => script.src === cfBeaconUrl).length, 1);
 
 // Cross-media flow: start denied -> banner owned by page -> cross-media calls window.innovaSetAnalyticsConsent('granted').
 const crossMediaDenied = runBootstrap([...inlineTags, source], 'innova.pm', 'denied', '/cross-media/', {

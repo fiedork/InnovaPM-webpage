@@ -21,10 +21,15 @@ const HTML_FILES = [
   'polityka-prywatnosci/index.html',
   'cross-media/index.html',
   'cross-media/en/index.html',
+  'wiedza/diagnostyka-fazy-zero/index.html',
+  'wiedza/wdrozenie-ai-msp/index.html',
+  'wiedza/dotacje-feng-sciezka-smart/index.html',
+  'wiedza/lekkie-pmo-msp/index.html',
 ];
 
 const JS_FILES = [
   'assets/home.js',
+  'assets/knowledge.js',
   'cross-media/cross-media.js',
 ];
 
@@ -115,7 +120,7 @@ assert.deepEqual(
 
 // 2. Verify allowed mediums and presets
 assert.deepEqual(ALLOWED_MEDIUMS, ['organic_social', 'paid_social', 'email', 'referral', 'cpc']);
-assert.equal(LINKEDIN_PRESETS.length, 5, 'Expected 5 ready-to-copy LinkedIn presets');
+assert.equal(LINKEDIN_PRESETS.length, 8, 'Expected 8 ready-to-copy LinkedIn presets');
 
 const presetUrls = getLinkedInPresetUrls();
 const presetIds = new Set(presetUrls.map((preset) => preset.id));
@@ -125,9 +130,17 @@ for (const requiredId of [
   'post_doradztwo',
   'post_cross_media',
   'post_diagnostyka_fazy_zero',
+  'post_wdrozenie_ai_msp',
+  'post_dotacje_feng_smart',
+  'post_lekkie_pmo_msp',
 ]) {
   assert.ok(presetIds.has(requiredId), `Missing LinkedIn preset: ${requiredId}`);
 }
+const phaseZeroPreset = presetUrls.find((preset) => preset.id === 'post_diagnostyka_fazy_zero');
+assert.ok(
+  phaseZeroPreset.url.startsWith('https://innova.pm/wiedza/diagnostyka-fazy-zero/?'),
+  'post_diagnostyka_fazy_zero preset must point to /wiedza/diagnostyka-fazy-zero/',
+);
 for (const preset of presetUrls) {
   assert.ok(preset.url.startsWith(SITE_ORIGIN), `Preset URL must start with ${SITE_ORIGIN}: ${preset.url}`);
   const validated = validateUtmParams(preset.url);
@@ -287,7 +300,7 @@ assert.throws(
   'CLI must exit non-zero for invalid utm_medium',
 );
 
-// 6. Self-test internal link scanner & scan all 5 HTML + 2 JS files
+// 6. Self-test internal link scanner & scan all site HTML and JS files
 assert.equal(findInternalUtmViolations('test.html', '<a href="/cross-media/?utm_source=nav">link</a>').length, 1);
 assert.equal(findInternalUtmViolations('test.html', '<a href="https://innova.pm/?utm_medium=referral">link</a>').length, 1);
 assert.equal(findInternalUtmViolations('test.html', '<a href="https://external.example.com/?utm_source=x">out</a>').length, 0);
@@ -308,6 +321,25 @@ assert.deepEqual(
   `Internal links must never contain utm_ parameters:\n${allViolations.join('\n')}`,
 );
 
+// 7. Verify IndexNow dry-run payload against key file and sitemap.xml
+const indexNowScriptPath = resolve(root, 'scripts/indexnow-ping.mjs');
+const indexNowDryOutput = execFileSync(
+  process.execPath,
+  [indexNowScriptPath, '--dry-run'],
+  { encoding: 'utf8' },
+);
+const indexNowDryJson = JSON.parse(indexNowDryOutput);
+assert.equal(indexNowDryJson.endpoint, 'https://api.indexnow.org/indexnow');
+assert.equal(indexNowDryJson.host, 'innova.pm');
+assert.match(indexNowDryJson.key, /^[0-9a-f]{32}$/);
+assert.equal(indexNowDryJson.keyLocation, `https://innova.pm/${indexNowDryJson.key}.txt`);
+assert.ok(existsSync(resolve(root, `${indexNowDryJson.key}.txt`)), 'IndexNow key file must exist in root');
+assert.deepEqual(
+  [...indexNowDryJson.urlList].sort(),
+  [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc.trim()))].sort(),
+  'IndexNow dry-run urlList must match sitemap.xml URLs',
+);
+
 console.log(
-  `UTM check passed (${presetUrls.length} LinkedIn presets, builder/validator unit tests, CLI checks, and ${HTML_FILES.length + JS_FILES.length} site files scanned with 0 internal utm_ links).`,
+  `UTM check passed (${presetUrls.length} LinkedIn presets, builder/validator unit tests, CLI checks, IndexNow dry-run, and ${HTML_FILES.length + JS_FILES.length} site files scanned with 0 internal utm_ links).`,
 );

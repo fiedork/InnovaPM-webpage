@@ -30,12 +30,13 @@ One GA4 property and one Google tag serve both pages. Do not add a second tag or
 | URL pathname | content_group | service_line | form_id |
 | --- | --- | --- | --- |
 | `/` or `/index.html` | Doradztwo | advisory | contact |
+| `/wiedza/*` | Wiedza | advisory | contact |
 | `/cross-media/` and descendants | Cross-media | zpr_cross_media | cross_media |
 | Other pages | Pozostale | other | — |
 
 The shared tag sets grouping before its automatic page view and attaches it to every `innovaTrack` event, including mail and telephone clicks. Query parameters do not change the group. `content_group` is the built-in Content group dimension; no custom definition is needed. Register event-scoped `service_line` (Linia biznesowa) and `form_id` (Formularz).
 
-Use page-path filters for separate reports: homepage `^/(index\\.html)?$`; cross-media `^/cross-media(/.*)?$`. They work on historical page-path data too. New custom dimensions only populate after deployment and processing; they do not backfill history. Users visiting both pages may appear in both reports, so their totals are not additive. Select `generate_lead` in the key-event metric when comparing genuine inquiries, rather than the historical all-key-events total.
+Use page-path filters for separate reports: homepage `^/(index\\.html)?$`; knowledge guides `^/wiedza(/.*)?$`; cross-media `^/cross-media(/.*)?$`. They work on historical page-path data too. New custom dimensions only populate after deployment and processing; they do not backfill history. Users visiting both pages may appear in both reports, so their totals are not additive. Select `generate_lead` in the key-event metric when comparing genuine inquiries, rather than the historical all-key-events total.
 
 Cross-media additionally sends `media_brand_click`, `form_start`, `form_submit_attempt` and `form_error`. These are diagnostic, not conversions. A successful Formspree response sends exactly one `generate_lead`; failures do not. Avoid summing automatic Enhanced Measurement form events with custom form events as distinct leads. No form values or uploaded filenames are added to analytics by the custom tracking code.
 
@@ -57,7 +58,7 @@ Reference: https://support.google.com/analytics/answer/11523339 and https://supp
 
 ## UTM convention
 
-Every external campaign link must include `utm_source`, `utm_medium` and `utm_campaign`. Use lowercase ASCII values (`[a-z0-9_-]+`, no spaces, non-ASCII characters or PII); host must be `https://innova.pm`, and paths must match `sitemap.xml` (`/`, `/cross-media/`, `/cross-media/en/`, `/polityka-prywatnosci/`). Do not add UTMs to internal links.
+Every external campaign link must include `utm_source`, `utm_medium` and `utm_campaign`. Use lowercase ASCII values (`[a-z0-9_-]+`, no spaces, non-ASCII characters or PII); host must be `https://innova.pm`, and paths must match `sitemap.xml` (`/`, `/wiedza/diagnostyka-fazy-zero/`, `/wiedza/wdrozenie-ai-msp/`, `/wiedza/dotacje-feng-sciezka-smart/`, `/wiedza/lekkie-pmo-msp/`, `/cross-media/`, `/cross-media/en/`, `/polityka-prywatnosci/`). Do not add UTMs to internal links.
 
 Pattern:
 
@@ -82,7 +83,7 @@ Allowed `utm_medium` values:
 
 ### Generator and validation CLI (`npm run utm`)
 
-[`scripts/utm.mjs`](../scripts/utm.mjs) provides a zero-dependency generator/validator (`buildUtmUrl`, `validateUtmParams`), and [`scripts/check-utm.mjs`](../scripts/check-utm.mjs) runs as part of `npm run check` to enforce UTM rules and verify that no internal link in HTML (`index.html`, `404.html`, `polityka-prywatnosci/index.html`, `cross-media/index.html`, `cross-media/en/index.html`) or site scripts (`assets/home.js`, `cross-media/cross-media.js`) contains `utm_` parameters.
+[`scripts/utm.mjs`](../scripts/utm.mjs) provides a zero-dependency generator/validator (`buildUtmUrl`, `validateUtmParams`), and [`scripts/check-utm.mjs`](../scripts/check-utm.mjs) runs as part of `npm run check` to enforce UTM rules and verify that no internal link in HTML (`index.html`, `404.html`, `polityka-prywatnosci/index.html`, `cross-media/index.html`, `cross-media/en/index.html`, `wiedza/*/index.html`) or site scripts (`assets/home.js`, `assets/knowledge.js`, `cross-media/cross-media.js`) contains `utm_` parameters.
 
 Print all ready-to-copy LinkedIn presets:
 
@@ -112,6 +113,9 @@ LinkedIn mobile apps frequently strip the `Referer` header, which causes untagge
 | Profil firmowy InnovaPM (`linkedin.com/company/innovapmconsulting`) | `https://innova.pm/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=2026-12_linkedin_company&utm_content=company_profile` |
 | Post LinkedIn — doradztwo strategiczne, technologia i AI (`/`) | `https://innova.pm/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=2026-12_doradztwo_msp&utm_content=post_cta` |
 | Post LinkedIn — kampanie cross-media ZPR (`/cross-media/`) | `https://innova.pm/cross-media/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=2026-12_cross_media_zpr&utm_content=post_cta` |
-| Post LinkedIn — Diagnostyka fazy zero (`/`) | `https://innova.pm/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=2026-12_diagnostyka_fazy_zero&utm_content=post` |
+| Post LinkedIn — Diagnostyka fazy zero (`/wiedza/diagnostyka-fazy-zero/`) | `https://innova.pm/wiedza/diagnostyka-fazy-zero/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=2026-12_diagnostyka_fazy_zero&utm_content=post` |
+| Post LinkedIn — Wdrożenie AI w MŚP (`/wiedza/wdrozenie-ai-msp/`) | `https://innova.pm/wiedza/wdrozenie-ai-msp/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=2026-12_ai_pilot_msp&utm_content=post` |
+| Post LinkedIn — Dotacje FENG i Ścieżka SMART (`/wiedza/dotacje-feng-sciezka-smart/`) | `https://innova.pm/wiedza/dotacje-feng-sciezka-smart/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=2026-12_dotacje_feng_smart&utm_content=post` |
+| Post LinkedIn — Lekkie PMO w MŚP (`/wiedza/lekkie-pmo-msp/`) | `https://innova.pm/wiedza/lekkie-pmo-msp/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=2026-12_lekkie_pmo_msp&utm_content=post` |
 
 Before publication, verify the final URL in a private browser window and confirm the source, medium and campaign in GA4 Realtime or DebugView.
