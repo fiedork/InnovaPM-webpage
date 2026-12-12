@@ -158,16 +158,6 @@
     url("./card-images/knowledge-guide.webp");
 }
 
-#wiedza .mx-auto.mt-12 > a:nth-child(3) > div:first-child > svg {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(186, 230, 253, 0.1)),
-    url("./card-images/service-finance.webp");
-}
-
-#wiedza .mx-auto.mt-12 > a:nth-child(4) > div:first-child > svg {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(186, 230, 253, 0.1)),
-    url("./card-images/process-cycles.webp");
-}
-
 /* Case studies have no semantic pictogram in the bundle; use a restrained data motif. */
 #wdrozenia article {
   overflow: hidden;
@@ -309,7 +299,6 @@
   }
 }
 
-#uslugi article a:focus-visible,
 #wiedza .mx-auto.mt-12 > a:focus-visible {
   border-color: #0284c7;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22), var(--ipm-card-shadow-hover);

@@ -9,10 +9,6 @@ export const ALLOWED_PATHS = Object.freeze([
   '/cross-media/',
   '/cross-media/en/',
   '/polityka-prywatnosci/',
-  '/wiedza/diagnostyka-fazy-zero/',
-  '/wiedza/dotacje-feng-sciezka-smart/',
-  '/wiedza/lekkie-pmo-msp/',
-  '/wiedza/wdrozenie-ai-msp/',
 ]);
 
 export const ALLOWED_MEDIUMS = Object.freeze([
@@ -73,38 +69,11 @@ export const LINKEDIN_PRESETS = Object.freeze([
   },
   {
     id: 'post_diagnostyka_fazy_zero',
-    label: 'Post LinkedIn — Diagnostyka fazy zero (/wiedza/diagnostyka-fazy-zero/)',
-    path: '/wiedza/diagnostyka-fazy-zero/',
+    label: 'Post LinkedIn — Diagnostyka fazy zero (/)',
+    path: '/',
     source: 'linkedin',
     medium: 'organic_social',
     campaign: '2026-12_diagnostyka_fazy_zero',
-    content: 'post',
-  },
-  {
-    id: 'post_wdrozenie_ai_msp',
-    label: 'Post LinkedIn — Wdrożenie AI w MŚP (/wiedza/wdrozenie-ai-msp/)',
-    path: '/wiedza/wdrozenie-ai-msp/',
-    source: 'linkedin',
-    medium: 'organic_social',
-    campaign: '2026-12_ai_pilot_msp',
-    content: 'post',
-  },
-  {
-    id: 'post_dotacje_feng_smart',
-    label: 'Post LinkedIn — Dotacje FENG i Ścieżka SMART (/wiedza/dotacje-feng-sciezka-smart/)',
-    path: '/wiedza/dotacje-feng-sciezka-smart/',
-    source: 'linkedin',
-    medium: 'organic_social',
-    campaign: '2026-12_dotacje_feng_smart',
-    content: 'post',
-  },
-  {
-    id: 'post_lekkie_pmo_msp',
-    label: 'Post LinkedIn — Lekkie PMO w MŚP (/wiedza/lekkie-pmo-msp/)',
-    path: '/wiedza/lekkie-pmo-msp/',
-    source: 'linkedin',
-    medium: 'organic_social',
-    campaign: '2026-12_lekkie_pmo_msp',
     content: 'post',
   },
 ]);
