@@ -835,7 +835,7 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 .ipm-hero__title {
   max-width: 900px;
   margin-top: 22px;
-  font-size: clamp(2.25rem, 1rem + 4vw, 4.75rem);
+  font-size: clamp(2.25rem, 1rem + 4vw, 4rem);
   line-height: 1.04;
   color: #ffffff;
 }
@@ -954,7 +954,7 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 }
 
 @media (min-width: 768px) {
-  .ipm-hero__inner { padding-top: 96px; }
+  .ipm-hero__inner { padding-top: 80px; }
   .ipm-hero__lead { font-size: 20px; }
 
   .ipm-steps {
@@ -978,22 +978,23 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   /* Nakładka z makiety: gradient od lewej, ciemniejszy dół pod metrykami */
   .ipm-hero__media::after {
     background:
-      linear-gradient(90deg, rgba(2, 6, 23, .96) 0%, rgba(2, 6, 23, .86) 42%, rgba(12, 35, 64, .35) 100%),
+      linear-gradient(90deg, rgba(2, 6, 23, .96) 0%, rgba(2, 6, 23, .86) 50%, rgba(12, 35, 64, .55) 100%),
       linear-gradient(0deg, rgba(2, 6, 23, .9) 0%, rgba(2, 6, 23, 0) 45%);
   }
 
-  .ipm-hero__inner { padding-top: 110px; }
+  .ipm-hero__inner { padding-top: 88px; }
   .ipm-hero__lead { font-size: 21px; }
   .ipm-hero__actions { margin-top: 40px; }
   .ipm-hero__trust { margin-top: 32px; }
 
   .ipm-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 72px;
+    margin-top: 48px;
   }
 
   .ipm-stats__item,
-  .ipm-stats__item:nth-child(even) {
+  .ipm-stats__item:nth-child(even),
+  .ipm-stats__item:nth-child(n + 3) {
     padding: 30px 28px 40px 28px;
     border-left: 1px solid rgba(255, 255, 255, .18);
     border-top: 0;
@@ -1027,6 +1028,11 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 }
 
 /* ---------- Dla kogo ---------- */
+/* długi H2: szersza kolumna główna nagłówka (PL i EN mieszczą się w ≤ 4 liniach) */
+@media (min-width: 900px) {
+  #dla-kogo .ipm-section-head { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+}
+
 /* Cztery problemy jako numerowane wiersze (numer z licznika CSS), bez zdjęć */
 .ipm-problems {
   counter-reset: ipm-problem;
@@ -1158,7 +1164,7 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 .ipm-tiles { counter-reset: ipm-tile; }
 .ipm-tile { counter-increment: ipm-tile; }
 
-.ipm-tile__media::before {
+.ipm-tiles .ipm-tile__media::before {
   content: counter(ipm-tile, decimal-leading-zero);
   position: absolute;
   left: 20px;
@@ -1801,6 +1807,12 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   .ipm-about__title { font-size: 58px; }
 }
 
+/* bardzo szerokie ekrany: tło i linia na całą szerokość, treść (portret + tekst) w pasie 1440 px,
+   żeby portret nie był powiększany ponad natywną rozdzielczość */
+@media (min-width: 1440px) {
+  .ipm-about { padding-inline: calc((100% - 1440px) / 2); }
+}
+
 /* ---------- FAQ ---------- */
 /* Akordeon na natywnym <details>; znak +/− rysowany CSS (bez tekstu), brak domyślnego markera */
 .ipm-faq__list {
@@ -1900,9 +1912,6 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 }
 
 .ipm-resources__media--cover::after { display: none; }
-
-/* numer kafla z licznika dotyczy tylko Usług */
-.ipm-resources__media::before { display: none; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .ipm-resources__tile:hover .ipm-tile__media img { transform: none; }
