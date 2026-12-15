@@ -1788,6 +1788,337 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   .ipm-about__title { font-size: 58px; }
 }
 
+/* ---------- FAQ ---------- */
+/* Akordeon na natywnym <details>; znak +/− rysowany CSS (bez tekstu), brak domyślnego markera */
+.ipm-faq__list {
+  border-top: 1px solid var(--ipm-line);
+}
+
+.ipm-faq__item { border-bottom: 1px solid var(--ipm-line); }
+
+.ipm-faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 24px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ipm-ink);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ipm-faq__q::-webkit-details-marker { display: none; }
+.ipm-faq__q::marker { content: ""; }
+
+.ipm-faq__q > span { min-width: 0; overflow-wrap: anywhere; }
+
+/* plus z dwóch kresek 2 px; po otwarciu pionowa kreska znika i zostaje minus */
+.ipm-faq__q::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ipm-blue);
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+
+.ipm-faq__item[open] > .ipm-faq__q::after {
+  background-size: 100% 2px, 2px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ipm-faq__q::after { transition: background-size .25s var(--ipm-ease); }
+}
+
+.ipm-faq__q:hover { color: var(--ipm-blue); }
+
+.ipm-faq__a {
+  max-width: 760px;
+  padding: 0 44px 28px 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ipm-text);
+}
+
+@media (min-width: 768px) {
+  .ipm-faq__q { padding-block: 28px; font-size: 22px; }
+  .ipm-faq__a { padding-bottom: 32px; }
+}
+
+/* ---------- Know-how ---------- */
+.ipm-resources__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+.ipm-resources__tile { color: var(--ipm-text); }
+
+.ipm-resources__media { aspect-ratio: 3 / 2; }
+
+/* okładka materiału: cały plik (496×261, bez skalowania powyżej natywnej szerokości) na granatowym panelu */
+.ipm-resources__media--cover img {
+  position: absolute;
+  inset: 24px;
+  width: calc(100% - 48px);
+  height: calc(100% - 48px);
+  max-width: 496px;
+  margin: auto;
+  object-fit: contain;
+  filter: none;
+}
+
+.ipm-resources__media--cover::after { display: none; }
+
+/* numer kafla z licznika dotyczy tylko Usług */
+.ipm-resources__media::before { display: none; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ipm-resources__tile:hover .ipm-tile__media img { transform: none; }
+}
+
+.ipm-resources__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 28px;
+}
+
+.ipm-resources__title {
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  transition: color .2s ease;
+}
+
+.ipm-resources__tile:hover .ipm-resources__title { color: var(--ipm-blue); }
+
+.ipm-resources__open {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0;
+}
+
+.ipm-resources__title + .ipm-resources__open { margin-top: 24px; }
+
+.ipm-resources__tile:hover .ipm-resources__open {
+  color: var(--ipm-blue-dark);
+  border-bottom-color: var(--ipm-blue);
+}
+
+.ipm-resources__more { margin-top: 56px; }
+
+.ipm-resources__more .ipm-btn { gap: 12px; }
+
+@media (min-width: 768px) {
+  .ipm-resources__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+/* ---------- Kontakt ---------- */
+.ipm-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+}
+
+.ipm-contact__info { min-width: 0; }
+
+.ipm-contact__title {
+  margin-top: 18px;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+.ipm-contact__lead {
+  margin-top: 20px;
+  max-width: 52ch;
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ipm-contact__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.ipm-contact__link {
+  display: inline-block;
+  padding-bottom: 4px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  border-bottom: 2px solid rgba(255, 255, 255, .3);
+  overflow-wrap: anywhere;
+  transition: border-color .2s ease;
+}
+
+.ipm-contact__link:hover { border-bottom-color: var(--ipm-sky); }
+
+.ipm-contact__link--small { font-size: 17px; }
+
+.ipm-contact__address {
+  margin-top: 40px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .8);
+}
+
+/* Biały panel formularza; wewnątrz fokus niebieski (błękit --ipm-sky na bieli ma kontrast < 3:1) */
+.ipm-contact__form {
+  --ipm-focus: var(--ipm-blue);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+  color: var(--ipm-text);
+  background: #ffffff;
+  border-radius: var(--ipm-radius);
+}
+
+.ipm-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+.ipm-field { min-width: 0; }
+
+.ipm-field__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ipm-ink);
+}
+
+.ipm-field__opt {
+  font-weight: 400;
+  color: var(--ipm-text);
+}
+
+.ipm-input {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ipm-ink);
+  background: #ffffff;
+  border: 1px solid var(--ipm-grey);
+  border-radius: 2px;
+}
+
+.ipm-input::placeholder { color: var(--ipm-muted); opacity: 1; }
+
+.ipm-input:hover { border-color: var(--ipm-muted); }
+
+.ipm-input:focus {
+  outline: 3px solid var(--ipm-focus);
+  outline-offset: 1px;
+  border-color: var(--ipm-blue);
+}
+
+.ipm-input--select { cursor: pointer; }
+
+.ipm-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ipm-consent__box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  accent-color: var(--ipm-blue);
+  cursor: pointer;
+}
+
+.ipm-consent__label {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ipm-text);
+}
+
+.ipm-consent__link,
+.ipm-form__mail {
+  font-weight: 700;
+  color: var(--ipm-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ipm-consent__link:hover,
+.ipm-form__mail:hover { color: var(--ipm-blue-dark); }
+
+.ipm-contact__form .ipm-btn--primary { margin-top: 4px; }
+
+/* stan wysyłki ustawia home.js przez data-state (success | error); tylko paleta */
+.ipm-form__status {
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.ipm-form__status:empty { display: none; }
+
+.ipm-form__status[data-state="success"] {
+  color: var(--ipm-blue-dark);
+  background: var(--ipm-sky-soft);
+  border-color: var(--ipm-blue);
+}
+
+.ipm-form__status[data-state="error"] {
+  color: var(--ipm-ink);
+  background: var(--ipm-mist);
+  border-color: var(--ipm-ink);
+  border-left-width: 6px;
+}
+
+.ipm-form__note {
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--ipm-text);
+}
+
+@media (min-width: 640px) {
+  .ipm-form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .ipm-contact__form { padding: 40px; }
+}
+
+@media (min-width: 1000px) {
+  .ipm-contact__grid {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: 80px;
+    align-items: start;
+  }
+}
+
 /* ---------- 14. Ruch ograniczony ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
