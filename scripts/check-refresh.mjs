@@ -238,6 +238,65 @@ const LEGACY_STYLESHEETS = [
   }
 }
 
+// --- Task 4: hero image contract, preload, fallback background ---
+{
+  const indexHtml = pageHtmlCache.get('index.html');
+  if (indexHtml) {
+    const imgTags = [...indexHtml.matchAll(/<img\b[^>]*>/g)].map((m) => ({ tag: m[0], at: m.index }));
+    for (const { tag } of imgTags) {
+      const label = (tag.match(/src="([^"]*)"/) || [])[1] || tag.slice(0, 60);
+      for (const attr of ['alt', 'width', 'height']) {
+        if (!new RegExp(`\\s${attr}="`).test(tag)) {
+          errors.push(`index.html: <img ${label}> is missing ${attr}`);
+        }
+      }
+    }
+
+    const mainStart = indexHtml.indexOf('<main');
+    const mainImgs = imgTags.filter(({ at }) => at > mainStart);
+    if (mainImgs.length === 0) {
+      errors.push('index.html: no <img> inside <main> (hero image missing)');
+    } else {
+      const [first, ...rest] = mainImgs;
+      if (!/\sfetchpriority="high"/.test(first.tag)) {
+        errors.push('index.html: first <img> in <main> must have fetchpriority="high"');
+      }
+      if (/\sloading="lazy"/.test(first.tag)) {
+        errors.push('index.html: first <img> in <main> must not be loading="lazy"');
+      }
+      if (!/hero-\d+\.webp/.test(first.tag)) {
+        errors.push('index.html: first <img> in <main> must be the hero photo (assets/photos/hero-*.webp)');
+      }
+      for (const { tag } of rest) {
+        if (!/\sloading="lazy"/.test(tag)) {
+          errors.push(`index.html: <img ${(tag.match(/src="([^"]*)"/) || [])[1] || ''}> after the hero must have loading="lazy"`);
+        }
+      }
+    }
+
+    const head = indexHtml.slice(0, indexHtml.indexOf('</head>'));
+    const preload = [...head.matchAll(/<link\b[^>]*rel="preload"[^>]*>/g)].map((m) => m[0])
+      .find((tag) => /as="image"/.test(tag) && /imagesrcset="[^"]*hero-\d+\.webp/.test(tag));
+    if (!preload) {
+      errors.push('index.html: head needs <link rel="preload" as="image" imagesrcset="…hero-*.webp…">');
+    }
+    if (/innova-hero\.webp/.test(indexHtml)) {
+      errors.push('index.html: must no longer reference assets/innova-hero.webp');
+    }
+  }
+
+  let siteCssHero = '';
+  try {
+    siteCssHero = readFileSync(resolve(root, 'assets/site.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  } catch {
+    // missing file already reported above
+  }
+  const heroRule = [...siteCssHero.matchAll(/(^|\})\s*\.ipm-hero\s*\{([^}]*)\}/g)].map((m) => m[2]).join(';');
+  if (!/background(-color)?\s*:/.test(heroRule)) {
+    errors.push('assets/site.css: .ipm-hero rule must set a background-color (fallback when the photo fails)');
+  }
+}
+
 const translationsSource = readFileSync(resolve(root, 'cross-media/translations.js'), 'utf8');
 const dictionary = loadCrossMediaDictionary(translationsSource);
 const crossMediaHtml = pageHtmlCache.get('cross-media/index.html');

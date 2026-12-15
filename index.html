@@ -192,7 +192,7 @@
   </script>
 
   <!-- Preload LCP Hero Image -->
-  <link rel="preload" as="image" href="./assets/innova-hero.webp" fetchpriority="high" type="image/webp" />
+  <link rel="preload" as="image" href="./assets/photos/hero-1280.webp" imagesrcset="./assets/photos/hero-640.webp 640w, ./assets/photos/hero-1280.webp 1280w, ./assets/photos/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high" type="image/webp" />
 
   <!-- Typography: Google Fonts Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -285,92 +285,88 @@
 
     <main id="main" tabindex="-1">
       <!-- HERO -->
-      <section class="relative overflow-hidden bg-[#f7f5ef] pt-28">
-        <div class="mx-auto grid max-w-7xl gap-10 px-5 pb-12 pt-8 md:px-8 lg:grid-cols-[1fr_1fr] lg:items-start lg:pb-20">
-          <div class="lg:pt-4">
-            <p class="text-sm font-bold uppercase tracking-widest text-sky-700">
-              <span data-i18n="hero.eyebrow_1">InnovaPM — innowacje w służbie strategii.</span>
-              <span class="text-slate-900" data-i18n="hero.eyebrow_2">Wdrożone.</span>
-            </p>
-            <h1 class="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.1] text-slate-900 md:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-              <span data-i18n="hero.h1_1">Doradztwo strategiczne, technologia i wdrożenia AI dla MŚP</span>
-              <span class="mt-2 block text-sky-700" data-i18n="hero.h1_2">Od diagnozy do planu działań na 90 dni.</span>
-            </h1>
-            <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 md:text-xl font-medium" data-i18n="hero.lead">
-              Chaos projektowy, dług technologiczny czy presja na AI bez wyników? Pomagam uporządkować priorytety i wdrożenia — od bezpłatnej 30-minutowej konsultacji wstępnej i 7-dniowej diagnozy do 90-dniowej mapy działań z mierzalnymi KPI.
-            </p>
-            <div class="mt-10 flex flex-col gap-4 sm:flex-row">
-              <a href="#kontakt" data-cta-location="hero" class="cta-primary inline-flex h-14 items-center justify-center rounded-full px-8 text-base font-bold text-white shadow-lg shadow-sky-600/20 transition-transform hover:scale-105">
-                <span data-i18n="hero.cta_primary">Umów bezpłatną konsultację 30 min</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 h-5 w-5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </a>
-              <a href="#wdrozenia" class="inline-flex h-14 items-center justify-center rounded-full border border-slate-300 bg-white/80 px-8 text-base font-bold text-slate-800 backdrop-blur-sm transition-transform hover:scale-105 hover:bg-white" data-i18n="hero.cta_secondary">Zobacz przykłady wdrożeń</a>
-            </div>
-            <div class="mt-10 flex flex-wrap gap-x-8 gap-y-4 text-sm font-semibold text-slate-600">
-              <span class="inline-flex items-center gap-2">
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-100">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 text-sky-700" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                </span>
-                <span data-i18n="hero.trust1">Konsultacja wstępna 30 min</span>
-              </span>
-              <span class="inline-flex items-center gap-2">
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-100">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 text-sky-700" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                </span>
-                <span data-i18n="hero.trust2">Realne wdrożenie zamiast wielkich obietnic</span>
-              </span>
-              <span class="inline-flex items-center gap-2">
-                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-100">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 text-sky-700" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                </span>
-                <span data-i18n="hero.trust3">Transfer kompetencji do zespołu</span>
-              </span>
-            </div>
-          </div>
-
-          <div class="relative lg:ml-auto">
-            <div class="relative overflow-hidden rounded-2xl border border-slate-200/60 bg-white/80 shadow-2xl shadow-slate-200/50 backdrop-blur-md">
-              <div class="absolute inset-0 bg-gradient-to-tr from-sky-50/50 to-transparent pointer-events-none"></div>
-              <img src="./assets/innova-hero.webp" alt="Doradztwo strategiczne i innowacje dla MŚP - InnovaPM" width="1200" height="900" fetchpriority="high" class="aspect-[4/3] w-full object-cover" />
-              <div class="relative grid gap-5 border-t border-slate-100 bg-white/95 p-6 sm:grid-cols-3">
-                <div>
-                  <p class="text-[11px] font-black tracking-widest uppercase text-sky-700 mb-1" data-i18n="hero.card1_title">Diagnoza (7 dni)</p>
-                  <p class="text-sm font-bold text-slate-800 leading-tight" data-i18n="hero.card1_desc">priorytety i blokery</p>
-                </div>
-                <div>
-                  <p class="text-[11px] font-black tracking-widest uppercase text-sky-700 mb-1" data-i18n="hero.card2_title">Plan (90 dni)</p>
-                  <p class="text-sm font-bold text-slate-800 leading-tight" data-i18n="hero.card2_desc">mapa działań i KPI</p>
-                </div>
-                <div>
-                  <p class="text-[11px] font-black tracking-widest uppercase text-sky-700 mb-1" data-i18n="hero.card3_title">Pilot (4–8 tyg.)</p>
-                  <p class="text-sm font-bold text-slate-800 leading-tight" data-i18n="hero.card3_desc">wdrożenie, nie raport</p>
-                </div>
-              </div>
-            </div>
-          </div>
+      <section class="ipm-hero">
+        <div class="ipm-hero__media">
+          <img
+            src="./assets/photos/hero-1280.webp"
+            srcset="./assets/photos/hero-640.webp 640w, ./assets/photos/hero-1280.webp 1280w, ./assets/photos/hero-1920.webp 1920w"
+            sizes="100vw"
+            alt="Członkowie zarządu podczas spotkania strategicznego"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+            decoding="async"
+            class="ipm-hero__img"
+          />
         </div>
 
-        <div class="border-y border-slate-200/80 bg-white/60 backdrop-blur-md relative z-10">
-          <div class="mx-auto grid max-w-7xl gap-px px-5 py-6 md:grid-cols-4 md:px-8">
-            <div class="py-4 md:px-6">
-              <p class="text-4xl font-black text-sky-700 tracking-tight" data-i18n="metrics.s1_val">20+</p>
-              <p class="mt-2 text-sm font-semibold leading-relaxed text-slate-600 uppercase tracking-wide text-[11px]" data-i18n="metrics.s1_lbl">lat praktyki w projektach strategicznych</p>
+        <div class="ipm-container ipm-hero__inner">
+          <p class="ipm-eyebrow ipm-eyebrow--on-dark ipm-hero__eyebrow">
+            <span>
+              <span data-i18n="hero.eyebrow_1">InnovaPM — innowacje w służbie strategii.</span>
+              <span class="ipm-hero__eyebrow-strong" data-i18n="hero.eyebrow_2">Wdrożone.</span>
+            </span>
+          </p>
+          <h1 class="ipm-hero__title">
+            <span data-i18n="hero.h1_1">Doradztwo strategiczne, technologia i wdrożenia AI dla MŚP</span>
+            <span class="ipm-hero__accent" data-i18n="hero.h1_2">Od diagnozy do planu działań na 90 dni.</span>
+          </h1>
+          <p class="ipm-hero__lead" data-i18n="hero.lead">
+            Chaos projektowy, dług technologiczny czy presja na AI bez wyników? Pomagam uporządkować priorytety i wdrożenia — od bezpłatnej 30-minutowej konsultacji wstępnej i 7-dniowej diagnozy do 90-dniowej mapy działań z mierzalnymi KPI.
+          </p>
+          <div class="ipm-hero__actions">
+            <a href="#kontakt" data-cta-location="hero" class="ipm-btn ipm-btn--primary cta-primary">
+              <span data-i18n="hero.cta_primary">Umów bezpłatną konsultację 30 min</span>
+              <svg class="ipm-btn__arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+            <a href="#wdrozenia" class="ipm-btn ipm-btn--outline-on-dark" data-i18n="hero.cta_secondary">Zobacz przykłady wdrożeń</a>
+          </div>
+          <ul class="ipm-hero__trust">
+            <li data-i18n="hero.trust1">Konsultacja wstępna 30 min</li>
+            <li data-i18n="hero.trust2">Realne wdrożenie zamiast wielkich obietnic</li>
+            <li data-i18n="hero.trust3">Transfer kompetencji do zespołu</li>
+          </ul>
+
+          <div class="ipm-stats">
+            <div class="ipm-stats__item">
+              <p class="ipm-stats__val" data-i18n="metrics.s1_val">20+</p>
+              <p class="ipm-stats__lbl" data-i18n="metrics.s1_lbl">lat praktyki w projektach strategicznych</p>
             </div>
-            <div class="py-4 md:px-6">
-              <p class="text-4xl font-black text-sky-700 tracking-tight" data-i18n="metrics.s2_val">3 mln zł</p>
-              <p class="mt-2 text-sm font-semibold leading-relaxed text-slate-600 uppercase tracking-wide text-[11px]" data-i18n="metrics.s2_lbl">wsparcia B+R w projekcie OZE (case poniżej)</p>
+            <div class="ipm-stats__item">
+              <p class="ipm-stats__val" data-i18n="metrics.s2_val">3 mln zł</p>
+              <p class="ipm-stats__lbl" data-i18n="metrics.s2_lbl">wsparcia B+R w projekcie OZE (case poniżej)</p>
             </div>
-            <div class="py-4 md:px-6">
-              <p class="text-4xl font-black text-sky-700 tracking-tight" data-i18n="metrics.s3_val">4–8 tyg.</p>
-              <p class="mt-2 text-sm font-semibold leading-relaxed text-slate-600 uppercase tracking-wide text-[11px]" data-i18n="metrics.s3_lbl">do pierwszych efektów pilota (zależnie od zakresu i danych)</p>
+            <div class="ipm-stats__item">
+              <p class="ipm-stats__val" data-i18n="metrics.s3_val">4–8 tyg.</p>
+              <p class="ipm-stats__lbl" data-i18n="metrics.s3_lbl">do pierwszych efektów pilota (zależnie od zakresu i danych)</p>
             </div>
-            <div class="py-4 md:px-6">
-              <p class="text-4xl font-black text-sky-700 tracking-tight" data-i18n="metrics.s4_val">-25%</p>
-              <p class="mt-2 text-sm font-semibold leading-relaxed text-slate-600 uppercase tracking-wide text-[11px]" data-i18n="metrics.s4_lbl">awarii w zanonimizowanym projekcie predykcji</p>
+            <div class="ipm-stats__item">
+              <p class="ipm-stats__val" data-i18n="metrics.s4_val">-25%</p>
+              <p class="ipm-stats__lbl" data-i18n="metrics.s4_lbl">awarii w zanonimizowanym projekcie predykcji</p>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- PAS TRZECH KROKÓW -->
+      <div class="ipm-steps-band">
+        <div class="ipm-container">
+          <ol class="ipm-steps">
+            <li class="ipm-steps__item">
+              <p class="ipm-steps__title" data-i18n="hero.card1_title">Diagnoza (7 dni)</p>
+              <p class="ipm-steps__desc" data-i18n="hero.card1_desc">priorytety i blokery</p>
+            </li>
+            <li class="ipm-steps__item">
+              <p class="ipm-steps__title" data-i18n="hero.card2_title">Plan (90 dni)</p>
+              <p class="ipm-steps__desc" data-i18n="hero.card2_desc">mapa działań i KPI</p>
+            </li>
+            <li class="ipm-steps__item">
+              <p class="ipm-steps__title" data-i18n="hero.card3_title">Pilot (4–8 tyg.)</p>
+              <p class="ipm-steps__desc" data-i18n="hero.card3_desc">wdrożenie, nie raport</p>
+            </li>
+          </ol>
+        </div>
+      </div>
 
       <!-- DLA KOGO -->
       <section id="dla-kogo" class="bg-white py-24 md:py-32 relative overflow-hidden">
