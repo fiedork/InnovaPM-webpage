@@ -393,7 +393,7 @@ const LEGACY_STYLESHEETS = [
   if (cmAt >= 0) {
     const cmBlock = css.slice(cmAt, reducedAt).replace(/\/\*[\s\S]*?\*\//g, '');
     // stany ustawiane przez cross-media.js muszą mieć style: menu (.is-open), status formularza (data-state)
-    for (const token of ['.is-open', '[data-state="success"]', '[data-state="error"]', '#language-toggle']) {
+    for (const token of ['.is-open', '[data-state="success"]', '[data-state="error"]', '#language-toggle', '.ipm-btn:disabled']) {
       if (!css.includes(token)) errors.push(`assets/site.css: missing style for '${token}' (state set by cross-media scripts)`);
     }
     if (/blur\(|backdrop-filter|(?<![a-z])scale(?:3d|X|Y)?\(/.test(cmBlock)) {

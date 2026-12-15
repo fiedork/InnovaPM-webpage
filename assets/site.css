@@ -266,6 +266,18 @@ p { overflow-wrap: break-word; }
   border-color: var(--ipm-blue-dark);
 }
 
+/* wysyłanie formularza: przycisk zablokowany przez JS */
+.ipm-btn:disabled,
+.ipm-btn[aria-disabled="true"] {
+  opacity: .65;
+  cursor: wait;
+}
+
+.ipm-btn--primary:disabled:hover {
+  background: var(--ipm-blue);
+  border-color: var(--ipm-blue);
+}
+
 .ipm-btn--outline {
   color: var(--ipm-ink);
   border-color: var(--ipm-ink);
@@ -2443,7 +2455,8 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 
   .ipm-cm-brand:hover .ipm-cm-brand__logo img,
   .ipm-cm-brand:focus-visible .ipm-cm-brand__logo img,
-  .channel-card:hover .ipm-cm-logo img { filter: none; }
+  .channel-card:hover .ipm-cm-logo img,
+  .channel-card:focus-within .ipm-cm-logo img { filter: none; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
