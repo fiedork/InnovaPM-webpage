@@ -2021,13 +2021,13 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   line-height: 1.4;
   color: var(--ipm-ink);
   background: #ffffff;
-  border: 1px solid var(--ipm-grey);
+  border: 1px solid var(--ipm-muted); /* #64748b: 4.8:1 na białym (WCAG 1.4.11) */
   border-radius: 2px;
 }
 
 .ipm-input::placeholder { color: var(--ipm-muted); opacity: 1; }
 
-.ipm-input:hover { border-color: var(--ipm-muted); }
+.ipm-input:hover { border-color: var(--ipm-text); }
 
 .ipm-input:focus {
   outline: 3px solid var(--ipm-focus);
