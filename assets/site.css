@@ -21,7 +21,7 @@
   --ipm-font: "Manrope", system-ui, sans-serif;
   --ipm-radius: 2px;
 
-  --ipm-header-h: 72px;
+  --ipm-header-h: 80px;
   --ipm-gutter: 20px;
   --ipm-section-y: 72px;
   --ipm-ease: cubic-bezier(.2, .7, .2, 1);
@@ -36,7 +36,7 @@
 
 @media (min-width: 768px) {
   :root {
-    --ipm-header-h: 84px;
+    --ipm-header-h: 104px;
     --ipm-gutter: 40px;
     --ipm-section-y: 96px;
   }
@@ -401,13 +401,14 @@ html.ipm-js .ipm-reveal.is-visible {
 
 /* Logo bez zmian: plik 535×495, wyświetlany w polu o tych proporcjach */
 .ipm-header__logo img {
-  width: 48px;
-  height: 44px;
+  width: 70px;
+  height: 64px;
   object-fit: contain;
+  mix-blend-mode: multiply; /* jasne tło pliku logo znika na białym pasku (plik bez zmian) */
 }
 
 @media (min-width: 768px) {
-  .ipm-header__logo img { width: 56px; height: 52px; }
+  .ipm-header__logo img { width: 92px; height: 85px; }
 }
 
 .ipm-nav,
