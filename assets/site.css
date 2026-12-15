@@ -841,6 +841,7 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 }
 
 .ipm-hero__accent {
+  text-wrap: balance;
   display: block;
   margin-top: .15em;
   color: var(--ipm-sky);
