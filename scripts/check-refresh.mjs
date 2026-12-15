@@ -326,6 +326,82 @@ const LEGACY_STYLESHEETS = [
   }
 }
 
+// --- Task 9: /cross-media/ PL i EN na wspólnym arkuszu, bez starych arkuszy i Intera ---
+{
+  const CROSS_MEDIA_PAGES = [
+    { page: 'cross-media/index.html', site: '../assets/site.css', reveal: '../assets/reveal.js' },
+    { page: 'cross-media/en/index.html', site: '../../assets/site.css', reveal: '../../assets/reveal.js' },
+  ];
+  const OLD_CROSS_MEDIA_STYLESHEETS = [
+    'cross-media.css',
+    'business-lines.css',
+    'header-typography.css',
+    'responsive-layout.css',
+  ];
+  // Kontrakt JS (cross-media.js): te identyfikatory i selektory muszą istnieć na obu stronach
+  const CROSS_MEDIA_JS_IDS = [
+    'brief', 'brief-attachment', 'campaign-goal', 'navigation', 'language-toggle',
+    'form-status', 'cookie-banner', 'cookie-accept', 'cookie-reject', 'cookie-settings',
+  ];
+  for (const { page, site, reveal } of CROSS_MEDIA_PAGES) {
+    const html = pageHtmlCache.get(page);
+    if (!html) continue;
+    const head = html.slice(0, html.indexOf('</head>'));
+    const escSite = site.replace(/[.]/g, '\\.');
+    if (!new RegExp(`<link\\s+rel="stylesheet"\\s+href="${escSite}\\?v=\\d{8}"`).test(head)) {
+      errors.push(`${page}: missing <link rel="stylesheet" href="${site}?v=YYYYMMDD">`);
+    }
+    for (const name of OLD_CROSS_MEDIA_STYLESHEETS) {
+      if (head.includes(name)) errors.push(`${page}: stylesheet '${name}' must not be linked`);
+    }
+    const fonts = [...head.matchAll(/<link[^>]+href="(https:\/\/fonts\.googleapis\.com\/css2[^"]*)"/g)].map((m) => m[1]);
+    if (fonts.length === 0) errors.push(`${page}: Google Fonts stylesheet link missing`);
+    for (const href of fonts) {
+      if (!href.includes('family=Manrope')) errors.push(`${page}: Google Fonts URL must request family=Manrope`);
+      if (href.includes('family=Inter')) errors.push(`${page}: Google Fonts URL must not request family=Inter`);
+    }
+    if (/\bInter\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) {
+      errors.push(`${page}: must not reference the Inter font`);
+    }
+    if (/\.ipm-reveal|class="[^"]*\bipm-reveal\b/.test(html)
+      && !new RegExp(`<script\\s+src="${reveal.replace(/[.]/g, '\\.')}(?:\\?v=\\d+)?"\\s+defer>\\s*</script>`).test(html)) {
+      errors.push(`${page}: uses ipm-reveal but is missing <script src="${reveal}" defer>`);
+    }
+    if (!/<header\b[^>]*\bclass="[^"]*\bipm-header\b/.test(html)) errors.push(`${page}: header must use .ipm-header`);
+    if (!/<footer\b[^>]*\bclass="[^"]*\bipm-footer\b/.test(html)) errors.push(`${page}: footer must use .ipm-footer`);
+    if (!/<button\b[^>]*\bclass="[^"]*\bmenu-toggle\b[^"]*"/.test(html)) errors.push(`${page}: .menu-toggle button missing (cross-media.js)`);
+    for (const id of CROSS_MEDIA_JS_IDS) {
+      if (!new RegExp(`\\bid="${id}"`).test(html)) errors.push(`${page}: missing #${id} (cross-media.js contract)`);
+    }
+    for (const tag of html.match(/<img\b[^>]*>/g) || []) {
+      for (const attr of ['alt', 'width', 'height']) {
+        if (!new RegExp(`\\s${attr}="`).test(tag)) errors.push(`${page}: <img> missing ${attr}: ${tag.slice(0, 70)}`);
+      }
+    }
+  }
+
+  let css = '';
+  try {
+    css = readFileSync(resolve(root, 'assets/site.css'), 'utf8');
+  } catch {
+    // reported above
+  }
+  const cmAt = css.indexOf('/* ---------- Cross-media ---------- */');
+  const reducedAt = css.lastIndexOf('@media (prefers-reduced-motion: reduce)');
+  if (cmAt < 0) errors.push('assets/site.css: missing "/* ---------- Cross-media ---------- */" block');
+  else if (reducedAt < cmAt) errors.push('assets/site.css: Cross-media block must come before the final reduced-motion block');
+  if (cmAt >= 0) {
+    const cmBlock = css.slice(cmAt, reducedAt).replace(/\/\*[\s\S]*?\*\//g, '');
+    // stany ustawiane przez cross-media.js muszą mieć style: menu (.is-open), status formularza (data-state)
+    for (const token of ['.is-open', '[data-state="success"]', '[data-state="error"]', '#language-toggle']) {
+      if (!css.includes(token)) errors.push(`assets/site.css: missing style for '${token}' (state set by cross-media scripts)`);
+    }
+    if (/blur\(|backdrop-filter|(?<![a-z])scale(?:3d|X|Y)?\(/.test(cmBlock)) {
+      errors.push('assets/site.css: Cross-media block must not use blur/backdrop-filter/scale');
+    }
+  }
+}
+
 const translationsSource = readFileSync(resolve(root, 'cross-media/translations.js'), 'utf8');
 const dictionary = loadCrossMediaDictionary(translationsSource);
 const crossMediaHtml = pageHtmlCache.get('cross-media/index.html');
