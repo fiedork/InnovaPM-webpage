@@ -2959,6 +2959,11 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 .ipm-footer--doc { padding-bottom: 0; }
 .ipm-footer--doc .ipm-footer__meta { padding-top: 0; }
 
+/* polityka nie ładuje home.js (brak klasy has-cookie-banner): miejsce na baner, gdy jest widoczny */
+@media (max-width: 1279px) {
+  body:has(#cookie-banner:not([hidden])) .ipm-footer--doc { padding-bottom: calc(260px + env(safe-area-inset-bottom)); }
+}
+
 /* 404 */
 .ipm-page--404 {
   display: flex;
