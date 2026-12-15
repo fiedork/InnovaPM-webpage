@@ -194,10 +194,10 @@
   <!-- Preload LCP Hero Image -->
   <link rel="preload" as="image" href="./assets/innova-hero.webp" fetchpriority="high" type="image/webp" />
 
-  <!-- Typography: Google Fonts Inter -->
+  <!-- Typography: Google Fonts Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
 
   <!-- Google tag (gtag.js) - inline on purpose: Search Console verification and
        other crawlers read the HTML source and never execute assets/analytics.js.
@@ -226,64 +226,59 @@
   <!-- Consent banner, page context and event tracking -->
   <script src="./assets/analytics.js?v=20261211"></script>
 
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="./assets/index-445a0a2a.css" />
-  <link rel="stylesheet" href="./assets/logo-lg.css?v=20260911c" />
-  <link rel="stylesheet" href="./assets/business-lines.css" />
-  <link rel="stylesheet" href="./assets/card-system.css?v=2026101301" />
-  <link rel="stylesheet" href="./assets/header-typography.css" />
-  <link rel="stylesheet" href="./assets/responsive-layout.css" />
-  <link rel="stylesheet" href="./assets/conversion-ui.css?v=20261125" />
+  <!-- Stylesheet and scroll-reveal enhancement -->
+  <link rel="stylesheet" href="./assets/site.css?v=20261215" />
+  <script src="./assets/reveal.js" defer></script>
 </head>
-<body class="advisory-page">
+<body class="ipm-body">
   <a class="skip-link" href="#main" data-i18n="skip">Przejdź do treści</a>
 
-  <div id="top" class="min-h-screen bg-[#f7f5ef] pb-20 text-slate-900 lg:pb-0">
-    <header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
-      <div class="relative mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
-        <a href="#top" class="flex items-center text-left" aria-label="InnovaPM">
-          <img src="./assets/innova-logo-cropped.webp" alt="InnovaPM" width="96" height="70" class="site-logo h-10 w-12 object-contain md:h-12 md:w-14" />
+  <div id="top" class="ipm-page">
+    <header class="ipm-header">
+      <div class="ipm-container ipm-header__bar">
+        <a href="#top" class="ipm-header__logo" aria-label="InnovaPM">
+          <img src="./assets/innova-logo-cropped.webp" alt="InnovaPM" width="96" height="70" class="site-logo" />
         </a>
 
-        <nav class="hidden items-center gap-5 lg:flex" aria-label="Main">
-          <a href="#dla-kogo" class="text-sm font-semibold text-slate-600 transition hover:text-slate-950" data-i18n="nav.for_whom">Dla kogo</a>
-          <a href="#uslugi" class="text-sm font-semibold text-slate-600 transition hover:text-slate-950" data-i18n="nav.services">Usługi</a>
-          <a href="#wspolpraca" class="text-sm font-semibold text-slate-600 transition hover:text-slate-950" data-i18n="nav.cooperation">Współpraca</a>
-          <a href="#proces" class="text-sm font-semibold text-slate-600 transition hover:text-slate-950" data-i18n="nav.process">Jak działamy</a>
-          <a href="#wdrozenia" class="text-sm font-semibold text-slate-600 transition hover:text-slate-950" data-i18n="nav.case_studies">Wdrożenia</a>
-          <a href="#o-mnie" class="text-sm font-semibold text-slate-600 transition hover:text-slate-950" data-i18n="nav.about_me">O mnie</a>
-          <a href="#faq" class="text-sm font-semibold text-slate-600 transition hover:text-slate-950" data-i18n="nav.faq">FAQ</a>
-          <a href="#wiedza" class="text-sm font-semibold text-slate-600 transition hover:text-slate-950" data-i18n="nav.blog">Know-how</a>
-          <a class="business-header-link text-sm font-semibold text-sky-700 transition hover:text-slate-950 inline-flex items-center gap-1 ml-1" href="/cross-media/" data-cta="nav_cross_media"><span data-i18n="nav.cross_media">Kampanie cross-media</span> <span aria-hidden="true" style="font-size:11px;">↗</span></a>
+        <nav class="ipm-nav" aria-label="Main">
+          <a href="#dla-kogo" class="ipm-nav__link" data-i18n="nav.for_whom">Dla kogo</a>
+          <a href="#uslugi" class="ipm-nav__link" data-i18n="nav.services">Usługi</a>
+          <a href="#wspolpraca" class="ipm-nav__link" data-i18n="nav.cooperation">Współpraca</a>
+          <a href="#proces" class="ipm-nav__link" data-i18n="nav.process">Jak działamy</a>
+          <a href="#wdrozenia" class="ipm-nav__link" data-i18n="nav.case_studies">Wdrożenia</a>
+          <a href="#o-mnie" class="ipm-nav__link" data-i18n="nav.about_me">O mnie</a>
+          <a href="#faq" class="ipm-nav__link" data-i18n="nav.faq">FAQ</a>
+          <a href="#wiedza" class="ipm-nav__link" data-i18n="nav.blog">Know-how</a>
+          <a class="ipm-nav__link ipm-nav__link--accent business-header-link" href="/cross-media/" data-cta="nav_cross_media"><span data-i18n="nav.cross_media">Kampanie cross-media</span> <span aria-hidden="true">↗</span></a>
         </nav>
 
-        <div class="hidden items-center gap-2 lg:flex">
-          <button type="button" id="lang-toggle" class="rounded-md border border-slate-200 px-3 py-2 text-xs font-bold uppercase text-slate-700 transition hover:border-sky-300 hover:text-sky-700" aria-label="Przełącz na angielski" data-i18n="nav.lang_btn" data-i18n-aria="nav.lang_aria">EN</button>
-          <a href="https://www.linkedin.com/in/kfiedorowicz" target="_blank" rel="noreferrer" class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700 transition hover:border-sky-300 hover:text-sky-700" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        <div class="ipm-header__actions">
+          <button type="button" id="lang-toggle" class="ipm-iconbtn" aria-label="Przełącz na angielski" data-i18n="nav.lang_btn" data-i18n-aria="nav.lang_aria">EN</button>
+          <a href="https://www.linkedin.com/in/kfiedorowicz" target="_blank" rel="noreferrer" class="ipm-iconbtn" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
           </a>
-          <a href="#kontakt" data-cta-location="header" class="cta-primary inline-flex items-center justify-center rounded-md text-sm font-semibold h-10 px-5 text-white transition" data-i18n="nav.cta">Umów bezpłatną konsultację 30 min</a>
+          <a href="#kontakt" data-cta-location="header" class="ipm-btn ipm-btn--primary cta-primary" data-i18n="nav.cta">Umów bezpłatną konsultację 30 min</a>
         </div>
 
-        <button type="button" id="mobile-menu-toggle" class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otwórz menu">
-          <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
-          <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        <button type="button" id="mobile-menu-toggle" class="ipm-iconbtn ipm-header__toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otwórz menu">
+          <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
       </div>
 
-      <div id="mobile-menu" class="border-t border-slate-200 bg-white px-5 py-4 lg:hidden" hidden>
-        <div class="flex flex-col gap-2">
-          <a href="#dla-kogo" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav.for_whom">Dla kogo</a>
-          <a href="#uslugi" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav.services">Usługi</a>
-          <a href="#wspolpraca" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav.cooperation">Współpraca</a>
-          <a href="#proces" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav.process">Jak działamy</a>
-          <a href="#wdrozenia" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav.case_studies">Wdrożenia</a>
-          <a href="#o-mnie" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav.about_me">O mnie</a>
-          <a href="#faq" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav.faq">FAQ</a>
-          <a href="#wiedza" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav.blog">Know-how</a>
-          <a class="business-mobile-link rounded-md px-3 py-3 text-left text-sm font-semibold text-sky-700 hover:bg-sky-50 flex items-center justify-between border-t border-slate-100 mt-1" href="/cross-media/" data-cta="mobile_nav_cross_media"><span data-i18n="nav.cross_media_mobile">Kampanie cross-media</span> <span aria-hidden="true">↗</span></a>
-          <button type="button" id="lang-toggle-mobile" class="rounded-md px-3 py-3 text-left text-sm font-semibold text-sky-700" data-i18n="nav.lang_mobile">English</button>
-          <a href="#kontakt" data-cta-location="mobile_menu" class="cta-primary mt-2 inline-flex h-10 items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white" data-i18n="nav.cta">Umów bezpłatną konsultację 30 min</a>
+      <div id="mobile-menu" class="ipm-menu" hidden>
+        <div class="ipm-container ipm-menu__list">
+          <a href="#dla-kogo" class="ipm-menu__link" data-i18n="nav.for_whom">Dla kogo</a>
+          <a href="#uslugi" class="ipm-menu__link" data-i18n="nav.services">Usługi</a>
+          <a href="#wspolpraca" class="ipm-menu__link" data-i18n="nav.cooperation">Współpraca</a>
+          <a href="#proces" class="ipm-menu__link" data-i18n="nav.process">Jak działamy</a>
+          <a href="#wdrozenia" class="ipm-menu__link" data-i18n="nav.case_studies">Wdrożenia</a>
+          <a href="#o-mnie" class="ipm-menu__link" data-i18n="nav.about_me">O mnie</a>
+          <a href="#faq" class="ipm-menu__link" data-i18n="nav.faq">FAQ</a>
+          <a href="#wiedza" class="ipm-menu__link" data-i18n="nav.blog">Know-how</a>
+          <a class="ipm-menu__link ipm-menu__link--accent business-mobile-link" href="/cross-media/" data-cta="mobile_nav_cross_media"><span data-i18n="nav.cross_media_mobile">Kampanie cross-media</span> <span aria-hidden="true">↗</span></a>
+          <button type="button" id="lang-toggle-mobile" class="ipm-menu__link ipm-menu__link--accent" data-i18n="nav.lang_mobile">English</button>
+          <a href="#kontakt" data-cta-location="mobile_menu" class="ipm-btn ipm-btn--primary cta-primary" data-i18n="nav.cta">Umów bezpłatną konsultację 30 min</a>
         </div>
       </div>
     </header>
@@ -972,52 +967,61 @@
       </section>
     </main>
 
-    <aside id="media-business-entry" class="business-entry">
-      <div class="business-entry-inner">
+    <aside id="media-business-entry" class="ipm-crosslink">
+      <div class="ipm-container ipm-crosslink__inner">
         <div>
-          <p class="business-entry-label" data-i18n="media.label">DRUGA LINIA BIZNESOWA INNOVAPM</p>
-          <h2 data-i18n="media.title">Reklama i kampanie mediowe</h2>
-          <p class="business-entry-copy" data-i18n="media.copy">Szukasz możliwości promocji swojej firmy? Poznaj kampanie radiowe, digital, prasowe i projekty specjalne ZPR.</p>
+          <p class="ipm-eyebrow ipm-crosslink__label" data-i18n="media.label">DRUGA LINIA BIZNESOWA INNOVAPM</p>
+          <h2 class="ipm-crosslink__title" data-i18n="media.title">Reklama i kampanie mediowe</h2>
+          <p class="ipm-crosslink__copy" data-i18n="media.copy">Szukasz możliwości promocji swojej firmy? Poznaj kampanie radiowe, digital, prasowe i projekty specjalne ZPR.</p>
         </div>
-        <a href="/cross-media/" data-i18n="media.link">Poznaj kampanie cross-media →</a>
+        <a href="/cross-media/" class="ipm-btn ipm-btn--outline" data-i18n="media.link">Poznaj kampanie cross-media →</a>
       </div>
     </aside>
 
-    <footer class="border-t border-slate-200 bg-white py-8">
-      <nav class="business-footer-links" aria-label="Linie biznesowe InnovaPM" data-i18n-aria="media.footer_label">
-        <a href="#uslugi" data-i18n="media.footer_advisory">Doradztwo strategiczne i technologiczne</a>
-        <a href="/cross-media/" data-i18n="nav.cross_media_mobile">Kampanie cross-media</a>
-      </nav>
-      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-sm text-slate-600 md:flex-row md:items-center md:justify-between md:px-8">
-        <p>© <span data-i18n="footer.copy">2026 InnovaPM. Wszelkie prawa zastrzeżone.</span></p>
-        <p data-i18n="footer.tagline">Strategia. Technologia. Wdrożenie.</p>
+    <footer class="ipm-footer">
+      <div class="ipm-footer__brand">
+        <div class="ipm-container ipm-footer__brand-inner">
+          <a href="#top" class="ipm-footer__logo" aria-label="InnovaPM">
+            <img src="./assets/innova-logo-cropped.webp" alt="InnovaPM" width="96" height="70" loading="lazy" />
+          </a>
+        </div>
       </div>
-      <p class="mx-auto mt-4 max-w-7xl px-5 text-center text-xs leading-5 text-slate-600 md:px-8" id="privacy">
-        <span data-i18n="footer.privacy">InnovaPM (Krzysztof Fiedorowicz) przetwarza dane osobowe z formularza kontaktowego wyłącznie w celu odpowiedzi na zapytania i umówienia konsultacji, zgodnie z RODO. O dostęp, sprostowanie lub usunięcie danych można poprosić mailowo: krzysztof@innova.pm.</span>
-        <a href="/polityka-prywatnosci/" class="font-semibold text-sky-700 underline transition hover:text-slate-950" data-i18n="contact.privacy_link">Polityka prywatności</a>
-        ·
-        <button type="button" id="cookie-settings" class="font-semibold text-sky-700 underline transition hover:text-slate-950" data-i18n="footer.cookies">Ustawienia cookies</button>
-      </p>
+      <div class="ipm-container ipm-footer__body">
+        <nav class="ipm-footer__links business-footer-links" aria-label="Linie biznesowe InnovaPM" data-i18n-aria="media.footer_label">
+          <a href="#uslugi" data-i18n="media.footer_advisory">Doradztwo strategiczne i technologiczne</a>
+          <a href="/cross-media/" data-i18n="nav.cross_media_mobile">Kampanie cross-media</a>
+        </nav>
+        <div class="ipm-footer__meta">
+          <p>© <span data-i18n="footer.copy">2026 InnovaPM. Wszelkie prawa zastrzeżone.</span></p>
+          <p class="ipm-footer__tagline" data-i18n="footer.tagline">Strategia. Technologia. Wdrożenie.</p>
+        </div>
+        <p class="ipm-footer__privacy" id="privacy">
+          <span data-i18n="footer.privacy">InnovaPM (Krzysztof Fiedorowicz) przetwarza dane osobowe z formularza kontaktowego wyłącznie w celu odpowiedzi na zapytania i umówienia konsultacji, zgodnie z RODO. O dostęp, sprostowanie lub usunięcie danych można poprosić mailowo: krzysztof@innova.pm.</span>
+          <a href="/polityka-prywatnosci/" data-i18n="contact.privacy_link">Polityka prywatności</a>
+          ·
+          <button type="button" id="cookie-settings" data-i18n="footer.cookies">Ustawienia cookies</button>
+        </p>
+      </div>
     </footer>
 
-    <div id="mobile-sticky-cta" class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur-lg lg:hidden">
-      <a href="#kontakt" data-cta-location="mobile_sticky" class="cta-primary inline-flex h-11 w-full items-center justify-center rounded-md text-sm font-bold text-white transition" data-i18n="nav.cta">Umów bezpłatną konsultację 30 min</a>
+    <div id="mobile-sticky-cta">
+      <a href="#kontakt" data-cta-location="mobile_sticky" class="ipm-btn ipm-btn--primary ipm-btn--block cta-primary" data-i18n="nav.cta">Umów bezpłatną konsultację 30 min</a>
     </div>
   </div>
 
   <!-- Cookie Consent Banner (Consent Mode v2) -->
   <aside id="cookie-banner" aria-labelledby="cookie-title" hidden style="display:none;">
-    <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-      <span aria-hidden="true" style="font-size:16px;">🍪</span>
-      <strong id="cookie-title" style="font-size:14px; color:#0c2340;" data-i18n="cookie.title">Prywatność i cookies</strong>
+    <div class="ipm-cookie__head">
+      <span class="ipm-cookie__icon" aria-hidden="true">🍪</span>
+      <strong id="cookie-title" class="ipm-cookie__title" data-i18n="cookie.title">Prywatność i cookies</strong>
     </div>
-    <p style="margin:0 0 12px; color:#475569; font-size:12.5px;">
+    <p class="ipm-cookie__body">
       <span data-i18n="cookie.body">Używamy plików cookies i narzędzi analitycznych (Google Analytics 4), aby mierzyć ruch i optymalizować działanie strony. Więcej w</span>
-      <a href="/polityka-prywatnosci/" style="color:#0369a1; text-decoration:underline; font-weight:600;" data-i18n="cookie.privacy_link">Polityce prywatności</a>.
+      <a href="/polityka-prywatnosci/" data-i18n="cookie.privacy_link">Polityce prywatności</a>.
     </p>
-    <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button type="button" id="cookie-reject" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:8px; padding:8px 14px; font-size:12px; font-weight:600; cursor:pointer;" data-i18n="cookie.reject">Tylko niezbędne</button>
-      <button type="button" id="cookie-accept" style="background:#0369a1; color:#ffffff; border:none; border-radius:8px; padding:8px 16px; font-size:12px; font-weight:600; cursor:pointer;" data-i18n="cookie.accept">Akceptuję</button>
+    <div class="ipm-cookie__actions">
+      <button type="button" id="cookie-reject" class="ipm-btn ipm-btn--outline ipm-btn--sm" data-i18n="cookie.reject">Tylko niezbędne</button>
+      <button type="button" id="cookie-accept" class="ipm-btn ipm-btn--primary ipm-btn--sm" data-i18n="cookie.accept">Akceptuję</button>
     </div>
   </aside>
 

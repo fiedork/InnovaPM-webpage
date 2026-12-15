@@ -11,7 +11,7 @@ const required = [
   'assets/index-445a0a2a.css',
   'assets/analytics.js',
   'assets/conversion-ui.css',
-  'assets/card-system.css',
+  'assets/site.css',
   'assets/card-images/audience-strategy.webp',
   'assets/card-images/audience-ai.webp',
   'assets/card-images/audience-product.webp',
@@ -45,32 +45,20 @@ for (const pattern of [
   /<script\s+type="application\/ld\+json">/,
   /<script\s+src="\.\/assets\/analytics\.js(?:\?v=\d+)?"><\/script>/,
   /<script\s+src="\.\/assets\/home\.js"><\/script>/,
-  /<link\s+rel="stylesheet"\s+href="\.\/assets\/conversion-ui\.css(?:\?v=\d+)?"/,
-  /<link\s+rel="stylesheet"\s+href="\.\/assets\/card-system\.css\?v=\d+"/,
+  /<link\s+rel="stylesheet"\s+href="\.\/assets\/site\.css\?v=\d{8}"/,
 ]) {
   if (!pattern.test(html)) errors.push(`missing index requirement: ${pattern}`);
 }
 
 const analytics = readFileSync(resolve(root, 'assets/analytics.js'), 'utf8');
 const homeScript = readFileSync(resolve(root, 'assets/home.js'), 'utf8');
-const cardSystem = readFileSync(resolve(root, 'assets/card-system.css'), 'utf8');
+const siteCss = readFileSync(resolve(root, 'assets/site.css'), 'utf8');
 for (const pattern of [
-  /#dla-kogo/,
-  /#uslugi/,
-  /#proces/,
-  /#wspolpraca/,
-  /#wdrozenia/,
-  /#wiedza/,
+  /\.ipm-section/,
   /:focus-visible/,
   /prefers-reduced-motion:\s*reduce/,
 ]) {
-  if (!pattern.test(cardSystem)) errors.push(`missing card system requirement: ${pattern}`);
-}
-
-for (const asset of required.filter((file) => file.startsWith('assets/card-images/'))) {
-  if (!cardSystem.includes(`./${asset.replace('assets/', '')}`)) {
-    errors.push(`card image is not referenced by the card system: ${asset}`);
-  }
+  if (!pattern.test(siteCss)) errors.push(`missing site.css requirement: ${pattern}`);
 }
 
 for (const pattern of [

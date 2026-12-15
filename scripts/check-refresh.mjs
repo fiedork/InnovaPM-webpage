@@ -174,6 +174,70 @@ for (const page of PAGES) {
   }
 }
 
+// --- Task 3: shared stylesheet, fonts, motion foundation (index.html) ---
+const PALETTE = new Set([
+  '#020617', '#0c2340', '#0f172a', '#475569', '#64748b', '#e2e8f0', '#f1f5f9',
+  '#f7f5ef', '#ffffff', '#0369a1', '#075985', '#38bdf8', '#e0f2fe', '#94a3b8',
+]);
+const LEGACY_STYLESHEETS = [
+  'index-445a0a2a.css',
+  'card-system.css',
+  'header-typography.css',
+  'logo-lg.css',
+  'responsive-layout.css',
+  'conversion-ui.css',
+  'business-lines.css',
+];
+
+{
+  const indexHtml = pageHtmlCache.get('index.html');
+  if (indexHtml) {
+    for (const name of LEGACY_STYLESHEETS) {
+      if (indexHtml.includes(name)) {
+        errors.push(`index.html: legacy stylesheet '${name}' must not be linked`);
+      }
+    }
+    if (!/<link\s+rel="stylesheet"\s+href="\.\/assets\/site\.css\?v=\d{8}"/.test(indexHtml)) {
+      errors.push('index.html: missing <link rel="stylesheet" href="./assets/site.css?v=YYYYMMDD">');
+    }
+    const fontHref = [...indexHtml.matchAll(/<link[^>]+href="(https:\/\/fonts\.googleapis\.com\/css2[^"]*)"/g)].map((m) => m[1]);
+    if (fontHref.length === 0) {
+      errors.push('index.html: Google Fonts stylesheet link missing');
+    }
+    for (const href of fontHref) {
+      if (!href.includes('family=Manrope')) errors.push('index.html: Google Fonts URL must request family=Manrope');
+      if (href.includes('family=Inter')) errors.push('index.html: Google Fonts URL must not request family=Inter');
+    }
+    if (!/<script\s+src="\.\/assets\/reveal\.js(?:\?v=\d+)?"\s+defer>\s*<\/script>/.test(indexHtml)) {
+      errors.push('index.html: missing <script src="./assets/reveal.js" defer>');
+    }
+  }
+
+  let siteCss = null;
+  try {
+    siteCss = readFileSync(resolve(root, 'assets/site.css'), 'utf8');
+  } catch {
+    errors.push('assets/site.css: file is missing');
+  }
+  if (siteCss !== null) {
+    for (const token of [':focus-visible', 'prefers-reduced-motion: reduce', '[hidden]', '.hidden', 'overflow-wrap']) {
+      if (!siteCss.includes(token)) errors.push(`assets/site.css: missing '${token}'`);
+    }
+    const cssNoComments = siteCss.replace(/\/\*[\s\S]*?\*\//g, '');
+    const offPalette = new Set();
+    for (const m of cssNoComments.matchAll(/#[0-9a-fA-F]{3,8}(?![\w-])/g)) {
+      const hex = m[0].toLowerCase();
+      if (!PALETTE.has(hex)) offPalette.add(hex);
+    }
+    if (offPalette.size > 0) {
+      errors.push(`assets/site.css: colours outside the palette: ${[...offPalette].join(', ')}`);
+    }
+    if (/\bInter\b/.test(cssNoComments)) {
+      errors.push('assets/site.css: must not reference the Inter font');
+    }
+  }
+}
+
 const translationsSource = readFileSync(resolve(root, 'cross-media/translations.js'), 'utf8');
 const dictionary = loadCrossMediaDictionary(translationsSource);
 const crossMediaHtml = pageHtmlCache.get('cross-media/index.html');
