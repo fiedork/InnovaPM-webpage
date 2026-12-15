@@ -124,6 +124,7 @@ fi
 CHROME_COMMON=(
   "--headless=new"
   "--hide-scrollbars"
+  "--force-prefers-reduced-motion"
   "--virtual-time-budget=5000"
   "--user-data-dir=$TMP_PROFILE"
   "--no-first-run"

@@ -1285,6 +1285,7 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   margin-top: 12px;
   font-size: 16px;
   line-height: 1.65;
+  max-width: 62ch;
   color: rgba(255, 255, 255, .8);
 }
 
@@ -1334,6 +1335,19 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   .ipm-process__step::before {
     top: -6px;
     left: 0;
+  }
+
+  /* akapity kroków w jednej linii startu, nawet gdy tytuły zawijają się różnie */
+  @supports (grid-template-rows: subgrid) {
+    .ipm-process { grid-template-rows: auto auto auto; }
+
+    .ipm-process__step {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-content: start;
+    }
   }
 }
 
