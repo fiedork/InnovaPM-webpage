@@ -1717,6 +1717,11 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   object-position: 50% 18%;
 }
 
+/* szerokie ekrany: kadr poziomy, przycinamy dół zamiast czubka głowy */
+@media (min-width: 1280px) {
+  .ipm-about__portrait img { object-position: 50% 3%; }
+}
+
 .ipm-about__panel {
   min-width: 0;
   padding: 56px var(--ipm-gutter) 64px;
