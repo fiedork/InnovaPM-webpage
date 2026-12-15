@@ -1237,6 +1237,233 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   .ipm-cta-band__title { font-size: 28px; }
 }
 
+/* ---------- Jak działamy ---------- */
+/* Granat #020617 (nie #0c2340), żeby sekcja odcinała się od pasa CTA nad nią */
+.ipm-section--process { background: var(--ipm-navy); }
+
+/* < 1024 px: oś pionowa po lewej; ≥ 1024 px: oś pozioma, cztery kolumny */
+.ipm-process { padding-left: 6px; }
+
+.ipm-process__step {
+  position: relative;
+  padding: 0 0 44px 32px;
+  border-left: 1px solid rgba(255, 255, 255, .18);
+}
+
+.ipm-process__step:last-child { padding-bottom: 0; }
+
+/* kropka-znacznik na osi */
+.ipm-process__step::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ipm-sky);
+}
+
+.ipm-process__num {
+  display: block;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ipm-sky);
+}
+
+.ipm-process__title {
+  margin-top: 22px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.ipm-process__text {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .8);
+}
+
+/* Trzy wyróżniki: lista z kreską; w jednej linii dopiero od 1100 px (PL i EN mieszczą się w 1020 px) */
+.ipm-process-points {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+}
+
+.ipm-process-points__item {
+  position: relative;
+  padding-left: 30px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.ipm-process-points__item + .ipm-process-points__item { margin-top: 10px; }
+
+.ipm-process-points__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .75em;
+  width: 18px;
+  height: 2px;
+  background: var(--ipm-sky);
+}
+
+@media (min-width: 1024px) {
+  .ipm-process {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-left: 0;
+  }
+
+  .ipm-process__step {
+    padding: 44px 32px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, .18);
+  }
+
+  .ipm-process__step:last-child { padding-right: 0; }
+
+  .ipm-process__step::before {
+    top: -6px;
+    left: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ipm-process-points {
+    display: flex;
+    align-items: center;
+    margin-top: 72px;
+    padding-top: 32px;
+    white-space: nowrap;
+  }
+
+  .ipm-process-points__item,
+  .ipm-process-points__item + .ipm-process-points__item {
+    margin-top: 0;
+    padding-left: 0;
+  }
+
+  .ipm-process-points__item::before {
+    position: static;
+    display: inline-block;
+    width: 24px;
+    margin-inline: 18px;
+    vertical-align: middle;
+  }
+
+  .ipm-process-points__item:first-child::before { display: none; }
+}
+
+/* ---------- Współpraca ---------- */
+.ipm-split-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px 40px;
+}
+
+.ipm-split-panels__item { min-width: 0; }
+
+.ipm-split-panels__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--ipm-navy-2);
+}
+
+.ipm-split-panels__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--ipm-photo-filter);
+}
+
+.ipm-split-panels__body { padding-top: 28px; }
+
+.ipm-split-panels__body::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin-bottom: 22px;
+  background: var(--ipm-blue);
+}
+
+.ipm-split-panels__title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.ipm-split-panels__text {
+  margin-top: 14px;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* „Jak pracujemy”: siatka 2×N z liniami, numery z licznika CSS */
+.ipm-principles { margin-top: 72px; }
+
+.ipm-principles__title {
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.ipm-principles__list {
+  counter-reset: ipm-principle;
+  border-top: 1px solid var(--ipm-line);
+}
+
+.ipm-principles__item {
+  counter-increment: ipm-principle;
+  position: relative;
+  padding: 20px 0 22px 48px;
+  border-bottom: 1px solid var(--ipm-line);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ipm-ink);
+}
+
+.ipm-principles__item::before {
+  content: counter(ipm-principle, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 24px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .06em;
+  color: var(--ipm-blue);
+}
+
+@media (min-width: 768px) {
+  .ipm-principles__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 60px;
+  }
+}
+
+@media (min-width: 900px) {
+  .ipm-split-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .ipm-split-panels__title { font-size: 30px; }
+
+  .ipm-principles { margin-top: 96px; }
+}
+
 /* ---------- 14. Ruch ograniczony ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
