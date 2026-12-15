@@ -353,17 +353,6 @@ p { overflow-wrap: break-word; }
   pointer-events: none;
 }
 
-.ipm-tile__num {
-  position: absolute;
-  left: 20px;
-  bottom: 16px;
-  z-index: 2;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  color: #ffffff;
-}
-
 .ipm-tile__body { padding-top: 24px; }
 .ipm-tile__title { font-size: 24px; }
 .ipm-tile__text { margin-top: 12px; font-size: 16px; line-height: 1.6; }
@@ -1110,21 +1099,6 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 
 .ipm-sectors__item { margin-right: 24px; }
 
-/* separator (kreska z CSS) dopiero tam, gdzie pozycje mieszczą się w jednej linii */
-@media (min-width: 640px) {
-  .ipm-sectors__item { margin-right: 0; }
-
-  .ipm-sectors__item + .ipm-sectors__item::before {
-    content: "";
-    display: inline-block;
-    width: 18px;
-    height: 2px;
-    margin-inline: 14px;
-    vertical-align: middle;
-    background: var(--ipm-sky);
-  }
-}
-
 @media (min-width: 768px) {
   .ipm-sectors { margin-top: 56px; font-size: 17px; }
 
@@ -1132,8 +1106,21 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
     flex: 0 0 auto;
     margin: 0 28px 0 0;
   }
+}
 
-  .ipm-sectors__item + .ipm-sectors__item::before { margin-inline: 18px; width: 24px; }
+/* separator (kreska z CSS) dopiero tam, gdzie cały pasek mieści się w jednej linii (PL i EN) */
+@media (min-width: 1024px) {
+  .ipm-sectors__item { margin-right: 0; }
+
+  .ipm-sectors__item + .ipm-sectors__item::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    margin-inline: 18px;
+    vertical-align: middle;
+    background: var(--ipm-sky);
+  }
 }
 
 /* ---------- Usługi ---------- */
