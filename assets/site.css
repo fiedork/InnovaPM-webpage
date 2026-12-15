@@ -1478,6 +1478,311 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   .ipm-principles { margin-top: 96px; }
 }
 
+/* ---------- Wdrożenia ---------- */
+.ipm-cases-note {
+  max-width: 78ch;
+  margin: -8px 0 40px;
+  padding-left: 20px;
+  border-left: 2px solid var(--ipm-blue);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ipm-text);
+}
+
+.ipm-cases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.ipm-case {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--ipm-line);
+}
+
+/* Zdjęcie z kluczową liczbą: granatowa nakładka pod tekstem (kontrast podpisu ≥ 4,5:1) */
+.ipm-case__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--ipm-navy-2);
+  container-type: inline-size;
+}
+
+.ipm-case__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--ipm-photo-filter);
+}
+
+.ipm-case__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(2, 6, 23, .92) 0%, rgba(2, 6, 23, .82) 38%, rgba(2, 6, 23, .5) 70%, rgba(2, 6, 23, .1) 100%);
+}
+
+.ipm-case__stat {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.ipm-case__stat-val {
+  display: block;
+  font-size: 44px;
+  font-size: clamp(40px, 15cqw, 64px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: normal;
+}
+
+.ipm-case__stat-lbl {
+  display: block;
+  max-width: 30ch;
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ipm-case--featured .ipm-case__stat-val {
+  font-size: 44px;
+  font-size: clamp(44px, 17cqw, 110px);
+}
+
+.ipm-case__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 28px 20px 32px;
+}
+
+.ipm-case__title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ipm-ink);
+}
+
+.ipm-case__ba {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.ipm-case__before,
+.ipm-case__after { padding-left: 16px; }
+
+.ipm-case__before { border-left: 2px solid var(--ipm-line); }
+.ipm-case__after { border-left: 2px solid var(--ipm-sky); }
+
+.ipm-case__tag {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ipm-muted);
+}
+
+.ipm-case__after .ipm-case__tag { color: var(--ipm-blue); }
+
+.ipm-case__text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ipm-text);
+}
+
+.ipm-case__after .ipm-case__text {
+  font-weight: 600;
+  color: var(--ipm-ink);
+}
+
+.ipm-case__limit {
+  margin: 24px 0 28px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ipm-muted);
+}
+
+.ipm-case__quote {
+  margin: auto 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--ipm-line);
+}
+
+.ipm-case__quote-text {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ipm-ink);
+}
+
+.ipm-case__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ipm-muted);
+}
+
+.ipm-case__avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--ipm-radius);
+  background: var(--ipm-mist);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ipm-text);
+}
+
+@media (min-width: 768px) {
+  .ipm-case__body { padding: 36px 36px 40px; }
+  .ipm-case__stat { left: 28px; right: 28px; bottom: 28px; }
+}
+
+@media (min-width: 900px) {
+  .ipm-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .ipm-case--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .ipm-case--featured .ipm-case__media {
+    aspect-ratio: auto;
+    min-height: 560px;
+  }
+
+  .ipm-case--featured .ipm-case__media::after {
+    background: linear-gradient(0deg, rgba(2, 6, 23, .92) 0%, rgba(2, 6, 23, .8) 25%, rgba(2, 6, 23, .35) 55%, rgba(2, 6, 23, 0) 90%);
+  }
+
+  .ipm-case--featured .ipm-case__media img { object-position: 50% 60%; }
+  .ipm-case--featured .ipm-case__stat { left: 44px; right: 44px; bottom: 40px; }
+  .ipm-case--featured .ipm-case__body { padding: 56px; }
+  .ipm-case--featured .ipm-case__title { font-size: 36px; }
+  .ipm-case--featured .ipm-case__text { font-size: 17px; line-height: 1.65; }
+  .ipm-case--featured .ipm-case__quote-text { font-size: 20px; line-height: 1.45; }
+  .ipm-case__title { font-size: 26px; }
+}
+
+/* ---------- O mnie ---------- */
+.ipm-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--ipm-navy-2);
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+/* mobile: portret 4:5 nad tekstem; twarz w górnej części kadru (object-position 50% 18%) */
+.ipm-about__portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--ipm-navy-2);
+}
+
+.ipm-about__portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.ipm-about__panel {
+  min-width: 0;
+  padding: 56px var(--ipm-gutter) 64px;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ipm-about__inner { max-width: 600px; }
+
+.ipm-about__title {
+  margin-top: 18px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.ipm-about__text { margin-top: 8px; }
+
+.ipm-about__text p {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ipm-about__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.ipm-about__link-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .ipm-about__panel { padding-block: 80px 88px; }
+  .ipm-about__title { font-size: 48px; }
+  .ipm-about__text p { font-size: 18px; }
+}
+
+@media (min-width: 900px) {
+  .ipm-about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    min-height: 640px;
+  }
+
+  .ipm-about__portrait { aspect-ratio: auto; }
+
+  .ipm-about__panel {
+    display: flex;
+    align-items: center;
+    padding: 96px 48px 96px 56px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ipm-about__panel { padding: 110px 90px 110px 80px; }
+  .ipm-about__title { font-size: 58px; }
+}
+
 /* ---------- 14. Ruch ograniczony ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,

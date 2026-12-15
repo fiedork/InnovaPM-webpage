@@ -8,9 +8,25 @@ import {
   stripNonMarkupBlocks,
 } from './make-refresh-baseline.mjs';
 
-// Populated in later tasks (e.g. Task 7 stat captions on case studies)
-const ALLOWED_ADDED_TEXT = [];
-const ALLOWED_NEW_I18N_KEYS = [];
+// Task 7: stat captions on case studies (owner-approved new text)
+const ALLOWED_ADDED_TEXT = [
+  '+40%', 'satysfakcji klienta',
+  '3 mies.', 'do gotowego MVP',
+  '3 mln zł', 'finansowania na kluczowe projekty B+R',
+];
+const ALLOWED_NEW_I18N_KEYS = [
+  'cases.c1_stat_val', 'cases.c1_stat_lbl',
+  'cases.c2_stat_val', 'cases.c2_stat_lbl',
+  'cases.c3_stat_val', 'cases.c3_stat_lbl',
+];
+const STAT_CAPTIONS = {
+  'cases.c1_stat_val': { pl: '+40%', en: '+40%' },
+  'cases.c1_stat_lbl': { pl: 'satysfakcji klienta', en: 'customer satisfaction' },
+  'cases.c2_stat_val': { pl: '3 mies.', en: '3 months' },
+  'cases.c2_stat_lbl': { pl: 'do gotowego MVP', en: 'to a ready MVP' },
+  'cases.c3_stat_val': { pl: '3 mln zł', en: 'PLN 3M' },
+  'cases.c3_stat_lbl': { pl: 'finansowania na kluczowe projekty B+R', en: 'funding for key R&D projects' },
+};
 
 const root = resolve(import.meta.dirname, '..');
 const fixturePath = resolve(root, 'scripts/fixtures/refresh-baseline.json');
@@ -136,6 +152,19 @@ for (const page of PAGES) {
 
     const homeJs = readFileSync(resolve(root, 'assets/home.js'), 'utf8');
     const enKeys = extractHomeEnKeys(homeJs);
+
+    // Task 7: stat captions exist with exact PL text in index.html and exact EN text in home.js
+    const enBlockSource = homeJs.match(/\bvar\s+EN\s*=\s*\{([\s\S]*?)\n\s*\};/)[1];
+    for (const [key, { pl, en }] of Object.entries(STAT_CAPTIONS)) {
+      if (current.i18n[key] !== pl) {
+        errors.push(`index.html: ${key} must be ${JSON.stringify(pl)} (got ${JSON.stringify(current.i18n[key])})`);
+      }
+      const enMatch = enBlockSource.match(new RegExp(`^\\s*['"]${key.replace('.', '\\.')}['"]\\s*:\\s*(['"])(.*)\\1\\s*,?\\s*$`, 'm'));
+      const enValue = enMatch ? enMatch[2].replace(/\\(['"])/g, '$1') : undefined;
+      if (enValue !== en) {
+        errors.push(`assets/home.js: EN ${key} must be ${JSON.stringify(en)} (got ${JSON.stringify(enValue)})`);
+      }
+    }
     for (const key of Object.keys(current.i18n)) {
       const dictKey = key.replace(/^(?:ph|aria):/, '');
       if (!enKeys.has(dictKey)) {
