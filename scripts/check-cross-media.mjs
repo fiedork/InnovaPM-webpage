@@ -6,9 +6,16 @@ import vm from 'node:vm';
 const root = resolve(import.meta.dirname, '..');
 const html = readFileSync(resolve(root, 'cross-media/index.html'), 'utf8');
 const source = readFileSync(resolve(root, 'cross-media/cross-media.js'), 'utf8');
-const stylesheet = readFileSync(resolve(root, 'cross-media/cross-media.css'), 'utf8');
+const stylesheet = readFileSync(resolve(root, 'assets/site.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 for (const [, selector] of stylesheet.matchAll(/(?:^|[{}])([^{}]*\bnav\b[^{}]*)\{/g)) {
-  assert.ok(selector.trim().startsWith('.site-header nav'), `Header navigation CSS must not affect footer: ${selector}`);
+  for (const part of selector.split(',')) {
+    const trimmed = part.trim();
+    if (!/\bnav\b/.test(trimmed)) continue;
+    assert.ok(
+      trimmed.startsWith('.ipm-nav') || trimmed.startsWith('.ipm-header nav'),
+      `Header navigation CSS must not affect footer: ${trimmed}`,
+    );
+  }
 }
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(new Set(ids).size, ids.length, 'IDs must be unique');
