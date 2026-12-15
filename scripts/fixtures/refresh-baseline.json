@@ -1864,7 +1864,13 @@
       "nav_cross_media",
       "uslugi",
       "wdrozenia"
-    ]
+    ],
+    "conversionCtas": [
+      "faq",
+      "uslugi",
+      "wdrozenia"
+    ],
+    "ctaPrimaryCount": 5
   },
   "cross-media/index.html": {
     "words": [
@@ -3158,7 +3164,9 @@
       "scenario_industry",
       "scenario_launch",
       "scenario_local"
-    ]
+    ],
+    "conversionCtas": [],
+    "ctaPrimaryCount": 0
   },
   "cross-media/en/index.html": {
     "words": [
@@ -4619,7 +4627,9 @@
       "scenario_industry",
       "scenario_launch",
       "scenario_local"
-    ]
+    ],
+    "conversionCtas": [],
+    "ctaPrimaryCount": 0
   },
   "404.html": {
     "words": [
@@ -4687,7 +4697,9 @@
     ],
     "ids": [],
     "i18n": {},
-    "ctaLocations": []
+    "ctaLocations": [],
+    "conversionCtas": [],
+    "ctaPrimaryCount": 0
   },
   "polityka-prywatnosci/index.html": {
     "words": [
@@ -5265,7 +5277,9 @@
       "scope"
     ],
     "i18n": {},
-    "ctaLocations": []
+    "ctaLocations": [],
+    "conversionCtas": [],
+    "ctaPrimaryCount": 0
   },
   "crossMediaKnownMissing": [
     "Do góry ↑",

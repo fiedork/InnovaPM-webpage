@@ -45,7 +45,7 @@ function getAttrValue(attrs, attrName) {
   return match ? normalizeSpace(match[1]) : '';
 }
 
-/** Extract words, ids, i18n map, and CTA locations from an HTML document. */
+/** Extract words, ids, i18n map, CTA attributes, and cta-primary count from an HTML document. */
 export function extractPageData(html) {
   const stripped = stripNonMarkupBlocks(html);
   const visibleText = decodeEntities(stripped.replace(/<[^>]+>/g, ' '));
@@ -55,6 +55,22 @@ export function extractPageData(html) {
   const ctaLocations = [
     ...new Set([...stripped.matchAll(/\bdata-cta(?:-location)?="([^"]+)"/g)].map((m) => m[1])),
   ].sort();
+  const conversionCtas = [
+    ...stripped.matchAll(/\bdata-conversion-cta=(?:"([^"]*)"|'([^']*)')/g),
+  ]
+    .map((m) => normalizeSpace(m[1] ?? m[2] ?? ''))
+    .filter(Boolean)
+    .sort();
+
+  let ctaPrimaryCount = 0;
+  for (const tagMatch of stripped.matchAll(/<[a-zA-Z][a-zA-Z0-9-]*\b([^>]*)>/g)) {
+    const classMatch = tagMatch[1].match(/\bclass=(?:"([^"]*)"|'([^']*)')/);
+    if (!classMatch) continue;
+    const classes = (classMatch[1] ?? classMatch[2] ?? '').trim().split(/\s+/);
+    if (classes.includes('cta-primary')) {
+      ctaPrimaryCount += 1;
+    }
+  }
 
   const i18nEntries = new Map();
   const i18nElements = [];
@@ -81,7 +97,7 @@ export function extractPageData(html) {
     [...i18nEntries.entries()].sort(([a], [b]) => a.localeCompare(b)),
   );
 
-  return { words, ids, i18n, ctaLocations, i18nElements };
+  return { words, ids, i18n, ctaLocations, conversionCtas, ctaPrimaryCount, i18nElements };
 }
 
 /** Safely evaluate cross-media/translations.js and return the dictionary object. */
@@ -134,8 +150,8 @@ function main() {
 
   for (const page of PAGES) {
     const html = readGitBlob(root, BASELINE_COMMIT, page);
-    const { words, ids, i18n, ctaLocations } = extractPageData(html);
-    baseline[page] = { words, ids, i18n, ctaLocations };
+    const { words, ids, i18n, ctaLocations, conversionCtas, ctaPrimaryCount } = extractPageData(html);
+    baseline[page] = { words, ids, i18n, ctaLocations, conversionCtas, ctaPrimaryCount };
   }
 
   const translationsSource = readGitBlob(root, BASELINE_COMMIT, 'cross-media/translations.js');

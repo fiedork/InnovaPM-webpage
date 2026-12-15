@@ -17,17 +17,17 @@ const fixturePath = resolve(root, 'scripts/fixtures/refresh-baseline.json');
 const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'));
 const errors = [];
 
-function countWords(words) {
+function countOccurrences(items) {
   const counts = new Map();
-  for (const word of words) {
-    counts.set(word, (counts.get(word) || 0) + 1);
+  for (const item of items) {
+    counts.set(item, (counts.get(item) || 0) + 1);
   }
   return counts;
 }
 
 function diffWords(expectedWords, currentWords, allowedPhrases) {
-  const expectedCounts = countWords(expectedWords);
-  const currentCounts = countWords(currentWords);
+  const expectedCounts = countOccurrences(expectedWords);
+  const currentCounts = countOccurrences(currentWords);
   const allowedCounts = new Map();
 
   for (const phrase of allowedPhrases) {
@@ -148,6 +148,29 @@ for (const page of PAGES) {
   const missingCtas = expected.ctaLocations.filter((loc) => !currentCtas.has(loc));
   if (missingCtas.length > 0) {
     errors.push(`${page}: missing CTA locations: ${missingCtas.join(', ')}`);
+  }
+
+  if (!Array.isArray(expected.conversionCtas) || typeof expected.ctaPrimaryCount !== 'number') {
+    errors.push(`Fixture missing conversionCtas/ctaPrimaryCount for ${page}`);
+  } else {
+    const expectedConvCounts = countOccurrences(expected.conversionCtas);
+    const currentConvCounts = countOccurrences(current.conversionCtas);
+    const missingConvCtas = [];
+    for (const [val, expCount] of expectedConvCounts.entries()) {
+      const curCount = currentConvCounts.get(val) || 0;
+      for (let i = 0; i < expCount - curCount; i += 1) {
+        missingConvCtas.push(val);
+      }
+    }
+    if (missingConvCtas.length > 0) {
+      errors.push(`${page}: missing data-conversion-cta values: ${missingConvCtas.join(', ')}`);
+    }
+
+    if (current.ctaPrimaryCount < expected.ctaPrimaryCount) {
+      errors.push(
+        `${page}: expected at least ${expected.ctaPrimaryCount} elements with class 'cta-primary', found ${current.ctaPrimaryCount}`,
+      );
+    }
   }
 }
 
