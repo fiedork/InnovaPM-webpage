@@ -1024,6 +1024,232 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   }
 }
 
+/* ---------- Dla kogo ---------- */
+/* Cztery problemy jako numerowane wiersze (numer z licznika CSS), bez zdjęć */
+.ipm-problems {
+  counter-reset: ipm-problem;
+  border-top: 1px solid var(--ipm-line);
+}
+
+.ipm-problems__row {
+  counter-increment: ipm-problem;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--ipm-line);
+}
+
+.ipm-problems__row::before {
+  content: counter(ipm-problem, decimal-leading-zero);
+  padding-top: .55em;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .06em;
+  color: var(--ipm-blue);
+}
+
+.ipm-problems__text {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ipm-ink);
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .ipm-problems__text { font-size: 26px; }
+}
+
+@media (min-width: 900px) {
+  .ipm-problems {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 60px;
+  }
+
+  .ipm-problems__row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding: 36px 0 40px;
+  }
+
+  .ipm-problems__text { font-size: 28px; }
+}
+
+@media (min-width: 1100px) {
+  .ipm-problems__text { font-size: 30px; }
+}
+
+/* Pasek „Wybrane branże”: jedna linia, separatory z CSS */
+.ipm-sectors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+  margin-top: 40px;
+  padding: 22px 0;
+  border-top: 1px solid var(--ipm-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ipm-ink);
+}
+
+.ipm-sectors__label {
+  flex: 0 0 100%;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ipm-blue);
+}
+
+.ipm-sectors__item { margin-right: 24px; }
+
+/* separator (kreska z CSS) dopiero tam, gdzie pozycje mieszczą się w jednej linii */
+@media (min-width: 640px) {
+  .ipm-sectors__item { margin-right: 0; }
+
+  .ipm-sectors__item + .ipm-sectors__item::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    margin-inline: 14px;
+    vertical-align: middle;
+    background: var(--ipm-sky);
+  }
+}
+
+@media (min-width: 768px) {
+  .ipm-sectors { margin-top: 56px; font-size: 17px; }
+
+  .ipm-sectors__label {
+    flex: 0 0 auto;
+    margin: 0 28px 0 0;
+  }
+
+  .ipm-sectors__item + .ipm-sectors__item::before { margin-inline: 18px; width: 24px; }
+}
+
+/* ---------- Usługi ---------- */
+.ipm-section--services { background: var(--ipm-paper); }
+
+.ipm-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px 24px;
+}
+
+.ipm-tile__media { aspect-ratio: 4 / 5; }
+
+.ipm-tile__media img { display: block; }
+
+.ipm-tile__body { display: flex; flex: 1; flex-direction: column; }
+
+.ipm-tile__title { margin: 0; line-height: 1.2; font-weight: 800; }
+
+.ipm-tile__text { flex: 1; }
+
+.ipm-tiles { counter-reset: ipm-tile; }
+.ipm-tile { counter-increment: ipm-tile; }
+
+.ipm-tile__media::before {
+  content: counter(ipm-tile, decimal-leading-zero);
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: #ffffff;
+}
+
+.ipm-tile__list {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ipm-line);
+}
+
+.ipm-tile__list li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ipm-ink);
+}
+
+.ipm-tile__list li + li { margin-top: 10px; }
+
+.ipm-tile__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .75em;
+  width: 18px;
+  height: 2px;
+  background: var(--ipm-sky);
+}
+
+@media (min-width: 640px) {
+  .ipm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .ipm-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- CTA band ---------- */
+/* Pełnoszerokościowy granatowy pas; markup z atrybutami analityki zostaje bez zmian */
+.ipm-cta-band {
+  background: var(--ipm-navy-2);
+  color: rgba(255, 255, 255, .8);
+  --ipm-focus: var(--ipm-sky);
+}
+
+.ipm-cta-band__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  padding-block: 48px;
+}
+
+.ipm-cta-band__title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.ipm-cta-band__copy {
+  margin-top: 10px;
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ipm-cta-band__inner .ipm-btn { flex: none; }
+
+@media (min-width: 768px) {
+  .ipm-cta-band__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding-block: 56px;
+  }
+
+  .ipm-cta-band__title { font-size: 28px; }
+}
+
 /* ---------- 14. Ruch ograniczony ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
