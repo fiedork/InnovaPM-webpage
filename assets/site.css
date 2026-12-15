@@ -82,8 +82,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 [tabindex="-1"]:focus { outline: none; }
 
-section[id], footer[id] { scroll-margin-top: calc(var(--ipm-header-h) + 8px); }
-
 /* Utilities wymagane przez JS (home.js przełącza atrybut hidden i klasę .hidden) */
 [hidden] { display: none !important; }
 .hidden { display: none !important; }
@@ -604,6 +602,7 @@ html.ipm-js .ipm-reveal.is-visible {
 
 /* Biały pas z logo: logo zostaje bez zmian i jest czytelne */
 .ipm-footer__brand {
+  --ipm-focus: var(--ipm-blue);
   background: #ffffff;
   border-bottom: 1px solid var(--ipm-line);
 }
@@ -702,6 +701,10 @@ html.ipm-js .ipm-reveal.is-visible {
 }
 
 #mobile-sticky-cta .ipm-btn { min-height: 48px; padding: 12px 10px; font-size: 15px; }
+
+@media (min-width: 768px) {
+  #mobile-sticky-cta .ipm-btn { max-width: 420px; margin-inline: auto; }
+}
 
 @media (min-width: 1280px) {
   #mobile-sticky-cta { display: none; }
