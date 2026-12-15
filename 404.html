@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="/assets/innova-logo-cropped.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
@@ -36,75 +36,39 @@
     }
   </script>
   <script src="/assets/analytics.js?v=20261211"></script>
-  <style>
-    body {
-      margin: 0;
-      background: #f7f5ef;
-      color: #0c2340;
-      font-family: Inter, system-ui, sans-serif;
-      line-height: 1.65;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 56px 20px 72px;
-    }
-    .eyebrow {
-      margin: 0 0 8px;
-      color: #0284c7;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .code {
-      margin: 0 0 4px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    h1 {
-      margin: 0 0 16px;
-      font-size: 32px;
-      line-height: 1.25;
-    }
-    p { margin: 0 0 20px; }
-    ul { margin: 0 0 24px; padding-left: 20px; }
-    li { margin-bottom: 6px; }
-    a { color: #0284c7; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 8px;
-    }
-    .actions a {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .actions .primary { background: #0284c7; color: #ffffff; }
-    .actions .secondary { background: #ffffff; color: #0c2340; border: 1px solid #e2e8f0; }
-  </style>
+  <link rel="stylesheet" href="/assets/site.css?v=20261215" />
 </head>
-<body>
-  <main>
-    <p class="eyebrow">InnovaPM</p>
-    <p class="code">Błąd 404</p>
-    <h1>Ten adres nie istnieje</h1>
-    <p>Strona, której szukasz, mogła zmienić adres lub nigdy nie istniała. Sprawdź jeden z poniższych adresów.</p>
-    <ul>
-      <li><a href="/">Doradztwo strategiczne, technologia i wdrożenia AI dla MŚP</a></li>
-      <li><a href="/cross-media/">Kampanie cross-media ZPR — radio, digital i prasa</a></li>
-      <li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li>
-    </ul>
-    <p>Nie znalazłeś tego, czego szukasz? Napisz: <a href="mailto:krzysztof@innova.pm">krzysztof@innova.pm</a>.</p>
-    <div class="actions">
-      <a class="primary" href="/">Przejdź do strony głównej</a>
-      <a class="secondary" href="/cross-media/">Zobacz kampanie cross-media</a>
-    </div>
-  </main>
+<body class="ipm-body">
+  <div class="ipm-page ipm-page--404">
+    <header class="ipm-header">
+      <div class="ipm-container ipm-header__bar">
+        <a href="/" class="ipm-header__logo" aria-label="InnovaPM — strona główna">
+          <img src="/assets/innova-logo-cropped.webp" alt="InnovaPM" width="96" height="70" />
+        </a>
+      </div>
+    </header>
+    <main>
+      <section class="ipm-section ipm-section--navy ipm-404">
+        <div class="ipm-container">
+          <div class="ipm-404__inner">
+            <p class="ipm-eyebrow ipm-eyebrow--on-dark">InnovaPM</p>
+            <p class="ipm-404__code"><span class="ipm-404__label">Błąd</span> <span class="ipm-404__num">404</span></p>
+            <h1 class="ipm-404__title">Ten adres nie istnieje</h1>
+            <p class="ipm-404__lead">Strona, której szukasz, mogła zmienić adres lub nigdy nie istniała. Sprawdź jeden z poniższych adresów.</p>
+            <ul class="ipm-404__links">
+              <li><a class="ipm-link ipm-link--on-dark" href="/">Doradztwo strategiczne, technologia i wdrożenia AI dla MŚP</a></li>
+              <li><a class="ipm-link ipm-link--on-dark" href="/cross-media/">Kampanie cross-media ZPR — radio, digital i prasa</a></li>
+              <li><a class="ipm-link ipm-link--on-dark" href="/polityka-prywatnosci/">Polityka prywatności</a></li>
+            </ul>
+            <p class="ipm-404__contact">Nie znalazłeś tego, czego szukasz? Napisz: <a class="ipm-link ipm-link--on-dark" href="mailto:krzysztof@innova.pm">krzysztof@innova.pm</a>.</p>
+            <div class="ipm-404__actions">
+              <a class="ipm-btn ipm-btn--primary" href="/">Przejdź do strony głównej</a>
+              <a class="ipm-btn ipm-btn--outline-on-dark" href="/cross-media/">Zobacz kampanie cross-media</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

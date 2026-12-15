@@ -402,6 +402,63 @@ const LEGACY_STYLESHEETS = [
   }
 }
 
+// --- Task 10: 404.html i polityka-prywatnosci/index.html na wspólnym arkuszu, Manrope, bez Intera ---
+{
+  const AUX_PAGES = ['404.html', 'polityka-prywatnosci/index.html'];
+  for (const page of AUX_PAGES) {
+    const html = pageHtmlCache.get(page);
+    if (!html) continue;
+    const head = html.slice(0, html.indexOf('</head>'));
+    if (!/<link\s+rel="stylesheet"\s+href="\/assets\/site\.css\?v=\d{8}"/.test(head)) {
+      errors.push(`${page}: missing <link rel="stylesheet" href="/assets/site.css?v=YYYYMMDD">`);
+    }
+    const fonts = [...head.matchAll(/<link[^>]+href="(https:\/\/fonts\.googleapis\.com\/css2[^"]*)"/g)].map((m) => m[1]);
+    if (fonts.length === 0) errors.push(`${page}: Google Fonts stylesheet link missing`);
+    for (const href of fonts) {
+      if (!href.includes('family=Manrope')) errors.push(`${page}: Google Fonts URL must request family=Manrope`);
+      if (href.includes('family=Inter')) errors.push(`${page}: Google Fonts URL must not request family=Inter`);
+    }
+    if (/\bInter\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) {
+      errors.push(`${page}: must not reference the Inter font`);
+    }
+    for (const tag of html.match(/<img\b[^>]*>/g) || []) {
+      for (const attr of ['alt', 'width', 'height']) {
+        if (!new RegExp(`\\s${attr}="`).test(tag)) errors.push(`${page}: <img> missing ${attr}: ${tag.slice(0, 70)}`);
+      }
+    }
+  }
+
+  const page404 = pageHtmlCache.get('404.html');
+  if (page404) {
+    if (!/\bipm-section--navy\b/.test(page404)) errors.push('404.html: must use .ipm-section--navy');
+    if (!/\bipm-404\b/.test(page404)) errors.push('404.html: must use .ipm-404');
+  }
+
+  const privacy = pageHtmlCache.get('polityka-prywatnosci/index.html');
+  if (privacy) {
+    if (!/<header\b[^>]*\bclass="[^"]*\bipm-header\b/.test(privacy)) errors.push('polityka-prywatnosci/index.html: header must use .ipm-header');
+    if (!/<footer\b[^>]*\bclass="[^"]*\bipm-footer\b/.test(privacy)) errors.push('polityka-prywatnosci/index.html: footer must use .ipm-footer');
+    if (!/\bipm-doc\b/.test(privacy)) errors.push('polityka-prywatnosci/index.html: must use .ipm-doc');
+  }
+
+  let css = '';
+  try {
+    css = readFileSync(resolve(root, 'assets/site.css'), 'utf8');
+  } catch {
+    // reported above
+  }
+  const auxAt = css.indexOf('/* ---------- Strony pomocnicze (404, polityka) ---------- */');
+  const reducedCommentAt = css.lastIndexOf('/* ---------- 14. Ruch ograniczony ---------- */');
+  if (auxAt < 0) errors.push('assets/site.css: missing "/* ---------- Strony pomocnicze (404, polityka) ---------- */" block');
+  else if (reducedCommentAt < auxAt) errors.push('assets/site.css: Strony pomocnicze block must come before the final reduced-motion block');
+  if (auxAt >= 0 && reducedCommentAt > auxAt) {
+    const auxBlock = css.slice(auxAt, reducedCommentAt).replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/blur\(|backdrop-filter|(?<![a-z])scale(?:3d|X|Y)?\(/.test(auxBlock)) {
+      errors.push('assets/site.css: Strony pomocnicze block must not use blur/backdrop-filter/scale');
+    }
+  }
+}
+
 const translationsSource = readFileSync(resolve(root, 'cross-media/translations.js'), 'utf8');
 const dictionary = loadCrossMediaDictionary(translationsSource);
 const crossMediaHtml = pageHtmlCache.get('cross-media/index.html');

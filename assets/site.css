@@ -2847,6 +2847,236 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 
 #cookie-banner > .ipm-cookie__title { display: block; margin-bottom: 6px; }
 
+/* ---------- Strony pomocnicze (404, polityka) ---------- */
+.ipm-doc__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ipm-doc__back {
+  margin-left: auto;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.ipm-doc {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.ipm-doc__title {
+  margin-top: 18px;
+  font-size: clamp(2.125rem, 4.6vw, 3.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.ipm-doc__lead {
+  margin-top: 22px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ipm-text);
+}
+
+.ipm-doc__updated {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ipm-muted);
+}
+
+.ipm-doc__body {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid var(--ipm-line);
+}
+
+.ipm-doc__body section + section {
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: 1px solid var(--ipm-line);
+}
+
+.ipm-doc__body h2 {
+  margin-bottom: 14px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ipm-ink);
+}
+
+.ipm-doc__body p,
+.ipm-doc__body li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ipm-text);
+}
+
+.ipm-doc__body p + p { margin-top: 14px; }
+
+.ipm-doc__body ul {
+  margin-top: 14px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.ipm-doc__body ul + p { margin-top: 16px; }
+
+.ipm-doc__body li + li { margin-top: 8px; }
+
+.ipm-doc__body .ipm-link {
+  display: inline;
+  padding-bottom: 0;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--ipm-sky);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.ipm-doc__body .ipm-link:hover {
+  color: var(--ipm-blue-dark);
+  text-decoration-color: var(--ipm-blue);
+}
+
+.ipm-doc__notice {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--ipm-blue);
+  border-radius: var(--ipm-radius);
+  background: var(--ipm-mist);
+  color: var(--ipm-ink);
+}
+
+.ipm-footer--doc { padding-bottom: 0; }
+.ipm-footer--doc .ipm-footer__meta { padding-top: 0; }
+
+/* 404 */
+.ipm-page--404 {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--ipm-navy-2);
+}
+
+.ipm-page--404 main {
+  display: flex;
+  flex: 1 0 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.ipm-404 {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  padding-block: 56px 72px;
+}
+
+.ipm-404__inner {
+  max-width: 760px;
+  min-width: 0;
+}
+
+.ipm-404__code {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.ipm-404__label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ipm-404__num {
+  font-size: clamp(4.25rem, 14vw, 7.5rem);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -0.04em;
+  color: var(--ipm-sky);
+}
+
+.ipm-404__title {
+  margin-top: 18px;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.ipm-404__lead {
+  max-width: 60ch;
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ipm-404__links {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--ipm-sky);
+}
+
+.ipm-404__links li {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.ipm-404__links .ipm-link,
+.ipm-404__contact .ipm-link {
+  display: inline;
+  padding-bottom: 0;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--ipm-sky);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.ipm-404__links .ipm-link:hover,
+.ipm-404__contact .ipm-link:hover {
+  color: var(--ipm-sky-soft);
+  text-decoration-color: #ffffff;
+}
+
+.ipm-404__contact {
+  margin-top: 28px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ipm-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+@media (min-width: 768px) {
+  .ipm-doc__back { font-size: 15px; }
+  .ipm-doc__lead { font-size: 19px; }
+}
+
 /* ---------- 14. Ruch ograniczony ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
