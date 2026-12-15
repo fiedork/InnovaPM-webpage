@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -40,6 +40,15 @@ const required = [
 
 for (const file of required) {
   if (!existsSync(resolve(root, file))) errors.push(`missing required file: ${file}`);
+}
+
+// Każde zdjęcie z assets/photos musi być użyte na stronie (bez martwych plików).
+const pagesHtml = ['index.html', 'cross-media/index.html', 'cross-media/en/index.html', '404.html', 'polityka-prywatnosci/index.html']
+  .filter((file) => existsSync(resolve(root, file)))
+  .map((file) => readFileSync(resolve(root, file), 'utf8'))
+  .join('\n');
+for (const photo of readdirSync(resolve(root, 'assets/photos'))) {
+  if (!pagesHtml.includes(`assets/photos/${photo}`)) errors.push(`unused photo: assets/photos/${photo}`);
 }
 
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');

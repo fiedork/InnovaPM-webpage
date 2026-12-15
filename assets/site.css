@@ -346,7 +346,7 @@ p { overflow-wrap: break-word; }
 .ipm-tile__media {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 7 / 8;
+  aspect-ratio: 4 / 5;
   background: var(--ipm-navy-2);
 }
 
@@ -365,9 +365,9 @@ p { overflow-wrap: break-word; }
   pointer-events: none;
 }
 
-.ipm-tile__body { padding-top: 24px; }
-.ipm-tile__title { font-size: 24px; }
-.ipm-tile__text { margin-top: 12px; font-size: 16px; line-height: 1.6; }
+.ipm-tile__body { display: flex; flex: 1; flex-direction: column; padding-top: 24px; }
+.ipm-tile__title { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.2; }
+.ipm-tile__text { flex: 1; margin-top: 12px; font-size: 16px; line-height: 1.6; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .ipm-tile__media img { transition: transform .9s var(--ipm-ease); }
@@ -385,6 +385,13 @@ html.ipm-js .ipm-reveal {
 html.ipm-js .ipm-reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Cele kotwic (#brief, #formaty) bez przesunięcia: inaczej po odsłonięciu wjeżdżają pod nagłówek */
+html.ipm-js .ipm-reveal[id] { transform: none; }
+
+@media print {
+  html.ipm-js .ipm-reveal { opacity: 1; transform: none; }
 }
 
 /* ---------- 9. Nagłówek ---------- */
@@ -1150,19 +1157,9 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 48px 24px;
+  counter-reset: ipm-tile;
 }
 
-.ipm-tile__media { aspect-ratio: 4 / 5; }
-
-.ipm-tile__media img { display: block; }
-
-.ipm-tile__body { display: flex; flex: 1; flex-direction: column; }
-
-.ipm-tile__title { margin: 0; line-height: 1.2; font-weight: 800; }
-
-.ipm-tile__text { flex: 1; }
-
-.ipm-tiles { counter-reset: ipm-tile; }
 .ipm-tile { counter-increment: ipm-tile; }
 
 .ipm-tiles .ipm-tile__media::before {
@@ -2853,6 +2850,10 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 
 /* --- Stopka i baner cookies bez przypiętego CTA mobilnego --- */
 .ipm-footer--cm { padding-bottom: 0; }
+
+@media (max-width: 1279px) {
+  body:has(#cookie-banner:not([hidden])) .ipm-footer--cm { padding-bottom: calc(260px + env(safe-area-inset-bottom)); }
+}
 .ipm-footer--cm .ipm-footer__privacy button { display: block; margin-top: 12px; }
 
 #cookie-banner > .ipm-cookie__title { display: block; margin-bottom: 6px; }
