@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklista gotowości procesu pod agenta AI | InnovaPM</title>
+  <style>
+    :root {
+      --ipm-bg: #f8fafc;
+      --ipm-surface: #ffffff;
+      --ipm-surface-muted: #f1f5f9;
+      --ipm-text: #0f172a;
+      --ipm-text-muted: #475569;
+      --ipm-border: #e2e8f0;
+      --ipm-border-strong: #cbd5e1;
+      --ipm-accent: #1d4ed8;
+      --ipm-accent-hover: #1e40af;
+      --ipm-accent-soft: #eff6ff;
+      --ipm-success: #047857;
+      --ipm-success-bg: #ecfdf5;
+      --ipm-success-border: #a7f3d0;
+      --ipm-warn: #b45309;
+      --ipm-warn-bg: #fffbeb;
+      --ipm-warn-border: #fde68a;
+      --ipm-danger: #b91c1c;
+      --ipm-danger-bg: #fef2f2;
+      --ipm-danger-border: #fecaca;
+      --ipm-radius: 12px;
+      --ipm-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --ipm-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      background: var(--ipm-bg);
+      color: var(--ipm-text);
+      font-family: var(--ipm-font);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ipm-checklist-widget {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Nagłówek komponentu */
+    .ipm-header {
+      background: var(--ipm-surface);
+      border: 1px solid var(--ipm-border);
+      border-radius: var(--ipm-radius);
+      padding: 28px 28px 24px;
+      box-shadow: var(--ipm-shadow);
+      margin-bottom: 20px;
+    }
+
+    .ipm-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ipm-accent);
+      background: var(--ipm-accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .ipm-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ipm-text);
+    }
+
+    .ipm-lead {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: var(--ipm-text-muted);
+    }
+
+    .ipm-process-meta {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+      padding-top: 16px;
+      border-top: 1px solid var(--ipm-border);
+    }
+
+    .ipm-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ipm-text);
+      margin-bottom: 6px;
+    }
+
+    .ipm-field input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ipm-text);
+      background: var(--ipm-bg);
+      border: 1px solid var(--ipm-border-strong);
+      border-radius: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ipm-field input:focus {
+      outline: none;
+      border-color: var(--ipm-accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .ipm-date-badge {
+      font-size: 13px;
+      color: var(--ipm-text-muted);
+      padding: 10px 12px;
+      background: var(--ipm-surface-muted);
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Sticky pasek postępu */
+    .ipm-sticky-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--ipm-border);
+      border-radius: var(--ipm-radius);
+      padding: 14px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .ipm-sticky-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .ipm-score-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ipm-text-muted);
+    }
+
+    .ipm-score-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ipm-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ipm-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+
+    .ipm-status-pill.is-idle {
+      background: var(--ipm-surface-muted);
+      color: var(--ipm-text-muted);
+      border-color: var(--ipm-border);
+    }
+
+    .ipm-status-pill.is-stop {
+      background: var(--ipm-danger-bg);
+      color: var(--ipm-danger);
+      border-color: var(--ipm-danger-border);
+    }
+
+    .ipm-status-pill.is-warn {
+      background: var(--ipm-warn-bg);
+      color: var(--ipm-warn);
+      border-color: var(--ipm-warn-border);
+    }
+
+    .ipm-status-pill.is-go {
+      background: var(--ipm-success-bg);
+      color: var(--ipm-success);
+      border-color: var(--ipm-success-border);
+    }
+
+    .ipm-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--ipm-surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ipm-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ipm-accent);
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .ipm-progress-fill.is-stop { background: var(--ipm-danger); }
+    .ipm-progress-fill.is-warn { background: #d97706; }
+    .ipm-progress-fill.is-go { background: var(--ipm-success); }
+
+    /* Sekcje / filary */
+    .ipm-pillar {
+      background: var(--ipm-surface);
+      border: 1px solid var(--ipm-border);
+      border-radius: var(--ipm-radius);
+      padding: 22px 24px;
+      box-shadow: var(--ipm-shadow);
+      margin-bottom: 18px;
+      page-break-inside: avoid;
+    }
+
+    .ipm-pillar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--ipm-border);
+    }
+
+    .ipm-pillar-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ipm-text);
+    }
+
+    .ipm-pillar-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ipm-text-muted);
+      background: var(--ipm-surface-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ipm-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ipm-item {
+      border: 1px solid var(--ipm-border);
+      border-radius: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ipm-item:hover {
+      border-color: var(--ipm-border-strong);
+      background: #fcfdff;
+    }
+
+    .ipm-item.is-checked {
+      border-color: #bfdbfe;
+      background: #f8fbff;
+    }
+
+    .ipm-item.is-blocker-unchecked {
+      border-left: 3px solid var(--ipm-danger);
+    }
+
+    .ipm-item.is-blocker-checked {
+      border-left: 3px solid var(--ipm-success);
+    }
+
+    .ipm-item-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 15px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ipm-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 21px;
+      width: 21px;
+      height: 21px;
+      margin: 2px 0 0;
+      border: 2px solid var(--ipm-border-strong);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ipm-checkbox:focus-visible {
+      outline: 2px solid var(--ipm-accent);
+      outline-offset: 2px;
+    }
+
+    .ipm-checkbox:checked {
+      background: var(--ipm-accent);
+      border-color: var(--ipm-accent);
+    }
+
+    .ipm-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 6px;
+      height: 11px;
+      border: solid #fff;
+      border-width: 0 2.2px 2.2px 0;
+      transform: rotate(45deg);
+    }
+
+    .ipm-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ipm-item-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .ipm-item-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ipm-text);
+    }
+
+    .ipm-blocker-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--ipm-danger-bg);
+      color: var(--ipm-danger);
+      border: 1px solid var(--ipm-danger-border);
+    }
+
+    .ipm-item.is-checked .ipm-blocker-tag {
+      background: var(--ipm-success-bg);
+      color: var(--ipm-success);
+      border-color: var(--ipm-success-border);
+    }
+
+    .ipm-item-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ipm-text-muted);
+    }
+
+    /* Panel wyniku końcowego */
+    .ipm-summary {
+      background: var(--ipm-surface);
+      border: 1px solid var(--ipm-border);
+      border-radius: var(--ipm-radius);
+      padding: 24px 26px;
+      box-shadow: var(--ipm-shadow);
+      margin-top: 22px;
+      page-break-inside: avoid;
+    }
+
+    .ipm-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ipm-summary-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .ipm-verdict-box {
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid var(--ipm-border);
+      background: var(--ipm-surface-muted);
+      margin-bottom: 16px;
+    }
+
+    .ipm-verdict-box.is-stop {
+      background: var(--ipm-danger-bg);
+      border-color: var(--ipm-danger-border);
+    }
+
+    .ipm-verdict-box.is-warn {
+      background: var(--ipm-warn-bg);
+      border-color: var(--ipm-warn-border);
+    }
+
+    .ipm-verdict-box.is-go {
+      background: var(--ipm-success-bg);
+      border-color: var(--ipm-success-border);
+    }
+
+    .ipm-verdict-heading {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .ipm-verdict-box.is-stop .ipm-verdict-heading { color: var(--ipm-danger); }
+    .ipm-verdict-box.is-warn .ipm-verdict-heading { color: var(--ipm-warn); }
+    .ipm-verdict-box.is-go .ipm-verdict-heading { color: var(--ipm-success); }
+
+    .ipm-verdict-text {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ipm-text);
+    }
+
+    .ipm-blockers-alert {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid var(--ipm-danger-border);
+      border-left: 4px solid var(--ipm-danger);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ipm-text);
+    }
+
+    .ipm-blockers-alert.is-visible {
+      display: block;
+    }
+
+    .ipm-blockers-alert strong {
+      color: var(--ipm-danger);
+    }
+
+    .ipm-blockers-alert ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    /* Przyciski akcji */
+    .ipm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--ipm-border);
+    }
+
+    .ipm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ipm-btn-primary {
+      background: var(--ipm-accent);
+      color: #ffffff;
+      border: 1px solid var(--ipm-accent);
+    }
+
+    .ipm-btn-primary:hover {
+      background: var(--ipm-accent-hover);
+      border-color: var(--ipm-accent-hover);
+    }
+
+    .ipm-btn-secondary {
+      background: #ffffff;
+      color: var(--ipm-text);
+      border: 1px solid var(--ipm-border-strong);
+    }
+
+    .ipm-btn-secondary:hover {
+      background: var(--ipm-surface-muted);
+    }
+
+    .ipm-btn-ghost {
+      background: transparent;
+      color: var(--ipm-text-muted);
+      border: 1px solid transparent;
+      margin-left: auto;
+    }
+
+    .ipm-btn-ghost:hover {
+      color: var(--ipm-danger);
+      background: var(--ipm-danger-bg);
+    }
+
+    .ipm-cta-strip {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: var(--ipm-text);
+      color: #ffffff;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ipm-cta-copy strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .ipm-cta-copy span {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .ipm-btn-cta {
+      background: #ffffff;
+      color: var(--ipm-text);
+      border: 1px solid #ffffff;
+      white-space: nowrap;
+    }
+
+    .ipm-btn-cta:hover {
+      background: #eff6ff;
+      color: var(--ipm-accent);
+    }
+
+    .ipm-print-footer {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 14px 10px 40px; }
+      .ipm-header, .ipm-pillar, .ipm-summary { padding: 18px 16px; }
+      .ipm-process-meta { grid-template-columns: 1fr; }
+      .ipm-btn-ghost { margin-left: 0; }
+    }
+
+    /* Styl wydruku / Zapisz jako PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11pt;
+      }
+      .ipm-sticky-bar,
+      .ipm-actions,
+      .ipm-cta-strip {
+        display: none !important;
+      }
+      .ipm-header,
+      .ipm-pillar,
+      .ipm-summary {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 12px;
+        padding: 14px 16px;
+      }
+      .ipm-field input {
+        border: none;
+        border-bottom: 1px solid #94a3b8;
+        border-radius: 0;
+        padding: 4px 0;
+        background: transparent;
+        font-weight: 700;
+      }
+      .ipm-item {
+        border: none;
+        border-bottom: 1px solid #e2e8f0;
+        border-radius: 0;
+      }
+      .ipm-item:last-child {
+        border-bottom: none;
+      }
+      .ipm-item-label {
+        padding: 7px 4px;
+      }
+      .ipm-checkbox {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .ipm-verdict-box,
+      .ipm-blocker-tag,
+      .ipm-eyebrow {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .ipm-print-footer {
+        display: block;
+        margin-top: 16px;
+        padding-top: 10px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 9.5pt;
+        color: #475569;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="ipm-checklist-widget" id="innova-agent-ai-checklist" aria-labelledby="ipm-main-title">
+    <!-- Nagłówek -->
+    <header class="ipm-header">
+      <div class="ipm-eyebrow">InnovaPM · Know-how · Checklista wdrożeniowa</div>
+      <h1 class="ipm-title" id="ipm-main-title">Czy proces w Twojej firmie jest gotowy na agenta AI?</h1>
+      <p class="ipm-lead">
+        Zaznacz punkty, które są dziś w firmie jednoznacznie ustalone i potwierdzone przez osoby decyzyjne.
+        Wynik i rekomendacja przeliczą się automatycznie — gotowy arkusz możesz zapisać jako PDF na spotkanie zarządu.
+      </p>
+
+      <div class="ipm-process-meta">
+        <div class="ipm-field">
+          <label for="ipm-process-name">Oceniany proces (opcjonalnie — pojawi się w wydruku PDF)</label>
+          <input
+            type="text"
+            id="ipm-process-name"
+            placeholder="np. Pierwsza linia obsługi zgłoszeń serwisowych / Wstępna kwalifikacja zapytań ofertowych"
+            autocomplete="off"
+          />
+        </div>
+        <div class="ipm-date-badge" id="ipm-today-date">Data oceny: —</div>
+      </div>
+    </header>
+
+    <!-- Sticky pasek wyniku -->
+    <div class="ipm-sticky-bar" role="status" aria-live="polite">
+      <div class="ipm-sticky-top">
+        <div class="ipm-score-line">
+          <span>Wynik gotowości:</span>
+          <span class="ipm-score-value"><span id="ipm-score-top">0</span> / 16</span>
+        </div>
+        <span class="ipm-status-pill is-idle" id="ipm-pill-top">Zaznacz punkty poniżej</span>
+      </div>
+      <div class="ipm-progress-track" aria-hidden="true">
+        <div class="ipm-progress-fill" id="ipm-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Kontener na 4 filary renderowane z danych -->
+    <div id="ipm-pillars-container"></div>
+
+    <!-- Podsumowanie i rekomendacja -->
+    <section class="ipm-summary" aria-labelledby="ipm-summary-heading">
+      <div class="ipm-summary-head">
+        <h2 class="ipm-summary-title" id="ipm-summary-heading">
+          Wynik gotowości: <span id="ipm-score-bottom">0</span> / 16
+        </h2>
+        <span class="ipm-status-pill is-idle" id="ipm-pill-bottom">Oczekuje na ocenę</span>
+      </div>
+
+      <div class="ipm-verdict-box" id="ipm-verdict-box">
+        <h3 class="ipm-verdict-heading" id="ipm-verdict-heading">Zaznacz spełnione kryteria powyżej</h3>
+        <p class="ipm-verdict-text" id="ipm-verdict-text">
+          Przejście wszystkich 16 punktów zajmuje ok. 5–10 minut. Zwróć szczególną uwagę na 3 punkty oznaczone jako „Warunek STOP” — ich brak blokuje bezpieczne przejście do pilotażu niezależnie od ogólnej sumy punktów.
+        </p>
+
+        <div class="ipm-blockers-alert" id="ipm-blockers-alert">
+          <strong>Wykryto niespełnione warunki blokujące (STOP):</strong>
+          <ul id="ipm-blockers-list"></ul>
+        </div>
+      </div>
+
+      <div class="ipm-actions">
+        <button type="button" class="ipm-btn ipm-btn-primary" id="ipm-btn-print">
+          Drukuj / Zapisz jako PDF
+        </button>
+        <button type="button" class="ipm-btn ipm-btn-secondary" id="ipm-btn-copy">
+          Kopiuj podsumowanie
+        </button>
+        <button type="button" class="ipm-btn ipm-btn-ghost" id="ipm-btn-reset">
+          Wyczyść zaznaczenia
+        </button>
+      </div>
+
+      <div class="ipm-cta-strip">
+        <div class="ipm-cta-copy">
+          <strong>Chcesz przejść tę checklistę na przykładzie jednego procesu w Twojej firmie?</strong>
+          <span>Podczas bezpłatnej, 30-minutowej konsultacji wskażemy główne blokery i ocenimy sens 7-dniowej diagnozy.</span>
+        </div>
+        <a href="https://innova.pm/#kontakt" class="ipm-btn ipm-btn-cta">
+          Umów bezpłatną konsultację 30 min →
+        </a>
+      </div>
+    </section>
+
+    <footer class="ipm-print-footer">
+      InnovaPM — Strategia. Technologia. Wdrożenie. · Krzysztof Fiedorowicz · krzysztof@innova.pm · +48 608 103 902 · innova.pm
+    </footer>
+  </section>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "innovapm_agent_ai_checklist_v1";
+
+      const PILLARS = [
+        {
+          id: "p1",
+          title: "1. Kwalifikacja procesu — czy wdrożenie ma sens biznesowy?",
+          items: [
+            {
+              id: 1,
+              title: "Potwierdzone wąskie gardło zasobów",
+              desc: "Wiemy, że dołożenie ludzi lub szybszej obsługi realnie poprawiłoby wynik procesu (np. skróciłoby kolejki, przyspieszyło reakcję na zgłoszenia, odciążyło specjalistów).",
+              blocker: false
+            },
+            {
+              id: 2,
+              title: "Spojrzenie na cały proces (end-to-end)",
+              desc: "Zmapowaliśmy przebieg pracy od wpływu sprawy do jej zamknięcia i oceniamy wpływ automatyzacji na cały proces, a nie na jeden wygodny fragment.",
+              blocker: false
+            },
+            {
+              id: 3,
+              title: "Zidentyfikowane wyjątki i powtarzalność",
+              desc: "Wiemy, jaki procent spraw da się ująć w powtarzalne reguły, a jakie przypadki niestandardowe wymagają decyzji eksperta lub obsługi ręcznej.",
+              blocker: false
+            },
+            {
+              id: 4,
+              title: "Świadoma decyzja: narzędzie gotowe czy budowa od zera",
+              desc: "Zweryfikowaliśmy, czy na rynku istnieją sprawdzone rozwiązania spełniające nasze wymagania, aby nie zamrażać budżetu na budowę autorskiego systemu tam, gdzie nie tworzy on przewagi.",
+              blocker: false
+            }
+          ]
+        },
+        {
+          id: "p2",
+          title: "2. Właścicielstwo i nadzór — kto jest „szefem” agenta?",
+          items: [
+            {
+              id: 5,
+              title: "Umocowanie na poziomie zarządu",
+              desc: "Projekt ma jasnego sponsora decyzyjnego, określony priorytet w portfelu inicjatyw oraz zarezerwowany budżet na fazę pilotażu.",
+              blocker: false
+            },
+            {
+              id: 6,
+              title: "Właściciel biznesowy odpowiedzialny za wynik",
+              desc: "Za efekt wdrożenia odpowiada konkretny lider obszaru (operacje, obsługa, sprzedaż, finanse) rozliczany z wyniku biznesowego — nie wyłącznie IT ani zewnętrzny wykonawca.",
+              blocker: true
+            },
+            {
+              id: 7,
+              title: "Wyznaczony opiekun operacyjny agenta",
+              desc: "Wiadomo, która osoba na co dzień przegląda odchylenia, aktualizuje wytyczne i ma formalne prawo wstrzymać działanie narzędzia przy spadku jakości.",
+              blocker: false
+            },
+            {
+              id: 8,
+              title: "Plan zmiany ról i transferu kompetencji",
+              desc: "Zespół wie, jak zmieni się jego praca (przejście od powtarzalnych zadań do weryfikacji i spraw trudniejszych), a projekt od początku zakłada dokumentację i przekazanie wiedzy do firmy.",
+              blocker: false
+            }
+          ]
+        },
+        {
+          id: "p3",
+          title: "3. Dane, kontrola i bezpieczeństwo",
+          items: [
+            {
+              id: 9,
+              title: "Jedno źródło prawdy dla danych i wiedzy",
+              desc: "Rozwiązaliśmy konflikty między systemami (np. CRM, ERP, dyski współdzielone) — wiadomo, które procedury, cenniki i rekordy są obowiązujące.",
+              blocker: true
+            },
+            {
+              id: 10,
+              title: "Warstwa kontrolna i rejestr decyzji",
+              desc: "Rozwiązanie zapisuje, na jakiej podstawie podjęło działanie lub przygotowało odpowiedź, pozwala audytować błędy i chroni przed nieautoryzowanymi poleceniami.",
+              blocker: false
+            },
+            {
+              id: 11,
+              title: "Nadzór człowieka i ścieżka szybkiego wycofania",
+              desc: "Zdefiniowano granice działania agenta oraz prostą procedurę przejęcia sprawy przez pracownika lub cofnięcia uprawnień bez zatrzymywania pracy firmy.",
+              blocker: false
+            },
+            {
+              id: 12,
+              title: "Higiena NDA, RODO i brak uzależnienia od jednego dostawcy",
+              desc: "Zasady ochrony danych wrażliwych są spisane przed testami, a architektura pozwala w przyszłości zmienić model lub dostawcę bez budowania procesu od nowa.",
+              blocker: true
+            }
+          ]
+        },
+        {
+          id: "p4",
+          title: "4. KPI, stopniowanie autonomii i ekonomia",
+          items: [
+            {
+              id: 13,
+              title: "Model „praktykanta” (stopniowa autonomia)",
+              desc: "Zaczynamy od trybu wsparcia człowieka (szkice, klasyfikacja, ograniczone dostępy), a samodzielne decyzje uruchamiamy dopiero po potwierdzeniu jakości na wybranej klasie spraw.",
+              blocker: false
+            },
+            {
+              id: 14,
+              title: "Twarde KPI biznesowe i zmierzony stan wyjściowy",
+              desc: "Mamy punkt odniesienia sprzed startu (czas realizacji, koszt obsługi, liczba błędów, satysfakcja klienta) oraz mierzalny cel na koniec 4–8 tygodniowego pilotażu.",
+              blocker: false
+            },
+            {
+              id: 15,
+              title: "Kontrola zatoru decyzyjnego po stronie człowieka",
+              desc: "Mierzymy nie tylko skuteczność agenta, ale też odsetek eskalacji i czas, przez który sprawa czeka na akceptację pracownika — żeby nadzór nie zablokował całego zysku czasowego.",
+              blocker: false
+            },
+            {
+              id: 16,
+              title: "Realna ekonomia procesu i kryterium decyzji po pilocie",
+              desc: "Liczymy całkowity koszt zamkniętej sprawy (wdrożenie, licencje, użycie modeli, czas nadzoru) i z góry wiemy, jaki wynik oznacza decyzję: „skalujemy / korygujemy / zamykamy”.",
+              blocker: false
+            }
+          ]
+        }
+      ];
+
+      const allItems = PILLARS.flatMap((p) => p.items);
+      const totalCount = allItems.length;
+
+      // Stan
+      let state = {
+        processName: "",
+        checkedIds: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.checkedIds)) {
+            state.checkedIds = parsed.checkedIds.filter((id) =>
+              allItems.some((item) => item.id === id)
+            );
+          }
+          if (parsed && typeof parsed.processName === "string") {
+            state.processName = parsed.processName;
+          }
+        } catch (e) {
+          // Ignoruj błędy localStorage w trybie prywatnym / iframe
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignoruj błędy localStorage
+        }
+      }
+
+      function formatToday() {
+        return new Intl.DateTimeFormat("pl-PL", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        }).format(new Date());
+      }
+
+      function renderPillars() {
+        const container = document.getElementById("ipm-pillars-container");
+        container.innerHTML = "";
+
+        PILLARS.forEach((pillar) => {
+          const section = document.createElement("section");
+          section.className = "ipm-pillar";
+          section.dataset.pillarId = pillar.id;
+
+          const header = document.createElement("div");
+          header.className = "ipm-pillar-header";
+          header.innerHTML = `
+            <h2 class="ipm-pillar-title">${pillar.title}</h2>
+            <span class="ipm-pillar-count" id="ipm-count-${pillar.id}">0 / ${pillar.items.length}</span>
+          `;
+
+          const list = document.createElement("ul");
+          list.className = "ipm-items";
+
+          pillar.items.forEach((item) => {
+            const isChecked = state.checkedIds.includes(item.id);
+            const li = document.createElement("li");
+            li.className = "ipm-item";
+            li.dataset.itemId = String(item.id);
+            updateItemClasses(li, isChecked, item.blocker);
+
+            const blockerHtml = item.blocker
+              ? `<span class="ipm-blocker-tag">Warunek STOP</span>`
+              : "";
+
+            li.innerHTML = `
+              <label class="ipm-item-label" for="ipm-cb-${item.id}">
+                <input
+                  type="checkbox"
+                  class="ipm-checkbox"
+                  id="ipm-cb-${item.id}"
+                  data-id="${item.id}"
+                  ${isChecked ? "checked" : ""}
+                />
+                <div class="ipm-item-body">
+                  <div class="ipm-item-head">
+                    <span class="ipm-item-title">${item.id}. ${item.title}</span>
+                    ${blockerHtml}
+                  </div>
+                  <p class="ipm-item-desc">${item.desc}</p>
+                </div>
+              </label>
+            `;
+
+            const checkbox = li.querySelector("input");
+            checkbox.addEventListener("change", () => {
+              toggleItem(item.id, checkbox.checked);
+            });
+
+            list.appendChild(li);
+          });
+
+          section.appendChild(header);
+          section.appendChild(list);
+          container.appendChild(section);
+        });
+      }
+
+      function updateItemClasses(li, isChecked, isBlocker) {
+        li.classList.toggle("is-checked", isChecked);
+        if (isBlocker) {
+          li.classList.toggle("is-blocker-checked", isChecked);
+          li.classList.toggle("is-blocker-unchecked", !isChecked);
+        }
+      }
+
+      function toggleItem(id, checked) {
+        if (checked) {
+          if (!state.checkedIds.includes(id)) state.checkedIds.push(id);
+        } else {
+          state.checkedIds = state.checkedIds.filter((x) => x !== id);
+        }
+
+        const item = allItems.find((i) => i.id === id);
+        const li = document.querySelector(`.ipm-item[data-item-id="${id}"]`);
+        if (li && item) {
+          updateItemClasses(li, checked, item.blocker);
+        }
+
+        saveState();
+        updateSummary();
+      }
+
+      function getEvaluation() {
+        const score = state.checkedIds.length;
+        const missingBlockers = allItems.filter(
+          (item) => item.blocker && !state.checkedIds.includes(item.id)
+        );
+
+        if (score === 0) {
+          return {
+            score,
+            missingBlockers,
+            tone: "idle",
+            pill: "Oczekuje na ocenę",
+            heading: "Zaznacz spełnione kryteria powyżej",
+            text: "Przejście wszystkich 16 punktów zajmuje ok. 5–10 minut. Zwróć szczególną uwagę na 3 punkty oznaczone jako „Warunek STOP” — ich brak blokuje bezpieczne przejście do pilotażu niezależnie od ogólnej sumy punktów."
+          };
+        }
+
+        if (score <= 7) {
+          return {
+            score,
+            missingBlockers,
+            tone: "stop",
+            pill: "STOP — za wcześnie na pilotaż",
+            heading: "STOP — najpierw porządki w 7-dniowej diagnozie fazy zero",
+            text: "Uruchomienie budżetu wdrożeniowego w tym stanie niemal zawsze kończy się poprawkami zakresu, sporami o odpowiedzialność i przestojami. Zanim wybierzesz narzędzie, uporządkuj proces, źródło danych i role w krótkiej diagnozie fazy zero."
+          };
+        }
+
+        if (missingBlockers.length > 0) {
+          return {
+            score,
+            missingBlockers,
+            tone: "stop",
+            pill: "STOP — brak warunku krytycznego",
+            heading: "STOP (warunek blokujący) — wstrzymaj start mimo liczby punktów",
+            text: "Masz już solidny fundament w części obszarów, ale brak co najmniej jednego warunku krytycznego (właściciel biznesowy, jedno źródło prawdy lub NDA/RODO) oznacza wysokie ryzyko, że projekt nie przejdzie z testów do codziennej pracy. Domknij wskazane punkty przed uruchomieniem pilota."
+          };
+        }
+
+        if (score <= 13) {
+          return {
+            score,
+            missingBlockers,
+            tone: "warn",
+            pill: "WARUNKOWO — domknij luki",
+            heading: "WARUNKOWO — kluczowe fundamenty są, ale warto domknąć brakujące punkty",
+            text: "Wszystkie 3 warunki krytyczne są spełnione. Zanim jednak podpiszesz umowę wdrożeniową, uzupełnij brakujące kryteria (szczególnie stan wyjściowy KPI, opiekuna operacyjnego lub reguły eskalacji), aby uniknąć ukrytych kosztów w trakcie pilotażu."
+          };
+        }
+
+        return {
+          score,
+          missingBlockers,
+          tone: "go",
+          pill: "GO — gotowość do pilotażu",
+          heading: "GO — proces jest gotowy na kontrolowany pilotaż (4–8 tyg.)",
+          text: "Spełniasz kryteria nadzoru, bezpieczeństwa i mierzalności. Możesz bezpiecznie uruchomić pilotaż PoC/MVP w modelu „praktykanta” (stopniowa autonomia) z jasno określonym progiem decyzji o skalowaniu po 4–8 tygodniach."
+        };
+      }
+
+      function updateSummary() {
+        const evalResult = getEvaluation();
+        const pct = Math.round((evalResult.score / totalCount) * 100);
+
+        // Liczniki na filarach
+        PILLARS.forEach((pillar) => {
+          const count = pillar.items.filter((i) =>
+            state.checkedIds.includes(i.id)
+          ).length;
+          const badge = document.getElementById(`ipm-count-${pillar.id}`);
+          if (badge) badge.textContent = `${count} / ${pillar.items.length}`;
+        });
+
+        // Wynik liczbowy
+        document.getElementById("ipm-score-top").textContent = String(evalResult.score);
+        document.getElementById("ipm-score-bottom").textContent = String(evalResult.score);
+
+        // Pasek postępu
+        const fill = document.getElementById("ipm-progress-fill");
+        fill.style.width = `${pct}%`;
+        fill.className = "ipm-progress-fill" + (evalResult.tone !== "idle" ? ` is-${evalResult.tone}` : "");
+
+        // Pigułki statusu
+        ["ipm-pill-top", "ipm-pill-bottom"].forEach((elId) => {
+          const el = document.getElementById(elId);
+          el.textContent = evalResult.pill;
+          el.className = `ipm-status-pill is-${evalResult.tone}`;
+        });
+
+        // Box werdyktu
+        const box = document.getElementById("ipm-verdict-box");
+        box.className = "ipm-verdict-box" + (evalResult.tone !== "idle" ? ` is-${evalResult.tone}` : "");
+        document.getElementById("ipm-verdict-heading").textContent = evalResult.heading;
+        document.getElementById("ipm-verdict-text").textContent = evalResult.text;
+
+        // Lista brakujących blokerów
+        const blockersBox = document.getElementById("ipm-blockers-alert");
+        const blockersList = document.getElementById("ipm-blockers-list");
+
+        if (evalResult.score > 0 && evalResult.missingBlockers.length > 0) {
+          blockersList.innerHTML = evalResult.missingBlockers
+            .map((b) => `<li><strong>Punkt ${b.id}:</strong> ${b.title}</li>`)
+            .join("");
+          blockersBox.classList.add("is-visible");
+        } else {
+          blockersBox.classList.remove("is-visible");
+          blockersList.innerHTML = "";
+        }
+      }
+
+      function buildPlainTextSummary() {
+        const evalResult = getEvaluation();
+        const processLabel = state.processName.trim() || "(nie podano)";
+        const unchecked = allItems.filter((i) => !state.checkedIds.includes(i.id));
+
+        const lines = [
+          "CHECKLISTA GOTOWOŚCI PROCESU POD AGENTA AI — InnovaPM",
+          `Data oceny: ${formatToday()}`,
+          `Oceniany proces: ${processLabel}`,
+          `Wynik: ${evalResult.score} / ${totalCount}`,
+          `Status gotowości: ${evalResult.pill}`,
+          ""
+        ];
+
+        if (evalResult.missingBlockers.length > 0) {
+          lines.push("Niespełnione warunki blokujące (STOP):");
+          evalResult.missingBlockers.forEach((b) =>
+            lines.push(`- [STOP] Punkt ${b.id}: ${b.title}`)
+          );
+          lines.push("");
+        }
+
+        if (unchecked.length > 0) {
+          lines.push("Pozostałe punkty do domknięcia przed pilotażem:");
+          unchecked
+            .filter((i) => !i.blocker)
+            .forEach((i) => lines.push(`- Punkt ${i.id}: ${i.title}`));
+        } else {
+          lines.push("Wszystkie 16 kryteriów zostało spełnionych.");
+        }
+
+        lines.push("", "Źródło: innova.pm/wiedza/checklista-agent-ai/");
+        return lines.join("\n");
+      }
+
+      // Inicjalizacja
+      loadState();
+      document.getElementById("ipm-today-date").textContent = `Data oceny: ${formatToday()}`;
+
+      const processInput = document.getElementById("ipm-process-name");
+      processInput.value = state.processName;
+      processInput.addEventListener("input", () => {
+        state.processName = processInput.value;
+        saveState();
+      });
+
+      renderPillars();
+      updateSummary();
+
+      // Przyciski
+      document.getElementById("ipm-btn-print").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("ipm-btn-copy").addEventListener("click", async () => {
+        const btn = document.getElementById("ipm-btn-copy");
+        const originalText = btn.textContent;
+        const summary = buildPlainTextSummary();
+
+        try {
+          await navigator.clipboard.writeText(summary);
+          btn.textContent = "Skopiowano podsumowanie ✓";
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = summary;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          btn.textContent = "Skopiowano podsumowanie ✓";
+        }
+
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2200);
+      });
+
+      document.getElementById("ipm-btn-reset").addEventListener("click", () => {
+        state.checkedIds = [];
+        state.processName = "";
+        processInput.value = "";
+        saveState();
+        renderPillars();
+        updateSummary();
+      });
+    })();
+  </script>
+</body>
+</html>
