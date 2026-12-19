@@ -8,6 +8,7 @@ export const ALLOWED_PATHS = Object.freeze([
   '/',
   '/cross-media/',
   '/cross-media/en/',
+  '/know-how/checklista-agent-ai/',
   '/polityka-prywatnosci/',
 ]);
 

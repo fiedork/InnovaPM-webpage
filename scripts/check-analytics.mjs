@@ -178,7 +178,7 @@ assert.equal(
   'the automatic page_view must stay disabled while the explicit one is used',
 );
 
-for (const [path, group, line] of [['/', 'Doradztwo', 'advisory'], ['/index.html', 'Doradztwo', 'advisory'], ['/cross-media/', 'Cross-media', 'zpr_cross_media'], ['/cross-media/index.html', 'Cross-media', 'zpr_cross_media'], ['/polityka-prywatnosci/', 'Pozostale', 'other'], ['/cross-media-other/', 'Pozostale', 'other']]) {
+for (const [path, group, line] of [['/', 'Doradztwo', 'advisory'], ['/index.html', 'Doradztwo', 'advisory'], ['/cross-media/', 'Cross-media', 'zpr_cross_media'], ['/cross-media/index.html', 'Cross-media', 'zpr_cross_media'], ['/know-how/checklista-agent-ai/', 'Know-how', 'advisory'], ['/know-how/', 'Know-how', 'advisory'], ['/polityka-prywatnosci/', 'Pozostale', 'other'], ['/cross-media-other/', 'Pozostale', 'other']]) {
   const run = runAnalytics('innova.pm', null, path);
   const config = run.window.dataLayer.filter((entry) => entry[0] === 'config');
   assert.equal(config.length, 1);

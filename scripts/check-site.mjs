@@ -10,6 +10,8 @@ const required = [
   'assets/home.js',
   'assets/analytics.js',
   'assets/site.css',
+  'assets/checklist.js',
+  'assets/checklist.css',
   'assets/photos/hero-640.webp',
   'assets/photos/hero-1280.webp',
   'assets/photos/hero-1920.webp',
@@ -43,7 +45,7 @@ for (const file of required) {
 }
 
 // Każde zdjęcie z assets/photos musi być użyte na stronie (bez martwych plików).
-const pagesHtml = ['index.html', 'cross-media/index.html', 'cross-media/en/index.html', '404.html', 'polityka-prywatnosci/index.html']
+const pagesHtml = ['index.html', 'cross-media/index.html', 'cross-media/en/index.html', '404.html', 'polityka-prywatnosci/index.html', 'know-how/checklista-agent-ai/index.html']
   .filter((file) => existsSync(resolve(root, file)))
   .map((file) => readFileSync(resolve(root, file), 'utf8'))
   .join('\n');
@@ -132,7 +134,7 @@ if (!existsSync(notFound)) {
   const page = readFileSync(notFound, 'utf8');
   for (const pattern of [
     /name="robots" content="noindex,follow"/,
-    /src="\/assets\/analytics\.js\?v=20261211"/,
+    /src="\/assets\/analytics\.js\?v=20261219"/,
     /href="\/cross-media\/"/,
   ]) {
     if (!pattern.test(page)) errors.push(`404 requirement missing: ${pattern}`);
@@ -189,11 +191,12 @@ const requiredCspDirectives = {
 };
 
 const htmlPagesWithAnalytics = [
-  ['index.html', './assets/analytics.js?v=20261211'],
-  ['404.html', '/assets/analytics.js?v=20261211'],
-  ['polityka-prywatnosci/index.html', '/assets/analytics.js?v=20261211'],
-  ['cross-media/index.html', '../assets/analytics.js?v=20261211'],
-  ['cross-media/en/index.html', '../../assets/analytics.js?v=20261211'],
+  ['index.html', './assets/analytics.js?v=20261219'],
+  ['404.html', '/assets/analytics.js?v=20261219'],
+  ['polityka-prywatnosci/index.html', '/assets/analytics.js?v=20261219'],
+  ['know-how/checklista-agent-ai/index.html', '/assets/analytics.js?v=20261219'],
+  ['cross-media/index.html', '../assets/analytics.js?v=20261219'],
+  ['cross-media/en/index.html', '../../assets/analytics.js?v=20261219'],
 ];
 
 for (const [page, analyticsSrc] of htmlPagesWithAnalytics) {
@@ -227,7 +230,7 @@ for (const pattern of [
 
 // The Google tag is inline on every page that loads analytics.js, so crawlers and
 // Search Console verification can see it in the HTML source.
-for (const page of ['index.html', '404.html', 'polityka-prywatnosci/index.html', 'cross-media/index.html', 'cross-media/en/index.html']) {
+for (const page of ['index.html', '404.html', 'polityka-prywatnosci/index.html', 'know-how/checklista-agent-ai/index.html', 'cross-media/index.html', 'cross-media/en/index.html']) {
   const content = readFileSync(resolve(root, page), 'utf8');
   for (const pattern of [
     /https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-MVWSMYMWL1/,

@@ -19,6 +19,7 @@ const HTML_FILES = [
   'index.html',
   '404.html',
   'polityka-prywatnosci/index.html',
+  'know-how/checklista-agent-ai/index.html',
   'cross-media/index.html',
   'cross-media/en/index.html',
 ];

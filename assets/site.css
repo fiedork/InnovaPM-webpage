@@ -1956,6 +1956,75 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   }
 }
 
+/* Pasek-zapowiedź checklisty w sekcji Know-how */
+.ipm-ckl-teaser {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  width: 100%;
+  margin-top: 40px;
+  padding: 28px 32px;
+  background: var(--ipm-navy-2);
+  color: rgba(255, 255, 255, .85);
+  border-radius: var(--ipm-radius);
+  transition: background-color .2s ease;
+}
+
+.ipm-ckl-teaser:hover {
+  background: var(--ipm-navy);
+}
+
+.ipm-ckl-teaser__copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.ipm-ckl-teaser__eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ipm-sky);
+}
+
+.ipm-ckl-teaser__title {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.ipm-ckl-teaser__btn {
+  flex: none;
+}
+
+.ipm-ckl-teaser:hover .ipm-ckl-teaser__btn {
+  background: var(--ipm-blue-dark);
+  border-color: var(--ipm-blue-dark);
+}
+
+@media (max-width: 640px) {
+  .ipm-ckl-teaser {
+    margin-top: 32px;
+    padding: 24px 18px;
+    gap: 18px;
+  }
+
+  .ipm-ckl-teaser__title {
+    font-size: 18px;
+  }
+
+  .ipm-ckl-teaser__btn {
+    width: 100%;
+  }
+}
+
 /* ---------- Kontakt ---------- */
 .ipm-contact__grid {
   display: grid;

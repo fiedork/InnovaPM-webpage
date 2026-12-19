@@ -77,3 +77,33 @@ Dokładne odcienie kolorów stanów, układ mobilny pasków i siatki punktów, t
 ## Do odnotowania
 
 - Polityka prywatności nie wspomina o `localStorage` dla checklisty (dane zostają w przeglądarce) — ewentualny dopisek osobno.
+
+---
+
+## Zmiana 2026-12-19 (po wdrożeniu wariantu A): osobna podstrona
+
+Decyzja właściciela po obejrzeniu sekcji: checklista ma być **osobną podstroną** pod `https://innova.pm/know-how/checklista-agent-ai/` (wariant 2), bez pozycji w menu. Powody: strona główna wydłużyła się o ~3700 px (desktop) / ~6100 px (mobile), ładny adres w pasku, osobny wynik w Google.
+
+Zastępuje punkty 1, 3 (częściowo), 4, 5 i 7 powyżej. Reszta (logika, wygląd `ipm-ckl-`, druk, kopiowanie, reset, zdarzenia GA4) bez zmian.
+
+### Podstrona `know-how/checklista-agent-ai/index.html`
+- Szablon jak `polityka-prywatnosci/index.html`: prosty nagłówek (logo → `/`, link „← Wróć do Know-how” → `/#know-how`), stopka `ipm-footer--doc`, baner cookies (obsługuje go `analytics.js`), inline Google tag + `analytics.js`, CSP jak na innych stronach.
+- W `<main>` przeniesiona 1:1 obecna sekcja `#checklista-agent-ai`; tytuł sekcji staje się `<h1>` strony. Notka EN usunięta (strona tylko PL).
+- SEO: `<title>` i OG jak obecnie w pliku przekierowania, `canonical` = `https://innova.pm/know-how/checklista-agent-ai/`, `robots: index,follow`, wpis w `sitemap.xml`.
+- `checklist.css` / `checklist.js` ładowane tylko tu (ścieżki od `/assets/`).
+- Analityka: `analytics.js` dostaje grupę treści `Know-how` dla ścieżek `/know-how/…` (dziś trafiłyby do „Pozostale”).
+
+### Strona główna
+- Sekcja checklisty, linki do `checklist.css`/`checklist.js` i klucz `ckl.en_note` usunięte; `check-refresh.mjs` wraca bez wycinania sekcji.
+- Pasek-zapowiedź w Know-how prowadzi do `/know-how/checklista-agent-ai/` (ta sama karta). Kotwice `#know-how` / `#wiedza` bez zmian.
+
+### CTA „Umów konsultację”
+- Na podstronie: link `/?priorytet=ai#kontakt` z `data-cta-location="checklist"`. `home.js` przy wejściu z `priorytet=ai` wybiera w formularzu opcję `contact.ch2` („Transformacja cyfrowa i AI” / EN odpowiednik), tylko gdy pole jest puste.
+
+### Przekierowania
+- `/know-how/checklista-agent-ai/` przestaje być przekierowaniem (staje się stroną). `/know-how/` dalej przekierowuje na `/#know-how`.
+- Stare linki `innova.pm/#checklista-agent-ai` (nikt ich jeszcze nie używa — brak wdrożenia) nie są obsługiwane.
+
+### Testy
+- `check-site.mjs`: nowa strona na listach stron z analityką, CSP i inline tagiem; `check-analytics.mjs` — grupa `Know-how`.
+- `check-checklist.mjs`: asercje sekcji przeniesione z `index.html` na podstronę; strona główna nie zawiera sekcji ani assetów checklisty; pasek-zapowiedź linkuje do podstrony; `priorytet=ai` w `home.js`.

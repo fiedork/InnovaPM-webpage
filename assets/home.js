@@ -192,6 +192,9 @@
     'blog.p2': 'A Practical Guide to Implementing AI Tools in SMEs',
     'blog.open': 'Open material on LinkedIn',
     'blog.more': 'See more on LinkedIn',
+    'ckl.teaser_eyebrow': 'Interactive tool',
+    'ckl.teaser_title': 'Checklist: is your process ready for an AI agent? (PL)',
+    'ckl.teaser_btn': 'Check in 10 minutes →',
 
     'contact.eyebrow': 'Contact',
     'contact.title': "Let's discuss priorities for the next 90 days",
@@ -380,6 +383,18 @@
   }
 
   if (form) {
+    try {
+      if (new URLSearchParams(window.location.search).get('priorytet') === 'ai') {
+        var challenge = document.getElementById('challenge');
+        if (challenge && !challenge.value) {
+          var aiOption = challenge.querySelector('option[data-i18n="contact.ch2"]');
+          if (aiOption) aiOption.selected = true;
+        }
+      }
+    } catch (e) {
+      // Ignore malformed query strings or unsupported URLSearchParams.
+    }
+
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
       var en = currentLang() === 'en';

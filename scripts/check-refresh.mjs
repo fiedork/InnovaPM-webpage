@@ -13,11 +13,15 @@ const ALLOWED_ADDED_TEXT = [
   '+40%', 'satysfakcji klienta',
   '3 mies.', 'do gotowego MVP',
   '3 mln zł', 'finansowania na kluczowe projekty B+R',
+  'Interaktywne narzędzie',
+  'Checklista: czy proces w Twojej firmie jest gotowy na agenta AI?',
+  'Sprawdź w 10 minut →',
 ];
 const ALLOWED_NEW_I18N_KEYS = [
   'cases.c1_stat_val', 'cases.c1_stat_lbl',
   'cases.c2_stat_val', 'cases.c2_stat_lbl',
   'cases.c3_stat_val', 'cases.c3_stat_lbl',
+  'ckl.teaser_eyebrow', 'ckl.teaser_title', 'ckl.teaser_btn',
 ];
 const STAT_CAPTIONS = {
   'cases.c1_stat_val': { pl: '+40%', en: '+40%' },
