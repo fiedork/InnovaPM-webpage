@@ -75,6 +75,7 @@ ok(!sAllChecked.includes('[STOP]'), 'buildSummary all 16 checked has no [STOP]')
 ok(!sAllChecked.includes('\n\n\nŹródło:') && sAllChecked.includes('\n\nŹródło:'), 'buildSummary all 16 checked has single blank line before Źródło:');
 
 eq(C.formatDate(new Date(2026, 11, 19)), '19.12.2026', 'formatDate');
+eq(C.formatDate(new Date(2026, 0, 5)), '05.01.2026', 'formatDate uses the given date, not today');
 
 const html = read('index.html');
 ok(!html.includes('<section id="checklista-agent-ai"') && !html.includes('href="#checklista-agent-ai"'), 'index.html has no checklist section or #checklista-agent-ai anchor');
@@ -90,10 +91,9 @@ ok(/<h2[^>]*id="ipm-ckl-summary-heading"/.test(page), 'summary heading is <h2');
 ok(/<h3[^>]*id="ipm-ckl-verdict-heading"/.test(page), 'verdict heading is <h3');
 ok(!/data-i18n=/.test(page), 'checklist subpage contains no data-i18n attributes');
 ok(/<link rel="canonical" href="https:\/\/innova\.pm\/know-how\/checklista-agent-ai\/"\s*\/?>/.test(page), 'checklist subpage has self-canonical');
-ok(/<meta name="robots" content="index,follow"/.test(page), 'checklist subpage has robots index,follow');
 ok(!/http-equiv="refresh"/.test(page) && !/location\.replace/.test(page), 'checklist subpage is not a redirect');
 ok(
-  page.includes('/assets/checklist.css?v=20261219') && page.includes('<script src="/assets/checklist.js?v=20261219" defer></script>'),
+  page.includes('/assets/checklist.css?v=20261222') && page.includes('<script src="/assets/checklist.js?v=20261222" defer></script>'),
   'checklist CSS and deferred JS linked on subpage',
 );
 ok(
@@ -105,8 +105,41 @@ ok(page.includes('id="cookie-banner"') && page.includes('href="/#know-how"'), 'c
 const section = page.slice(page.indexOf('id="checklista-agent-ai"'), page.indexOf('<!-- /checklista-agent-ai -->'));
 ok(!/<section\b/.test(section), 'no nested <section> inside checklist section');
 
+// Criteria must be present in static HTML (crawlers without JavaScript) and match PILLARS.
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const pillarBlocks = section.split('<div class="ipm-ckl-pillar" data-pillar-id="').slice(1);
+eq(pillarBlocks.length, C.PILLARS.length, 'static pillar count');
+eq((section.match(/data-item-id="/g) || []).length, 16, 'static data-item-id count');
+const stopIds = [];
+C.PILLARS.forEach((pillar, i) => {
+  const block = pillarBlocks[i] || '';
+  ok(block.startsWith(`${pillar.id}"`), `static pillar ${pillar.id} order`);
+  ok(block.includes(`<h2 class="ipm-ckl-pillar__title">${esc(pillar.title)}</h2>`), `static pillar ${pillar.id} title`);
+  ok(
+    block.includes(`<span class="ipm-ckl-pillar__count" id="ipm-ckl-count-${pillar.id}">0 / ${pillar.items.length}</span>`),
+    `static pillar ${pillar.id} count`,
+  );
+  for (const item of pillar.items) {
+    const li = block.match(new RegExp(`<li class="([^"]*)" data-item-id="${item.id}">([\\s\\S]*?)</li>`));
+    ok(Boolean(li), `static item ${item.id} exists in pillar ${pillar.id}`);
+    if (!li) continue;
+    const [, cls, body] = li;
+    eq(cls, item.blocker ? 'ipm-ckl-item is-blocker-unchecked' : 'ipm-ckl-item', `static item ${item.id} class`);
+    ok(body.includes(`for="ipm-ckl-cb-${item.id}"`), `static item ${item.id} label for`);
+    ok(
+      body.includes(`<input type="checkbox" class="ipm-ckl-checkbox" id="ipm-ckl-cb-${item.id}" data-id="${item.id}" autocomplete="off" />`),
+      `static item ${item.id} checkbox`,
+    );
+    ok(body.includes(`<span class="ipm-ckl-item__title">${item.id}. ${esc(item.title)}</span>`), `static item ${item.id} title`);
+    ok(body.includes(`<span class="ipm-ckl-item__desc">${esc(item.desc)}</span>`), `static item ${item.id} desc`);
+    if (body.includes('<span class="ipm-ckl-blocker-tag">Warunek STOP</span>')) stopIds.push(item.id);
+  }
+});
+eq((section.match(/class="ipm-ckl-blocker-tag"/g) || []).length, 3, 'static blocker tag count');
+eq(stopIds.join(), '6,9,12', 'static blocker tags on 6, 9, 12');
+
 const css = read('assets/checklist.css').replace(/\/\*[\s\S]*?\*\//g, '');
-const FOREIGN_OK = new Set(['checklista-agent-ai', 'cookie-banner', 'ipm-page']);
+const FOREIGN_OK = new Set(['checklista-agent-ai', 'cookie-banner', 'ipm-page', 'skip-link']);
 for (const m of css.matchAll(/[.#]([a-zA-Z][\w-]*)/g)) {
   ok(/^(ipm-ckl|is-)/.test(m[1]) || FOREIGN_OK.has(m[1]) || /^[0-9a-f]{3,8}$/i.test(m[1]), `selector ${m[0]}`);
 }
@@ -134,7 +167,11 @@ ok(!css.includes('main > :not('), 'checklist.css does not contain main > :not(')
 ok(/position:\s*sticky/.test(css) && css.includes('var(--ipm-header-h)'), 'checklist.css sticky bar uses --ipm-header-h');
 
 const js = read('assets/checklist.js');
-ok(js.includes("createElement('h2')") && !js.includes("createElement('h3')"), "checklist.js creates pillar titles with createElement('h2')");
+ok(
+  !js.includes("createElement('input')") && !js.includes("createElement('h2')") && !js.includes('renderPillars'),
+  'checklist.js does not render the criteria',
+);
+ok(js.includes('function bindPillars') && js.includes('function syncPillars'), 'checklist.js binds and syncs static criteria');
 ok(
   js.includes("classList.add('ipm-ckl-printing')") &&
     /afterprint/.test(js) &&
@@ -145,6 +182,7 @@ for (const ev of ['checklist_start', 'checklist_print', 'checklist_copy', 'check
   ok(js.includes(`'${ev}'`), `checklist.js tracks ${ev}`);
 }
 ok(!/processName[^;\n]*innovaTrack|innovaTrack[^;\n]*processName/.test(js), 'processName is never passed to innovaTrack');
+ok(css.includes('body.ipm-ckl-printing > .skip-link'), 'print mode hides the fixed skip link');
 ok(/body\.ipm-ckl-printing/.test(css) && /@media print/.test(css), 'checklist.css defines body.ipm-ckl-printing @media print rules');
 ok(!js.includes("getElementById('challenge')"), 'checklist.js no longer preselects #challenge');
 ok(
@@ -153,6 +191,94 @@ ok(
     js.includes('preventScroll: true'),
   'checklist.js fallbackCopy pins fixed textarea at 0,0 and prevents scroll on focus',
 );
+
+// UI behaviour on a minimal DOM stub: restore, change, reset, bfcache, tracking privacy.
+function runUi(stored) {
+  const makeEl = (attrs = {}) => {
+    const classes = new Set();
+    const listeners = {};
+    return {
+      style: {}, value: '', textContent: '', checked: false, className: '', attrs, listeners, classes,
+      classList: {
+        add: (c) => classes.add(c),
+        remove: (c) => classes.delete(c),
+        toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)),
+      },
+      getAttribute: (k) => attrs[k],
+      addEventListener: (type, fn) => { (listeners[type] ||= []).push(fn); },
+      appendChild() {},
+      fire(type, event = {}) { (listeners[type] || []).forEach((fn) => fn(event)); },
+    };
+  };
+  const els = new Map([...page.matchAll(/\bid="([^"]+)"/g)].map((m) => [m[1], makeEl()]));
+  const lis = new Map(allIds.map((id) => [id, makeEl()]));
+  for (const id of allIds) els.get(`ipm-ckl-cb-${id}`).closest = () => lis.get(id);
+  els.get('ipm-ckl-pillars').querySelector = (sel) => lis.get(Number(sel.match(/data-item-id="(\d+)"/)[1]));
+  const links = [...page.matchAll(/data-ckl-link="([^"]+)"/g)].map((m) => makeEl({ 'data-ckl-link': m[1] }));
+  const store = new Map(stored ? [[C.STORAGE_KEY, stored]] : []);
+  const events = [];
+  const win = makeEl();
+  const document = {
+    readyState: 'complete',
+    body: makeEl(),
+    getElementById: (id) => els.get(id) || null,
+    querySelectorAll: (sel) => (sel === '[data-ckl-link]' ? links : []),
+    createElement: () => makeEl(),
+    createTextNode: () => makeEl(),
+    addEventListener() {},
+  };
+  Object.assign(win, {
+    localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+    innovaTrack: (name, params) => events.push([name, { ...params }]),
+    print() {},
+  });
+  vm.runInNewContext(src, {
+    window: win, document, setTimeout, clearTimeout,
+    navigator: { clipboard: { writeText: () => Promise.resolve() } },
+  });
+  const box = (id) => els.get(`ipm-ckl-cb-${id}`);
+  return {
+    win, events, links, box,
+    el: (id) => els.get(id),
+    set(id, on) { box(id).checked = on; box(id).fire('change'); },
+    checked: () => allIds.filter((id) => box(id).checked).join(),
+    marked: () => allIds.filter((id) => lis.get(id).classes.has('is-checked')).join(),
+    score: () => els.get('ipm-ckl-score-top').textContent,
+    saved: () => JSON.parse(store.get(C.STORAGE_KEY)),
+  };
+}
+{
+  const secret = 'Tajny proces';
+  const ui = runUi(JSON.stringify({ processName: secret, checkedIds: [1, 6] }));
+  eq(ui.checked(), '1,6', 'UI restores stored checkboxes');
+  eq(ui.marked(), '1,6', 'UI restores stored classes');
+  eq(ui.score(), '2', 'UI restores stored score');
+  eq(ui.el('ipm-ckl-process').value, secret, 'UI restores process name');
+  ui.set(9, true);
+  eq(ui.score(), '3', 'UI change updates score');
+  eq(ui.saved().checkedIds.join(), '1,6,9', 'UI change saves state');
+  ui.box(9).checked = false;
+  ui.box(2).checked = true;
+  ui.win.fire('pageshow', { persisted: true });
+  eq(ui.checked(), '1,6,9', 'UI resyncs after bfcache restore');
+  ui.el('ipm-ckl-print').fire('click');
+  ui.el('ipm-ckl-copy').fire('click');
+  ui.el('ipm-ckl-reset').fire('click');
+  eq(ui.checked() + ui.marked(), '', 'UI reset clears checkboxes and classes');
+  eq(ui.score(), '0', 'UI reset clears score');
+  ui.set(6, true);
+  eq(ui.score(), '1', 'UI works after reset');
+  eq(ui.events.map(([name]) => name).join(), 'checklist_start,checklist_print,checklist_copy,checklist_reset', 'UI checklist events');
+  ui.links.forEach((link) => link.fire('click'));
+  eq(
+    JSON.stringify(ui.events.slice(4)),
+    JSON.stringify(['home_wdrozenia', 'home_uslugi', 'home_o_mnie'].map((t) => ['cta_click', { cta_target: t, cta_location: 'checklist_guide' }])),
+    'UI guide links send cta_click',
+  );
+  ok(!JSON.stringify(ui.events).includes(secret), 'UI never sends process name to analytics');
+}
+ok(!/<a\b(?=[^>]*#kontakt)(?=[^>]*data-ckl-link)/.test(page), 'consultation links are not tracked twice');
+ok(css.includes('content: attr(data-label)'), 'mobile table shows column labels');
 
 const homeJs = read('assets/home.js');
 ok(!homeJs.includes('ckl.en_note'), 'assets/home.js does not contain ckl.en_note');
@@ -208,14 +334,6 @@ eq(runRedirect('know-how/index.html', '?a=1').target, '/?a=1#know-how', 'know-ho
     `${f}: no GA`,
   );
 }
-ok(
-  page.includes('<meta property="og:title" content="Czy proces w Twojej firmie jest gotowy na agenta AI? | InnovaPM">'),
-  'checklist subpage og:title',
-);
-ok(
-  page.includes('<meta property="og:image" content="https://innova.pm/assets/innova-og.jpg">'),
-  'checklist subpage og:image',
-);
 ok(read('sitemap.xml').includes('<loc>https://innova.pm/know-how/checklista-agent-ai/</loc>'), 'sitemap includes checklist subpage');
 ok(!read('sitemap.xml').includes('<loc>https://innova.pm/know-how/</loc>'), 'sitemap excludes /know-how/');
 for (const f of [
@@ -228,6 +346,208 @@ for (const f of [
 ]) {
   ok(read(f).includes('site.css?v=20261219'), `${f}: references site.css?v=20261219`);
 }
+
+// --- SEO/GEO etap 1: metadane, JSON-LD, sekcja objaśnień, grafika OG ---
+const PAGE_URL = 'https://innova.pm/know-how/checklista-agent-ai/';
+const TITLE = 'Checklista: czy firma jest gotowa na agenta AI? 16 kryteriów | InnovaPM';
+const DESC = 'Bezpłatna checklista: 16 kryteriów i 3 warunki STOP. Sprawdź w 10 minut, czy proces w firmie jest gotowy na pilotaż agenta AI. Bez rejestracji.';
+const OG_IMAGE = 'https://innova.pm/assets/og-checklista-agent-ai.jpg';
+const OG_ALT = 'Checklista InnovaPM: czy proces w Twojej firmie jest gotowy na agenta AI? 16 kryteriów, 3 warunki STOP';
+
+function metas(attr, name) {
+  return [...page.matchAll(/<meta\s+(name|property)="([^"]+)"\s+content="([^"]*)"\s*\/?>/g)]
+    .filter((m) => m[1] === attr && m[2] === name)
+    .map((m) => m[3]);
+}
+function meta(attr, name, value) {
+  eq(JSON.stringify(metas(attr, name)), JSON.stringify([value]), `meta ${name}`);
+}
+eq(page.match(/<title>([^<]*)<\/title>/)?.[1], TITLE, '<title>');
+meta('property', 'og:title', TITLE);
+meta('name', 'twitter:title', TITLE);
+meta('name', 'description', DESC);
+meta('property', 'og:description', DESC);
+meta('name', 'twitter:description', DESC);
+meta('name', 'robots', 'index,follow,max-image-preview:large');
+meta('property', 'og:image', OG_IMAGE);
+meta('name', 'twitter:image', OG_IMAGE);
+meta('property', 'og:image:alt', OG_ALT);
+meta('property', 'og:image:width', '1200');
+meta('property', 'og:image:height', '630');
+
+const ld = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+eq(ld.length, 1, 'one JSON-LD block');
+ok(page.indexOf('application/ld+json') < page.indexOf('</head>'), 'JSON-LD is in <head>');
+let graph = [];
+try { graph = JSON.parse(ld[0][1])['@graph']; } catch (e) { errors.push(`JSON-LD parse: ${e.message}`); }
+function node(type, id) {
+  const found = graph.filter((n) => n['@type'] === type);
+  eq(found.length, 1, `JSON-LD one ${type}`);
+  eq(found[0]?.['@id'], id, `JSON-LD ${type} @id`);
+  return found[0] || {};
+}
+eq(graph.length, 5, 'JSON-LD graph size');
+const PERSON = 'https://innova.pm/#krzysztof-fiedorowicz';
+const ORG = 'https://innova.pm/#organization';
+const webpage = node('WebPage', `${PAGE_URL}#webpage`);
+const app = node('WebApplication', `${PAGE_URL}#checklista`);
+const crumbs = node('BreadcrumbList', `${PAGE_URL}#breadcrumb`);
+const person = node('Person', PERSON);
+const org = node('Organization', ORG);
+eq(webpage.url, PAGE_URL, 'WebPage url');
+eq(webpage.name, TITLE, 'WebPage name equals title');
+eq(webpage.description, DESC, 'WebPage description');
+eq(webpage.inLanguage, 'pl', 'WebPage inLanguage');
+eq(webpage.isPartOf?.['@id'], 'https://innova.pm/#website', 'WebPage isPartOf');
+eq(webpage.breadcrumb?.['@id'], crumbs['@id'], 'WebPage breadcrumb');
+eq(webpage.mainEntity?.['@id'], app['@id'], 'WebPage mainEntity');
+eq(webpage.author?.['@id'], PERSON, 'WebPage author');
+eq(webpage.publisher?.['@id'], ORG, 'WebPage publisher');
+eq(webpage.datePublished, '2026-12-19', 'WebPage datePublished');
+eq(webpage.dateModified, '2026-12-22', 'WebPage dateModified');
+eq(webpage.primaryImageOfPage?.url, OG_IMAGE, 'WebPage primaryImageOfPage');
+eq(app.name, 'Checklista gotowości procesu na agenta AI', 'app name');
+eq(app.url, PAGE_URL, 'app url');
+eq(app.applicationCategory, 'BusinessApplication', 'app category');
+eq(app.operatingSystem, 'Web', 'app operatingSystem');
+eq(app.inLanguage, 'pl', 'app inLanguage');
+eq(app.isAccessibleForFree, true, 'app free');
+eq(app.offers?.['@type'], 'Offer', 'app offer type');
+eq(app.offers?.price, '0', 'app price');
+eq(app.offers?.priceCurrency, 'PLN', 'app currency');
+eq(app.creator?.['@id'], PERSON, 'app creator');
+eq(app.publisher?.['@id'], ORG, 'app publisher');
+eq(
+  JSON.stringify((crumbs.itemListElement || []).map((i) => [i.position, i.name, i.item])),
+  JSON.stringify([[1, 'InnovaPM', 'https://innova.pm/'], [2, 'Checklista gotowości na agenta AI', PAGE_URL]]),
+  'breadcrumb items',
+);
+eq(person.name, 'Krzysztof Fiedorowicz', 'person name');
+eq(person.url, 'https://innova.pm/#o-mnie', 'person url');
+eq(org.name, 'InnovaPM', 'org name');
+eq(org.url, 'https://innova.pm/', 'org url');
+ok(!/FAQPage|aggregateRating|"review"/i.test(page), 'no FAQPage, ratings or reviews');
+
+const guideStart = page.indexOf('<section id="jak-czytac-wynik"');
+const mainEnd = page.indexOf('</main>');
+ok(guideStart > page.indexOf('<!-- /checklista-agent-ai -->') && guideStart < mainEnd, 'guide is in <main> after checklist');
+ok(/<!-- \/checklista-agent-ai -->\s*<section id="jak-czytac-wynik" class="ipm-section ipm-section--light ipm-ckl-guide" aria-labelledby="ipm-ckl-guide-title">/.test(page), 'guide section markup directly after checklist');
+const guide = guideStart < 0 ? '' : page.slice(guideStart, mainEnd);
+const plain = (h) => h
+  .replace(/<\/?(a|span|strong|time|em)\b[^>]*>/g, '')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const all = (tag) => [...guide.matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => plain(m[1]));
+const same = (actual, expected, label) => {
+  eq(actual.length, expected.length, `${label} count`);
+  expected.forEach((t, i) => eq(actual[i], t, `${label} ${i}`));
+};
+same(all('h2'), [
+  'Jak czytać wynik checklisty',
+  'Dlaczego trzy warunki blokują start',
+  'Przykład: pierwsza linia obsługi zgłoszeń serwisowych',
+  'Co zrobić po ocenie',
+], 'guide h2');
+ok(guide.includes('<h2 id="ipm-ckl-guide-title"'), 'guide title id');
+same(all('h3'), [
+  'Punkt 6: właściciel biznesowy',
+  'Punkt 9: jedno źródło prawdy',
+  'Punkt 12: NDA, RODO i niezależność od dostawcy',
+], 'guide h3');
+same(all('p'), [
+  'Checklista ocenia jeden konkretny proces, a nie całą firmę. Jest dla właścicieli, zarządów i liderów operacyjnych, którzy rozważają pilotaż agenta AI i chcą najpierw sprawdzić, czy proces, dane i odpowiedzialność są gotowe.',
+  'Agent AI to oprogramowanie, które nie tylko odpowiada na pytania, ale samo wykonuje kolejne kroki zadania: odczytuje dane, korzysta z systemów firmy i przekazuje sprawę dalej w ustalonych granicach.',
+  'Gdy agent popełni błąd, ktoś musi zdecydować, czy poprawić wytyczne, ograniczyć zakres czy go zatrzymać. Bez osoby rozliczanej z wyniku ta decyzja krąży między IT, wykonawcą i działem, a błąd się powtarza.',
+  'Agent opiera się na tym, do czego ma dostęp. Jeśli cena w CRM różni się od cennika na dysku, może podać klientowi nieaktualną i nie zasygnalizować sprzeczności.',
+  'Zasady pracy na danych trzeba ustalić przed testami, bo już wtedy do narzędzia mogą trafić prawdziwe dane klientów. Warto też od początku wiedzieć, jak zmienić model lub dostawcę bez budowania procesu od nowa. Przy ocenie gotowych narzędzi pomoże checklista RODO dla MŚP wdrażających AI (UODO, plik DOCX).',
+  'Przykład hipotetyczny. Pokazuje sposób oceny i nie opisuje konkretnego klienta.',
+  'Firma serwisowa chce, żeby agent klasyfikował zgłoszenia i przygotowywał szkice odpowiedzi. Zespół zaznacza 12 z 16 punktów. Brakuje opiekuna agenta (7), jednego źródła prawdy (9), stanu wyjściowego KPI (14) i kontroli eskalacji (15).',
+  'Wynik 12 z 16 wygląda dobrze, ale status to STOP. Instrukcje serwisowe krążą w trzech wersjach i nikt nie wskazał obowiązującej, więc punkt 9 blokuje start.',
+  'Po wyznaczeniu jednej bazy instrukcji firma ma 13 punktów i status WARUNKOWO. Gdy wskaże jeszcze opiekuna agenta, zmierzy obecny czas odpowiedzi i ustali cel pilotażu, ma 15 punktów i status GO. Ostatni punkt, kontrolę eskalacji, planuje przed startem pilotażu.',
+  'Zobacz też opis wdrożenia: automatyzacja pierwszej linii obsługi technicznej.',
+  'Jeśli brakuje wielu punktów, zacznij od przeglądu procesów i danych albo umów bezpłatną konsultację. O pierwszych krokach z AI w małej i średniej firmie pisze też PARP.',
+  'Autor: Krzysztof Fiedorowicz, założyciel InnovaPM, ponad 20 lat doświadczenia w projektach strategicznych, PMO i wdrożeniach technologii. Aktualizacja: 22 grudnia 2026.',
+], 'guide p');
+same(all('li'), [
+  'Zapisz wynik jako PDF i omów go z osobą, która odpowiada za proces.',
+  'Każdemu brakującemu punktowi przypisz właściciela i termin. Zacznij od warunków STOP.',
+  'Oceń proces ponownie, zanim podpiszesz umowę z wykonawcą.',
+], 'guide li');
+ok(/<p class="ipm-ckl-guide__note">/.test(guide), 'example note class');
+ok(/<p class="ipm-ckl-guide__author">/.test(guide), 'author class');
+ok(guide.includes('<time datetime="2026-12-22">22 grudnia 2026</time>'), 'author time');
+eq(all('caption').join(), 'Progi wyniku i następny krok', 'table caption');
+const rows = [...guide.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
+const cells = (r) => [...r.matchAll(/<(th|td)\b([^>]*)>([\s\S]*?)<\/\1>/g)];
+const COLS = ['Wynik', 'Status', 'Co to znaczy', 'Następny krok'];
+const TABLE = [
+  ['1–7 punktów', 'STOP', 'Brakuje podstaw po stronie procesu, danych lub odpowiedzialności.', 'Uporządkuj przebieg procesu, źródło danych i role, zanim wybierzesz narzędzie.'],
+  ['8–15 punktów bez kompletu warunków STOP', 'STOP', 'Co najmniej jeden warunek krytyczny nie jest spełniony. Suma punktów tego nie zmienia.', 'Domknij punkt 6, 9 lub 12 i oceń proces ponownie.'],
+  ['8–13 punktów z kompletem warunków STOP', 'WARUNKOWO', 'Fundamenty są, ale zostały luki, które mogą podnieść koszt pilotażu.', 'Uzupełnij braki, zwłaszcza opiekuna agenta (7), stan wyjściowy KPI (14) i eskalacje (15).'],
+  ['14–16 punktów z kompletem warunków STOP', 'GO', 'Proces jest gotowy na kontrolowany pilotaż.', 'Uruchom ograniczony pilotaż na 4–8 tygodni z ustalonym progiem decyzji.'],
+];
+eq(rows.length, 5, 'table rows');
+eq(cells(rows[0] || '').map((c) => plain(c[3])).join('|'), COLS.join('|'), 'table head');
+ok(cells(rows[0] || '').every((c) => c[1] === 'th' && c[2].includes('scope="col"')), 'column headers scope');
+TABLE.forEach((expected, i) => {
+  const row = cells(rows[i + 1] || '');
+  eq(row.map((c) => plain(c[3])).join('|'), expected.join('|'), `table row ${i}`);
+  eq(row[0]?.[1], 'th', `row ${i} header cell`);
+  ok(row[0]?.[2].includes('scope="row"'), `row ${i} scope`);
+  row.forEach((c, j) => ok(c[2].includes(`data-label="${COLS[j]}"`), `row ${i} data-label ${j}`));
+  const tone = { STOP: 'stop', WARUNKOWO: 'warn', GO: 'go' }[expected[1]];
+  ok(row[1]?.[3].includes(`<span class="ipm-ckl-pill is-${tone}">${expected[1]}</span>`), `row ${i} pill`);
+});
+const anchors = [...guide.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+const hrefOf = (a) => a.match(/href="([^"]*)"/)?.[1];
+eq(anchors.map(hrefOf).join(' '), [
+  'https://uodo.gov.pl/pl/file/7876',
+  '/#wdrozenia',
+  '/#uslugi',
+  '/?priorytet=ai#kontakt',
+  'https://www.parp.gov.pl/component/content/article/90973:sztuczna-inteligencja-w-msp-od-czego-zaczac-aby-nie-popelnic-kosztownych-bledow',
+  '/#o-mnie',
+].join(' '), 'guide links');
+for (const a of anchors) {
+  const href = hrefOf(a);
+  eq(a.includes('target="_blank" rel="noreferrer"'), href.startsWith('https://'), `external attrs ${href}`);
+}
+for (const [href, key] of [['/#wdrozenia', 'home_wdrozenia'], ['/#uslugi', 'home_uslugi'], ['/#o-mnie', 'home_o_mnie']]) {
+  ok(anchors.some((a) => hrefOf(a) === href && a.includes(`data-ckl-link="${key}"`)), `data-ckl-link ${key}`);
+}
+ok(anchors.some((a) => hrefOf(a) === '/?priorytet=ai#kontakt' && a.includes('data-cta-location="checklist_guide"')), 'consultation link location');
+ok(js.includes('[data-ckl-link]') && js.includes("cta_location: 'checklist_guide'"), 'checklist.js handles data-ckl-link');
+
+// Example in the copy agrees with the scoring logic.
+const ex = allIds.filter((id) => ![7, 9, 14, 15].includes(id));
+eq(C.evaluate(ex).score, 12, 'example 12');
+eq(C.evaluate(ex).tone, 'stop', 'example 12 stop');
+eq(C.evaluate([...ex, 9]).score, 13, 'example 13');
+eq(C.evaluate([...ex, 9]).tone, 'warn', 'example 13 warn');
+eq(C.evaluate([...ex, 9, 7, 14]).score, 15, 'example 15');
+eq(C.evaluate([...ex, 9, 7, 14]).tone, 'go', 'example 15 go');
+
+ok(/body\.ipm-ckl-printing \.ipm-ckl-guide\s*[,{][^}]*display:\s*none !important/.test(css), 'guide hidden in print');
+ok(/\.ipm-ckl,\s*\.ipm-ckl-guide\s*\{[^}]*--ipm-ckl-go:/.test(css), 'status colours available in guide');
+
+function jpegSize(buf) {
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  for (let i = 2; i + 9 < buf.length;) {
+    const marker = buf[i + 1];
+    if (marker >= 0xc0 && marker <= 0xc3) return `${buf.readUInt16BE(i + 7)}x${buf.readUInt16BE(i + 5)}`;
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  return null;
+}
+try {
+  const og = readFileSync(resolve(root, 'assets/og-checklista-agent-ai.jpg'));
+  eq(jpegSize(og), '1200x630', 'OG image size');
+  ok(og.length <= 200 * 1024, 'OG image up to 200 KB');
+} catch (e) {
+  errors.push(`OG image: ${e.message}`);
+}
+ok(/<loc>https:\/\/innova\.pm\/know-how\/checklista-agent-ai\/<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/.test(read('sitemap.xml')), 'sitemap lastmod');
 
 if (errors.length) {
   console.error(errors.join('\n'));

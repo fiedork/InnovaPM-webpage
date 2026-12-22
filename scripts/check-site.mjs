@@ -37,6 +37,7 @@ const required = [
   'assets/photos/knowhow-photo-960.webp',
   'assets/card-images/diagnostyka-fazy-zero.webp',
   'assets/innova-og.jpg',
+  'assets/og-checklista-agent-ai.jpg',
   'assets/krzysztof-fiedorowicz.webp',
 ];
 

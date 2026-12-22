@@ -231,7 +231,8 @@
   }
 
   function formatDate(date) {
-    var target = date instanceof Date ? date : new Date();
+    // Not instanceof: a Date from another JS context would silently become today.
+    var target = Object.prototype.toString.call(date) === '[object Date]' ? date : new Date();
     return new Intl.DateTimeFormat('pl-PL', {
       day: '2-digit',
       month: '2-digit',
@@ -410,87 +411,23 @@
       updateSummary();
     }
 
-    function renderPillars() {
-      pillarsContainer.textContent = '';
-
-      core.PILLARS.forEach(function (pillar) {
-        var pillarEl = document.createElement('div');
-        pillarEl.className = 'ipm-ckl-pillar';
-        pillarEl.setAttribute('data-pillar-id', pillar.id);
-
-        var header = document.createElement('div');
-        header.className = 'ipm-ckl-pillar__header';
-
-        var title = document.createElement('h2');
-        title.className = 'ipm-ckl-pillar__title';
-        title.textContent = pillar.title;
-
-        var count = document.createElement('span');
-        count.className = 'ipm-ckl-pillar__count';
-        count.id = 'ipm-ckl-count-' + pillar.id;
-        count.textContent = '0 / ' + pillar.items.length;
-
-        header.appendChild(title);
-        header.appendChild(count);
-
-        var list = document.createElement('ul');
-        list.className = 'ipm-ckl-items';
-
-        pillar.items.forEach(function (item) {
-          var isChecked = state.checkedIds.includes(item.id);
-          var li = document.createElement('li');
-          li.className = 'ipm-ckl-item';
-          li.setAttribute('data-item-id', String(item.id));
-          updateItemClasses(li, isChecked, item.blocker);
-
-          var label = document.createElement('label');
-          label.className = 'ipm-ckl-item__label';
-          label.setAttribute('for', 'ipm-ckl-cb-' + item.id);
-
-          var checkbox = document.createElement('input');
-          checkbox.type = 'checkbox';
-          checkbox.className = 'ipm-ckl-checkbox';
-          checkbox.id = 'ipm-ckl-cb-' + item.id;
-          checkbox.setAttribute('data-id', String(item.id));
-          checkbox.checked = isChecked;
-          checkbox.addEventListener('change', function () {
-            toggleItem(item.id, checkbox.checked);
-          });
-
-          var body = document.createElement('span');
-          body.className = 'ipm-ckl-item__body';
-
-          var head = document.createElement('span');
-          head.className = 'ipm-ckl-item__head';
-
-          var itemTitle = document.createElement('span');
-          itemTitle.className = 'ipm-ckl-item__title';
-          itemTitle.textContent = item.id + '. ' + item.title;
-          head.appendChild(itemTitle);
-
-          if (item.blocker) {
-            var tag = document.createElement('span');
-            tag.className = 'ipm-ckl-blocker-tag';
-            tag.textContent = 'Warunek STOP';
-            head.appendChild(tag);
-          }
-
-          var desc = document.createElement('span');
-          desc.className = 'ipm-ckl-item__desc';
-          desc.textContent = item.desc;
-
-          body.appendChild(head);
-          body.appendChild(desc);
-
-          label.appendChild(checkbox);
-          label.appendChild(body);
-          li.appendChild(label);
-          list.appendChild(li);
+    function bindPillars() {
+      allItems.forEach(function (item) {
+        var checkbox = document.getElementById('ipm-ckl-cb-' + item.id);
+        if (!checkbox) return;
+        checkbox.addEventListener('change', function () {
+          toggleItem(item.id, checkbox.checked);
         });
+      });
+    }
 
-        pillarEl.appendChild(header);
-        pillarEl.appendChild(list);
-        pillarsContainer.appendChild(pillarEl);
+    function syncPillars() {
+      allItems.forEach(function (item) {
+        var checkbox = document.getElementById('ipm-ckl-cb-' + item.id);
+        if (!checkbox) return;
+        var isChecked = state.checkedIds.includes(item.id);
+        checkbox.checked = isChecked;
+        updateItemClasses(checkbox.closest('.ipm-ckl-item'), isChecked, item.blocker);
       });
     }
 
@@ -558,8 +495,13 @@
       });
     }
 
-    renderPillars();
+    bindPillars();
+    syncPillars();
     updateSummary();
+
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) syncPillars();
+    });
 
     window.addEventListener('afterprint', function () {
       document.body.classList.remove('ipm-ckl-printing');
@@ -611,10 +553,21 @@
         state.processName = '';
         if (processInput) processInput.value = '';
         saveState();
-        renderPillars();
+        syncPillars();
         updateSummary();
       });
     }
+
+    // Linki do strony głównej z sekcji objaśnień (poza narzędziem)
+    document.querySelectorAll('[data-ckl-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (typeof window.innovaTrack !== 'function') return;
+        window.innovaTrack('cta_click', {
+          cta_target: link.getAttribute('data-ckl-link'),
+          cta_location: 'checklist_guide'
+        });
+      });
+    });
   }
 
   if (document.readyState === 'loading') {
