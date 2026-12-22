@@ -64,7 +64,7 @@ for (const pattern of [
   /<meta\s+name="twitter:card"/,
   /<script\s+type="application\/ld\+json">/,
   /<script\s+src="\.\/assets\/analytics\.js(?:\?v=\d+)?"><\/script>/,
-  /<script\s+src="\.\/assets\/home\.js"><\/script>/,
+  /<script\s+src="\.\/assets\/home\.js\?v=20261222"><\/script>/,
   /<link\s+rel="stylesheet"\s+href="\.\/assets\/site\.css\?v=\d{8}"/,
 ]) {
   if (!pattern.test(html)) errors.push(`missing index requirement: ${pattern}`);
@@ -135,7 +135,7 @@ if (!existsSync(notFound)) {
   const page = readFileSync(notFound, 'utf8');
   for (const pattern of [
     /name="robots" content="noindex,follow"/,
-    /src="\/assets\/analytics\.js\?v=20261219"/,
+    /src="\/assets\/analytics\.js\?v=20261222"/,
     /href="\/cross-media\/"/,
   ]) {
     if (!pattern.test(page)) errors.push(`404 requirement missing: ${pattern}`);
@@ -176,8 +176,8 @@ function verifyCsp(label, policy, expectedDirectives) {
 const requiredCspDirectives = {
   'default-src': ["'self'"],
   'script-src': ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com', 'https://static.cloudflareinsights.com'],
-  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-  'font-src': ['https://fonts.gstatic.com'],
+  'style-src': ["'self'", "'unsafe-inline'"],
+  'font-src': ["'self'"],
   'img-src': ["'self'", 'data:', 'https:'],
   'connect-src': [
     "'self'",
@@ -192,12 +192,12 @@ const requiredCspDirectives = {
 };
 
 const htmlPagesWithAnalytics = [
-  ['index.html', './assets/analytics.js?v=20261219'],
-  ['404.html', '/assets/analytics.js?v=20261219'],
-  ['polityka-prywatnosci/index.html', '/assets/analytics.js?v=20261219'],
-  ['know-how/checklista-agent-ai/index.html', '/assets/analytics.js?v=20261219'],
-  ['cross-media/index.html', '../assets/analytics.js?v=20261219'],
-  ['cross-media/en/index.html', '../../assets/analytics.js?v=20261219'],
+  ['index.html', './assets/analytics.js?v=20261222'],
+  ['404.html', '/assets/analytics.js?v=20261222'],
+  ['polityka-prywatnosci/index.html', '/assets/analytics.js?v=20261222'],
+  ['know-how/checklista-agent-ai/index.html', '/assets/analytics.js?v=20261222'],
+  ['cross-media/index.html', '../assets/analytics.js?v=20261222'],
+  ['cross-media/en/index.html', '../../assets/analytics.js?v=20261222'],
 ];
 
 for (const [page, analyticsSrc] of htmlPagesWithAnalytics) {

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
@@ -16,20 +17,35 @@ const ALLOWED_ADDED_TEXT = [
   'Interaktywne narzędzie',
   'Checklista: czy proces w Twojej firmie jest gotowy na agenta AI?',
   'Sprawdź w 10 minut →',
+  // SEO etap 2: opisy usług i linki do checklisty (teksty zaakceptowane 2026-12-22)
+  'Doradztwo strategiczne i PMO',
+  'Automatyzacja procesów i wdrożenia AI',
+  'Dotacje na innowacje i ulga B+R',
+  'Szkolenia z AI i PM, interim management',
+  'Sprawdź, czy proces jest gotowy na agenta AI',
+  'Oceń podobny proces w swojej firmie',
 ];
 const ALLOWED_NEW_I18N_KEYS = [
   'cases.c1_stat_val', 'cases.c1_stat_lbl',
   'cases.c2_stat_val', 'cases.c2_stat_lbl',
   'cases.c3_stat_val', 'cases.c3_stat_lbl',
   'ckl.teaser_eyebrow', 'ckl.teaser_title', 'ckl.teaser_btn',
+  'services.s1_sub', 'services.s2_sub', 'services.s3_sub', 'services.s4_sub',
+  'services.s2_link', 'cases.c1_link',
 ];
-const STAT_CAPTIONS = {
+const EXACT_COPY = {
   'cases.c1_stat_val': { pl: '+40%', en: '+40%' },
   'cases.c1_stat_lbl': { pl: 'satysfakcji klienta', en: 'customer satisfaction' },
   'cases.c2_stat_val': { pl: '3 mies.', en: '3 months' },
   'cases.c2_stat_lbl': { pl: 'do gotowego MVP', en: 'to a ready MVP' },
   'cases.c3_stat_val': { pl: '3 mln zł', en: 'PLN 3M' },
   'cases.c3_stat_lbl': { pl: 'finansowania na kluczowe projekty B+R', en: 'funding for key R&D projects' },
+  'services.s1_sub': { pl: 'Doradztwo strategiczne i PMO', en: 'Strategy consulting and PMO' },
+  'services.s2_sub': { pl: 'Automatyzacja procesów i wdrożenia AI', en: 'Process automation and AI implementation' },
+  'services.s3_sub': { pl: 'Dotacje na innowacje i ulga B+R', en: 'Innovation grants and R&D tax relief' },
+  'services.s4_sub': { pl: 'Szkolenia z AI i PM, interim management', en: 'AI and PM training, interim management' },
+  'services.s2_link': { pl: 'Sprawdź, czy proces jest gotowy na agenta AI', en: 'Check if your process is ready for an AI agent (in Polish)' },
+  'cases.c1_link': { pl: 'Oceń podobny proces w swojej firmie', en: 'Assess a similar process in your company (in Polish)' },
 };
 
 const root = resolve(import.meta.dirname, '..');
@@ -157,9 +173,9 @@ for (const page of PAGES) {
     const homeJs = readFileSync(resolve(root, 'assets/home.js'), 'utf8');
     const enKeys = extractHomeEnKeys(homeJs);
 
-    // Task 7: stat captions exist with exact PL text in index.html and exact EN text in home.js
+    // Task 7 i SEO etap 2: nowe teksty exist with exact PL text in index.html and exact EN text in home.js
     const enBlockSource = homeJs.match(/\bvar\s+EN\s*=\s*\{([\s\S]*?)\n\s*\};/)[1];
-    for (const [key, { pl, en }] of Object.entries(STAT_CAPTIONS)) {
+    for (const [key, { pl, en }] of Object.entries(EXACT_COPY)) {
       if (current.i18n[key] !== pl) {
         errors.push(`index.html: ${key} must be ${JSON.stringify(pl)} (got ${JSON.stringify(current.i18n[key])})`);
       }
@@ -207,6 +223,90 @@ for (const page of PAGES) {
   }
 }
 
+// --- SEO etap 2: Manrope z własnej domeny, bez Google Fonts ---
+{
+  const FONT_FILES = ['manrope-latin.woff2', 'manrope-latin-ext.woff2'];
+  const FONT_SHA256 = {
+    'manrope-latin.woff2': '8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f',
+    'manrope-latin-ext.woff2': '27eccb1f8944bc26f6511601bac9284786feb5e5bbb0c8035ff09ac63aaf7c52',
+  };
+  const UNICODE_RANGES = {
+    'manrope-latin.woff2': 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+    'manrope-latin-ext.woff2': 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF',
+  };
+  // strona -> prefiks ścieżki do fontów (404 działa pod dowolnym adresem, więc od korzenia)
+  const FONT_PAGES = {
+    'index.html': './assets/fonts/',
+    '404.html': '/assets/fonts/',
+    'polityka-prywatnosci/index.html': '/assets/fonts/',
+    'know-how/checklista-agent-ai/index.html': '/assets/fonts/',
+    'cross-media/index.html': '../assets/fonts/',
+    'cross-media/en/index.html': '../../assets/fonts/',
+  };
+  const ALL_HTML = [...Object.keys(FONT_PAGES), 'know-how/index.html', 'polityka-prywatności/index.html'];
+  const read = (rel) => readFileSync(resolve(root, rel), 'utf8');
+
+  for (const file of [...ALL_HTML, 'assets/site.css', '_headers']) {
+    const host = read(file).match(/fonts\.(googleapis|gstatic)\.com/);
+    if (host) errors.push(`${file}: must not reference ${host[0]}`);
+  }
+
+  for (const file of [...ALL_HTML, '_headers']) {
+    const text = read(file);
+    const csp = file === '_headers'
+      ? text.match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1]
+      : text.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)?.[1];
+    if (!csp) continue; // obecność CSP na stronach z treścią pilnuje check-site.mjs
+    const fontSrc = csp.split(';').map((d) => d.trim()).filter((d) => d.startsWith('font-src '));
+    if (fontSrc.length !== 1 || fontSrc[0] !== "font-src 'self'") {
+      errors.push(`${file}: CSP must declare exactly "font-src 'self'"`);
+    }
+  }
+
+  const faces = [...read('assets/site.css').matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1]);
+  if (faces.length !== 2) errors.push(`assets/site.css: expected 2 @font-face rules, found ${faces.length}`);
+  for (const name of FONT_FILES) {
+    const face = faces.find((body) => body.includes(`url("./fonts/${name}")`));
+    if (!face) {
+      errors.push(`assets/site.css: missing @font-face for ./fonts/${name}`);
+    } else {
+      for (const decl of ['font-family: "Manrope";', 'font-style: normal;', 'font-weight: 400 800;', 'font-display: swap;', 'format("woff2")', `unicode-range: ${UNICODE_RANGES[name]};`]) {
+        if (!face.includes(decl)) errors.push(`assets/site.css: @font-face ${name} missing '${decl}'`);
+      }
+    }
+    let hash = '';
+    try {
+      hash = createHash('sha256').update(readFileSync(resolve(root, 'assets/fonts', name))).digest('hex');
+    } catch {
+      // zgłoszone niżej
+    }
+    if (hash !== FONT_SHA256[name]) errors.push(`assets/fonts/${name}: missing or different from the approved file`);
+  }
+  try {
+    if (!read('assets/fonts/OFL.txt').includes('SIL OPEN FONT LICENSE Version 1.1')) {
+      errors.push('assets/fonts/OFL.txt: not the SIL Open Font License 1.1');
+    }
+  } catch {
+    errors.push('assets/fonts/OFL.txt: missing');
+  }
+
+  for (const [page, prefix] of Object.entries(FONT_PAGES)) {
+    const html = read(page);
+    const head = html.slice(0, html.indexOf('</head>'));
+    const preloads = [...head.matchAll(/<link\b[^>]*>/g)].map((m) => m[0])
+      .filter((tag) => /\srel="preload"/.test(tag) && /\sas="font"/.test(tag));
+    if (preloads.length !== 2) errors.push(`${page}: expected 2 font preloads, found ${preloads.length}`);
+    for (const name of FONT_FILES) {
+      const tag = preloads.find((t) => t.includes(`href="${prefix}${name}"`));
+      if (!tag) {
+        errors.push(`${page}: missing font preload href="${prefix}${name}"`);
+      } else if (!/\stype="font\/woff2"/.test(tag) || !/\scrossorigin(?=[\s/>=])/.test(tag)) {
+        errors.push(`${page}: font preload ${name} needs type="font/woff2" and crossorigin`);
+      }
+    }
+  }
+}
+
 // --- Task 3: shared stylesheet, fonts, motion foundation (index.html) ---
 const PALETTE = new Set([
   '#020617', '#0c2340', '#0f172a', '#475569', '#64748b', '#e2e8f0', '#f1f5f9',
@@ -232,14 +332,6 @@ const LEGACY_STYLESHEETS = [
     }
     if (!/<link\s+rel="stylesheet"\s+href="\.\/assets\/site\.css\?v=\d{8}"/.test(indexHtml)) {
       errors.push('index.html: missing <link rel="stylesheet" href="./assets/site.css?v=YYYYMMDD">');
-    }
-    const fontHref = [...indexHtml.matchAll(/<link[^>]+href="(https:\/\/fonts\.googleapis\.com\/css2[^"]*)"/g)].map((m) => m[1]);
-    if (fontHref.length === 0) {
-      errors.push('index.html: Google Fonts stylesheet link missing');
-    }
-    for (const href of fontHref) {
-      if (!href.includes('family=Manrope')) errors.push('index.html: Google Fonts URL must request family=Manrope');
-      if (href.includes('family=Inter')) errors.push('index.html: Google Fonts URL must not request family=Inter');
     }
     if (!/<script\s+src="\.\/assets\/reveal\.js(?:\?v=\d+)?"\s+defer>\s*<\/script>/.test(indexHtml)) {
       errors.push('index.html: missing <script src="./assets/reveal.js" defer>');
@@ -358,12 +450,6 @@ const LEGACY_STYLESHEETS = [
     for (const name of OLD_CROSS_MEDIA_STYLESHEETS) {
       if (head.includes(name)) errors.push(`${page}: stylesheet '${name}' must not be linked`);
     }
-    const fonts = [...head.matchAll(/<link[^>]+href="(https:\/\/fonts\.googleapis\.com\/css2[^"]*)"/g)].map((m) => m[1]);
-    if (fonts.length === 0) errors.push(`${page}: Google Fonts stylesheet link missing`);
-    for (const href of fonts) {
-      if (!href.includes('family=Manrope')) errors.push(`${page}: Google Fonts URL must request family=Manrope`);
-      if (href.includes('family=Inter')) errors.push(`${page}: Google Fonts URL must not request family=Inter`);
-    }
     if (/\bInter\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) {
       errors.push(`${page}: must not reference the Inter font`);
     }
@@ -415,12 +501,6 @@ const LEGACY_STYLESHEETS = [
     const head = html.slice(0, html.indexOf('</head>'));
     if (!/<link\s+rel="stylesheet"\s+href="\/assets\/site\.css\?v=\d{8}"/.test(head)) {
       errors.push(`${page}: missing <link rel="stylesheet" href="/assets/site.css?v=YYYYMMDD">`);
-    }
-    const fonts = [...head.matchAll(/<link[^>]+href="(https:\/\/fonts\.googleapis\.com\/css2[^"]*)"/g)].map((m) => m[1]);
-    if (fonts.length === 0) errors.push(`${page}: Google Fonts stylesheet link missing`);
-    for (const href of fonts) {
-      if (!href.includes('family=Manrope')) errors.push(`${page}: Google Fonts URL must request family=Manrope`);
-      if (href.includes('family=Inter')) errors.push(`${page}: Google Fonts URL must not request family=Inter`);
     }
     if (/\bInter\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) {
       errors.push(`${page}: must not reference the Inter font`);

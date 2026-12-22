@@ -142,6 +142,31 @@ production.trigger('click', { target: mockCrossMediaLink });
 const crossMediaEvent = production.window.dataLayer.at(-1);
 assert.equal(crossMediaEvent[1], 'cta_click', 'Cross-media transition must dispatch cta_click');
 assert.equal(crossMediaEvent[2].cta_target, 'cross_media', 'Cross-media transition must set cta_target to cross_media');
+// Links into the checklist: exactly one cta_click per click, location from data-cta-location or the section id.
+for (const [label, href, location, sectionId, expected] of [
+  ['explicit location', '/know-how/checklista-agent-ai/', 'knowhow_teaser', 'know-how', 'knowhow_teaser'],
+  ['section fallback', '/know-how/checklista-agent-ai/', null, 'uslugi', 'uslugi'],
+  ['query and hash', '/know-how/checklista-agent-ai/?a=1#kontakt', 'wdrozenia_checklist', 'wdrozenia', 'wdrozenia_checklist'],
+]) {
+  const section = { id: sectionId };
+  const holder = { getAttribute: () => location };
+  const link = {
+    getAttribute: (name) => (name === 'href' ? href : name === 'data-cta-location' ? location : null),
+    closest: (sel) => {
+      if (sel === 'a[href]') return link;
+      if (sel === 'section') return section;
+      if (sel === '[data-cta-location]') return location ? holder : null;
+      return null;
+    },
+  };
+  const before = production.window.dataLayer.length;
+  production.trigger('click', { target: link });
+  const added = production.window.dataLayer.slice(before);
+  assert.equal(added.length, 1, `checklist link (${label}) must send exactly one event`);
+  assert.equal(added[0][1], 'cta_click', `checklist link (${label}) event name`);
+  assert.equal(added[0][2].cta_target, 'checklist', `checklist link (${label}) cta_target`);
+  assert.equal(added[0][2].cta_location, expected, `checklist link (${label}) cta_location`);
+}
 assert.ok(
   production.window.dataLayer.some((entry) => entry[0] === 'consent' && entry[1] === 'default'),
   'production must set default consent',

@@ -280,6 +280,38 @@ function runUi(stored) {
 ok(!/<a\b(?=[^>]*#kontakt)(?=[^>]*data-ckl-link)/.test(page), 'consultation links are not tracked twice');
 ok(css.includes('content: attr(data-label)'), 'mobile table shows column labels');
 
+// SEO etap 2: nagłówki usług z opisem i dwa wejścia do checklisty ze strony głównej
+for (const n of [1, 2, 3, 4]) {
+  ok(
+    new RegExp(`<h3 class="ipm-tile__title"><span data-i18n="services\\.s${n}_title">[^<]+</span> <span class="ipm-tile__sub" data-i18n="services\\.s${n}_sub">[^<]+</span></h3>`).test(html),
+    `service ${n} heading has name and description separated by a space`,
+  );
+}
+const checklistLink = (location, key) =>
+  `<a class="ipm-link [\\w-]+" href="/know-how/checklista-agent-ai/" data-cta-location="${location}" data-i18n="${key}">[^<]+</a>`;
+const tiles = html.match(/<article class="ipm-tile ipm-reveal">[\s\S]*?<\/article>/g) || [];
+ok(
+  new RegExp(`</ul>\\s*${checklistLink('uslugi_checklist', 'services.s2_link')}\\s*</div>\\s*</article>`).test(tiles[1] || ''),
+  'tile 2 ends with the checklist link (uslugi_checklist)',
+);
+const supportCase = (html.match(/<article class="ipm-case[^"]*">[\s\S]*?<\/article>/g) || [])
+  .find((a) => a.includes('cases.c1_title')) || '';
+ok(
+  new RegExp(`data-i18n="cases\\.c1_limit">[^<]+</p>\\s*${checklistLink('wdrozenia_checklist', 'cases.c1_link')}\\s*<blockquote`).test(supportCase),
+  'support case has the checklist link before the quote (wdrozenia_checklist)',
+);
+ok(/\.ipm-tile__sub \{[^}]*display: block;[^}]*font-size: 15px;/.test(siteCss), 'site.css styles the service description');
+ok(
+  /@supports \(grid-template-rows: subgrid\) \{\s*\.ipm-tiles \{[^}]*\}\s*\.ipm-tiles > \.ipm-tile \{[^}]*grid-template-rows: subgrid;/.test(siteCss),
+  'site.css aligns service tiles with subgrid',
+);
+eq((html.match(/href="\/know-how\/checklista-agent-ai\/"/g) || []).length, 3, 'index.html links to the checklist three times');
+ok(html.includes('<script src="./assets/home.js?v=20261222"></script>'), 'index.html references home.js?v=20261222');
+ok(
+  /<loc>https:\/\/innova\.pm\/<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/.test(read('sitemap.xml')),
+  'sitemap lastmod for the home page',
+);
+
 const homeJs = read('assets/home.js');
 ok(!homeJs.includes('ckl.en_note'), 'assets/home.js does not contain ckl.en_note');
 ok(/priorytet/.test(homeJs) && homeJs.includes('contact.ch2'), 'assets/home.js handles priorytet=ai with contact.ch2');
@@ -292,7 +324,7 @@ for (const f of [
   'cross-media/en/index.html',
   'know-how/checklista-agent-ai/index.html',
 ]) {
-  ok(read(f).includes('analytics.js?v=20261219'), `${f}: references analytics.js?v=20261219`);
+  ok(read(f).includes('analytics.js?v=20261222'), `${f}: references analytics.js?v=20261222`);
 }
 
 ok(
@@ -344,7 +376,7 @@ for (const f of [
   'cross-media/en/index.html',
   'know-how/checklista-agent-ai/index.html',
 ]) {
-  ok(read(f).includes('site.css?v=20261219'), `${f}: references site.css?v=20261219`);
+  ok(read(f).includes('site.css?v=20261222'), `${f}: references site.css?v=20261222`);
 }
 
 // --- SEO/GEO etap 1: metadane, JSON-LD, sekcja objaśnień, grafika OG ---

@@ -53,6 +53,17 @@ Reference: https://support.google.com/analytics/answer/11523339 and https://supp
 | `linkedin_click` | Visitor selects an InnovaPM LinkedIn link | No |
 | `qualify_lead` | Lead confirmed as qualified in the sales process | Yes, only after a CRM or server-side integration exists |
 
+### `cta_click` targets
+
+`cta_click` carries `cta_target` and `cta_location` (the `data-cta-location` of the link or its container, otherwise the section id).
+
+| `cta_target` | Sent for | Sent by |
+| --- | --- | --- |
+| `contact` | Links to `#kontakt` | `assets/analytics.js` |
+| `cross_media` | Links to the cross-media page | `assets/analytics.js` |
+| `checklist` | Links to `/know-how/checklista-agent-ai/` (home page locations include `knowhow_teaser`, `uslugi_checklist`, `wdrozenia_checklist`) | `assets/analytics.js` |
+| `home_wdrozenia`, `home_uslugi`, `home_o_mnie` | Links from the checklist subpage back to the home page (`cta_location: checklist_guide`) | `assets/checklist.js` |
+
 `first_visit`, clicks and form starts are diagnostic events, not business conversions. Event parameters must never contain names, email addresses, telephone numbers, message text or other personal data.
 
 ## UTM convention

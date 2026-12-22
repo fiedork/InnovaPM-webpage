@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0c2340" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self';" />
 
   <title>InnovaPM | Doradztwo strategiczne, technologia i wdrożenia AI dla MŚP</title>
   <meta name="description" content="Doradztwo dla MŚP w Polsce: strategia, PMO, transformacja cyfrowa, wdrożenia AI i finansowanie innowacji. Umów bezpłatną 30-minutową konsultację." />
@@ -194,10 +194,8 @@
   <!-- Preload LCP Hero Image -->
   <link rel="preload" as="image" href="./assets/photos/hero-1280.webp" imagesrcset="./assets/photos/hero-640.webp 640w, ./assets/photos/hero-1280.webp 1280w, ./assets/photos/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high" type="image/webp" />
 
-  <!-- Typography: Google Fonts Manrope -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Google tag (gtag.js) - inline on purpose: Search Console verification and
        other crawlers read the HTML source and never execute assets/analytics.js.
@@ -224,10 +222,10 @@
   </script>
 
   <!-- Consent banner, page context and event tracking -->
-  <script src="./assets/analytics.js?v=20261219"></script>
+  <script src="./assets/analytics.js?v=20261222"></script>
 
   <!-- Stylesheet and scroll-reveal enhancement -->
-  <link rel="stylesheet" href="./assets/site.css?v=20261219" />
+  <link rel="stylesheet" href="./assets/site.css?v=20261222" />
   <script src="./assets/reveal.js" defer></script>
 </head>
 <body class="ipm-body">
@@ -429,7 +427,7 @@
                 />
               </div>
               <div class="ipm-tile__body">
-                <h3 class="ipm-tile__title" data-i18n="services.s1_title">InnovaPM Strategia+</h3>
+                <h3 class="ipm-tile__title"><span data-i18n="services.s1_title">InnovaPM Strategia+</span> <span class="ipm-tile__sub" data-i18n="services.s1_sub">Doradztwo strategiczne i PMO</span></h3>
                 <p class="ipm-tile__text" data-i18n="services.s1_text">Strategia rozwoju, portfel inicjatyw, PMO/P3O, product management i mierniki efektywności.</p>
                 <ul class="ipm-tile__list">
                   <li data-i18n="services.s1_b1">audyt strategii i potencjału danych</li>
@@ -453,13 +451,14 @@
                 />
               </div>
               <div class="ipm-tile__body">
-                <h3 class="ipm-tile__title" data-i18n="services.s2_title">InnovaPM Cyfrowy Skok</h3>
+                <h3 class="ipm-tile__title"><span data-i18n="services.s2_title">InnovaPM Cyfrowy Skok</span> <span class="ipm-tile__sub" data-i18n="services.s2_sub">Automatyzacja procesów i wdrożenia AI</span></h3>
                 <p class="ipm-tile__text" data-i18n="services.s2_text">Przegląd procesów, architektury IT, automatyzacji oraz bezpiecznych wdrożeń AI.</p>
                 <ul class="ipm-tile__list">
                   <li data-i18n="services.s2_b1">mapa procesów i długu technologicznego</li>
                   <li data-i18n="services.s2_b2">PoC/MVP narzędzi AI</li>
                   <li data-i18n="services.s2_b3">standardy pracy z danymi</li>
                 </ul>
+                <a class="ipm-link ipm-tile__link" href="/know-how/checklista-agent-ai/" data-cta-location="uslugi_checklist" data-i18n="services.s2_link">Sprawdź, czy proces jest gotowy na agenta AI</a>
               </div>
             </article>
 
@@ -477,7 +476,7 @@
                 />
               </div>
               <div class="ipm-tile__body">
-                <h3 class="ipm-tile__title" data-i18n="services.s3_title">InnovaPM Finansowy Impuls</h3>
+                <h3 class="ipm-tile__title"><span data-i18n="services.s3_title">InnovaPM Finansowy Impuls</span> <span class="ipm-tile__sub" data-i18n="services.s3_sub">Dotacje na innowacje i ulga B+R</span></h3>
                 <p class="ipm-tile__text" data-i18n="services.s3_text">Dotacje, FENG, ścieżka SMART, DigIT oraz ulga na działalność B+R.</p>
                 <ul class="ipm-tile__list">
                   <li data-i18n="services.s3_b1">kwalifikacja projektów</li>
@@ -501,7 +500,7 @@
                 />
               </div>
               <div class="ipm-tile__body">
-                <h3 class="ipm-tile__title" data-i18n="services.s4_title">InnovaPM Kompetencje360</h3>
+                <h3 class="ipm-tile__title"><span data-i18n="services.s4_title">InnovaPM Kompetencje360</span> <span class="ipm-tile__sub" data-i18n="services.s4_sub">Szkolenia z AI i PM, interim management</span></h3>
                 <p class="ipm-tile__text" data-i18n="services.s4_text">Programy szkoleniowe i interim management dla zespołów zarządzających zmianą.</p>
                 <ul class="ipm-tile__list">
                   <li data-i18n="services.s4_b1">warsztaty AI i PM</li>
@@ -715,6 +714,7 @@
                   </div>
                 </div>
                 <p class="ipm-case__limit" data-i18n="cases.c1_limit">Zakres obejmował mapę zgłoszeń, bazę wiedzy i automatyzację pierwszej linii obsługi. Opis podaje zmiany satysfakcji i awaryjności bez okresu obserwacji ani metody pomiaru.</p>
+                <a class="ipm-link ipm-case__link" href="/know-how/checklista-agent-ai/" data-cta-location="wdrozenia_checklist" data-i18n="cases.c1_link">Oceń podobny proces w swojej firmie</a>
                 <blockquote class="ipm-case__quote">
                   <p class="ipm-case__quote-text" data-i18n="cases.c1_quote">„Automatyzacja i proaktywne podejście zmieniły reguły gry w naszej branży.”</p>
                   <footer class="ipm-case__author">
@@ -1085,6 +1085,6 @@
   </aside>
 
   <!-- Cookie banner visibility and consent are handled once, by assets/analytics.js -->
-  <script src="./assets/home.js"></script>
+  <script src="./assets/home.js?v=20261222"></script>
 </body>
 </html>

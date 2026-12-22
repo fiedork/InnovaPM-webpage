@@ -2,6 +2,24 @@
    Tokeny, baza, typografia, układ i komponenty współdzielone przez wszystkie strony.
    Paleta wyłącznie z listy w specyfikacji; przezroczystości tych kolorów są dozwolone. */
 
+/* Manrope (SIL OFL, assets/fonts/OFL.txt): jeden plik zmienny na zakres znaków */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ---------- 1. Tokeny ---------- */
 :root {
   --ipm-navy: #020617;
@@ -367,7 +385,24 @@ p { overflow-wrap: break-word; }
 
 .ipm-tile__body { display: flex; flex: 1; flex-direction: column; padding-top: 24px; }
 .ipm-tile__title { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.2; }
+.ipm-tile__sub { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; line-height: 1.4; text-wrap: balance; color: var(--ipm-text); }
 .ipm-tile__text { flex: 1; margin-top: 12px; font-size: 16px; line-height: 1.6; }
+.ipm-tile__link { align-self: flex-start; justify-self: start; margin-top: 20px; }
+.ipm-case__link { align-self: flex-start; margin: 0 0 28px; }
+
+/* Linki łamiące się na kilka wierszy: podkreślenie tekstu zamiast dolnej krawędzi całego bloku */
+.ipm-tile__link,
+.ipm-case__link {
+  padding-bottom: 0;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--ipm-sky);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.ipm-tile__link:hover,
+.ipm-case__link:hover { text-decoration-color: var(--ipm-blue); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .ipm-tile__media img { transition: transform .9s var(--ipm-ease); }
@@ -1207,6 +1242,14 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 
 @media (min-width: 1100px) {
   .ipm-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Wspólne wiersze kafli (zdjęcie, nagłówek, opis, lista, link): różne długości
+   opisów i link w jednym kaflu nie rozjeżdżają list */
+@supports (grid-template-rows: subgrid) {
+  .ipm-tiles { row-gap: 0; margin-bottom: -48px; }
+  .ipm-tiles > .ipm-tile { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 48px; }
+  .ipm-tiles .ipm-tile__body { display: grid; grid-row: span 4; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; align-content: start; }
 }
 
 /* ---------- CTA band ---------- */

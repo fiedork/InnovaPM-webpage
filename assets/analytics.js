@@ -189,6 +189,11 @@
     var section = link.closest('section');
     var context = explicitLocation || (section && section.id ? section.id : 'site');
 
+    if (href.indexOf('/know-how/checklista-agent-ai/') === 0) {
+      window.innovaTrack('cta_click', { cta_target: 'checklist', cta_location: context });
+      return;
+    }
+
     if (href === '#kontakt' || href.endsWith('#kontakt')) {
       window.innovaTrack('cta_click', { cta_target: 'contact', cta_location: context });
       return;
