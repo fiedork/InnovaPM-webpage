@@ -78,7 +78,7 @@ Klasy: prefiks `ipm-`, BEM (`ipm-hero__title`, `ipm-tile--wide`). Sekcje: `<sect
 - [ ] **Step 4: Uruchom na niezmienionym repo.** Run: `npm run check` → Expected: wszystkie skrypty `passed`, w tym `Refresh check passed`.
 - [ ] **Step 5: Sprawdź, że strażnik łapie zmianę.** Tymczasowo zmień w `index.html` słowo „Chaos” na „Chaosy” → Run: `node scripts/check-refresh.mjs` → Expected: FAIL z „Chaos”/„Chaosy” w raporcie. Cofnij zmianę (`git checkout -- index.html`).
 - [ ] **Step 6: Napisz `scripts/screens.sh`.** Uruchamia `python3 -m http.server 8790` w katalogu repo, dla 768 i 1440 robi `--screenshot` headless Chrome (`--headless=new --hide-scrollbars --virtual-time-budget=5000 --window-size=W,6000`); dla 320 i 390 tworzy tymczasowy `_frame-W.html` z `<iframe src="/<page>" style="width:Wpx;height:6000px;border:0">` (Chrome nie zejdzie poniżej ~500 px okna) i robi zrzut okna 520×6000; potem usuwa pliki tymczasowe i zatrzymuje serwer. Wyniki do `$OUT-<W>.png`.
-- [ ] **Step 7: Sprawdź skrypt.** Run: `bash scripts/screens.sh index.html /private/tmp/claude-501/-Users-fiedork-InnovaPM-webpage/c5d79451-5491-43f1-a3ea-cf26206744c3/scratchpad/base` → Expected: 4 pliki PNG, `git status` bez `_frame-*.html`.
+- [ ] **Step 7: Sprawdź skrypt.** Run: `bash scripts/screens.sh index.html /tmp/innovapm-screens-base` → Expected: 4 pliki PNG, `git status` bez `_frame-*.html`.
 - [ ] **Step 8: Commit.** `git add package.json scripts/check-refresh.mjs scripts/make-refresh-baseline.mjs scripts/fixtures/refresh-baseline.json scripts/screens.sh && git commit -m "test(refresh): strażnik treści, i18n i kontraktów + zrzuty ekranu"`
 
 ---

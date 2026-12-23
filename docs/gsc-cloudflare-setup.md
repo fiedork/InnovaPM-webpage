@@ -8,9 +8,9 @@ Krótka checklista konfiguracji po stronie paneli zewnętrznych dla domeny `inno
 
 W audytach (`2026-09-24` i `2026-11-25`) zweryfikowana była wyłącznie usługa `https://www.innova.pm/`, która przekierowuje 301 na adres główny. Stan na `2026-12-11`:
 
-- **`https://innova.pm/`** — **zweryfikowano** (`siteOwner` na koncie `real.fiedork@gmail.com`, metoda: Plik HTML [`google78eab240175cfa7c.html`](../google78eab240175cfa7c.html)).
+- **`https://innova.pm/`** — **zweryfikowano** (`siteOwner` na koncie właściciela Google Search Console, metoda: Plik HTML [`google78eab240175cfa7c.html`](../google78eab240175cfa7c.html)).
 - **`https://innova.pm/sitemap.xml`** — **zgłoszono i pobrano pomyślnie** (`4` adresy URL, `0` błędów, `0` ostrzeżeń).
-- **`sc-domain:innova.pm`** — **zweryfikowano** (`siteOwner` na koncie `real.fiedork@gmail.com`, rekord DNS `TXT` w Hostinger).
+- **`sc-domain:innova.pm`** — **zweryfikowano** (`siteOwner` na koncie właściciela Google Search Console, rekord DNS `TXT` w Hostinger).
 
 ### A. Weryfikacja usługi domeny (`sc-domain:innova.pm`) przez rekord `TXT` w Hostinger — wykonane (`2026-12-11`)
 
@@ -25,7 +25,7 @@ Nie usuwaj tego rekordu TXT ze strefy DNS (wymagany do utrzymania weryfikacji `s
 
 ### B. Weryfikacja usługi z prefiksem URL (`https://innova.pm/`) — wykonane (`2026-12-11`)
 
-Plik weryfikacyjny [`google78eab240175cfa7c.html`](../google78eab240175cfa7c.html) pod adresem `https://innova.pm/google78eab240175cfa7c.html` potwierdził własność `https://innova.pm/` dla konta `real.fiedork@gmail.com`. Nie usuwaj tego pliku z repozytorium.
+Plik weryfikacyjny [`google78eab240175cfa7c.html`](../google78eab240175cfa7c.html) pod adresem `https://innova.pm/google78eab240175cfa7c.html` potwierdził własność `https://innova.pm/` dla konta właściciela Google Search Console. Nie usuwaj tego pliku z repozytorium.
 
 ### C. Zgłoszenie `https://innova.pm/sitemap.xml` — wykonane (`2026-12-11`)
 
