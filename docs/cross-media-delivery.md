@@ -2,7 +2,7 @@
 
 Date: 2026-09-13. Preview only; production has not been published.
 
-Implemented in an isolated copy of the existing static website, based on commit `cf75cd9` from `/Users/fiedork/01-Work/InnovaPM/07-Webpage/InnovaPM-webpage`. Original checkout was clean and remains unchanged.
+Implemented in an isolated copy of the existing static website, based on commit `cf75cd9` from the local InnovaPM webpage checkout. Original checkout was clean and remains unchanged.
 
 ## Changes
 

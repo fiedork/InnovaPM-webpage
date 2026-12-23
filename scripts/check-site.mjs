@@ -308,6 +308,21 @@ if (!existsSync(legacyRedirect)) {
   }
 }
 
+const pagesConfigPath = resolve(root, '_config.yml');
+if (!existsSync(pagesConfigPath)) {
+  errors.push('missing _config.yml with GitHub Pages exclude rules');
+} else {
+  const pagesConfig = readFileSync(pagesConfigPath, 'utf8');
+  for (const entry of ['docs/', '.agents/', 'scripts/', 'skills-lock.json']) {
+    if (!pagesConfig.includes(entry)) {
+      errors.push(`_config.yml must exclude ${entry} from GitHub Pages`);
+    }
+  }
+}
+if (existsSync(resolve(root, '.nojekyll'))) {
+  errors.push('.nojekyll would publish internal files while Pages uses the Jekyll branch deploy');
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

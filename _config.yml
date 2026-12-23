@@ -1,0 +1,20 @@
+# GitHub Pages currently deploys `main` with the legacy Jekyll build.
+# Keep internal documentation and tooling in the repository, but out of innova.pm.
+# Do not add `.nojekyll` unless Pages is switched to an allowlist GitHub Actions deploy.
+
+exclude:
+  # Jekyll 3 (github-pages) replaces the default exclude list, so keep it.
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - docs/
+  - .agents/
+  - scripts/
+  - skills-lock.json
