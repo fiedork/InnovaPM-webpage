@@ -225,7 +225,7 @@
   <script src="./assets/analytics.js?v=20261222"></script>
 
   <!-- Stylesheet and scroll-reveal enhancement -->
-  <link rel="stylesheet" href="./assets/site.css?v=20261222" />
+  <link rel="stylesheet" href="./assets/site.css?v=20261225" />
   <script src="./assets/reveal.js" defer></script>
 </head>
 <body class="ipm-body">
@@ -247,6 +247,7 @@
           <a href="#o-mnie" class="ipm-nav__link" data-i18n="nav.about_me">O mnie</a>
           <a href="#faq" class="ipm-nav__link" data-i18n="nav.faq">FAQ</a>
           <a href="#know-how" class="ipm-nav__link" data-i18n="nav.blog">Know-how</a>
+          <a href="/know-how/checklista-agent-ai/" class="ipm-nav__link" data-i18n="nav.checklist">Checklista agenta AI</a>
           <a class="ipm-nav__link ipm-nav__link--accent business-header-link" href="/cross-media/" data-cta="nav_cross_media"><span data-i18n="nav.cross_media">Kampanie cross-media</span> <span aria-hidden="true">↗</span></a>
         </nav>
 
@@ -274,6 +275,7 @@
           <a href="#o-mnie" class="ipm-menu__link" data-i18n="nav.about_me">O mnie</a>
           <a href="#faq" class="ipm-menu__link" data-i18n="nav.faq">FAQ</a>
           <a href="#know-how" class="ipm-menu__link" data-i18n="nav.blog">Know-how</a>
+          <a href="/know-how/checklista-agent-ai/" class="ipm-menu__link" data-i18n="nav.checklist">Checklista agenta AI</a>
           <a class="ipm-menu__link ipm-menu__link--accent business-mobile-link" href="/cross-media/" data-cta="mobile_nav_cross_media"><span data-i18n="nav.cross_media_mobile">Kampanie cross-media</span> <span aria-hidden="true">↗</span></a>
           <button type="button" id="lang-toggle-mobile" class="ipm-menu__link ipm-menu__link--accent" data-i18n="nav.lang_mobile">English</button>
           <a href="#kontakt" data-cta-location="mobile_menu" class="ipm-btn ipm-btn--primary cta-primary" data-i18n="nav.cta">Umów bezpłatną konsultację 30 min</a>
@@ -882,24 +884,6 @@
           </div>
 
           <div class="ipm-resources__grid">
-            <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7515716094679035904/" target="_blank" rel="noreferrer" class="ipm-tile ipm-resources__tile ipm-reveal">
-              <div class="ipm-tile__media ipm-resources__media ipm-resources__media--cover">
-                <img
-                  src="./assets/card-images/diagnostyka-fazy-zero.webp"
-                  alt="Okładka prezentacji o diagnostyce fazy zero: niebieska kostka pęknięta pomarańczową szczeliną"
-                  width="496"
-                  height="261"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="ipm-tile__body ipm-resources__body">
-                <p class="ipm-eyebrow" data-i18n="blog.type">Prezentacja</p>
-                <h3 class="ipm-tile__title ipm-resources__title" data-i18n="blog.p1">Diagnostyka fazy zero - przewodnik wdrażania zmiany w organizacji</h3>
-                <p class="ipm-link ipm-resources__open" data-i18n="blog.open">Otwórz materiał na LinkedIn</p>
-              </div>
-            </a>
-
             <a href="https://www.linkedin.com/feed/update/urn:li:activity:7385290408773267456" target="_blank" rel="noreferrer" class="ipm-tile ipm-resources__tile ipm-reveal">
               <div class="ipm-tile__media ipm-resources__media">
                 <img
@@ -915,7 +899,7 @@
               </div>
               <div class="ipm-tile__body ipm-resources__body">
                 <p class="ipm-eyebrow" data-i18n="blog.type">Prezentacja</p>
-                <h3 class="ipm-tile__title ipm-resources__title" data-i18n="blog.p2">Praktyczny przewodnik wdrażania narzędzi AI w MŚP</h3>
+                <h3 class="ipm-tile__title ipm-resources__title" data-i18n="blog.p1">Praktyczny przewodnik wdrażania narzędzi AI w MŚP</h3>
                 <p class="ipm-link ipm-resources__open" data-i18n="blog.open">Otwórz materiał na LinkedIn</p>
               </div>
             </a>
@@ -924,7 +908,7 @@
           <a href="/know-how/checklista-agent-ai/" class="ipm-ckl-teaser ipm-reveal" data-cta-location="knowhow_teaser">
             <span class="ipm-ckl-teaser__copy">
               <span class="ipm-ckl-teaser__eyebrow" data-i18n="ckl.teaser_eyebrow">Interaktywne narzędzie</span>
-              <span class="ipm-ckl-teaser__title" data-i18n="ckl.teaser_title">Checklista: czy proces w Twojej firmie jest gotowy na agenta AI?</span>
+              <span class="ipm-ckl-teaser__title" data-i18n="ckl.teaser_title">Checklista agenta AI: czy proces w Twojej firmie jest gotowy?</span>
             </span>
             <span class="ipm-btn ipm-btn--primary ipm-ckl-teaser__btn" data-i18n="ckl.teaser_btn">Sprawdź w 10 minut →</span>
           </a>
@@ -1048,6 +1032,7 @@
       <div class="ipm-container ipm-footer__body">
         <nav class="ipm-footer__links business-footer-links" aria-label="Linie biznesowe InnovaPM" data-i18n-aria="media.footer_label">
           <a href="#uslugi" data-i18n="media.footer_advisory">Doradztwo strategiczne i technologiczne</a>
+          <a href="/know-how/checklista-agent-ai/" data-i18n="nav.checklist">Checklista agenta AI</a>
           <a href="/cross-media/" data-i18n="nav.cross_media_mobile">Kampanie cross-media</a>
         </nav>
         <div class="ipm-footer__meta">
@@ -1085,6 +1070,6 @@
   </aside>
 
   <!-- Cookie banner visibility and consent are handled once, by assets/analytics.js -->
-  <script src="./assets/home.js?v=20261222"></script>
+  <script src="./assets/home.js?v=20261225"></script>
 </body>
 </html>

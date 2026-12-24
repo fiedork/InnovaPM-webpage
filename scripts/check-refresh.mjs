@@ -15,7 +15,10 @@ const ALLOWED_ADDED_TEXT = [
   '3 mies.', 'do gotowego MVP',
   '3 mln zł', 'finansowania na kluczowe projekty B+R',
   'Interaktywne narzędzie',
-  'Checklista: czy proces w Twojej firmie jest gotowy na agenta AI?',
+  'Checklista agenta AI: czy proces w Twojej firmie jest gotowy?',
+  'Checklista agenta AI',
+  'Checklista agenta AI',
+  'Checklista agenta AI',
   'Sprawdź w 10 minut →',
   // SEO etap 2: opisy usług i linki do checklisty (teksty zaakceptowane 2026-12-22)
   'Doradztwo strategiczne i PMO',
@@ -30,6 +33,7 @@ const ALLOWED_NEW_I18N_KEYS = [
   'cases.c2_stat_val', 'cases.c2_stat_lbl',
   'cases.c3_stat_val', 'cases.c3_stat_lbl',
   'ckl.teaser_eyebrow', 'ckl.teaser_title', 'ckl.teaser_btn',
+  'nav.checklist',
   'services.s1_sub', 'services.s2_sub', 'services.s3_sub', 'services.s4_sub',
   'services.s2_link', 'cases.c1_link',
 ];

@@ -570,19 +570,30 @@ html.ipm-js .ipm-reveal[id] { transform: none; }
 .ipm-menu__link--accent { color: var(--ipm-blue); }
 .ipm-menu .ipm-btn { margin-top: 20px; }
 
-/* Pasek mieści 9 pozycji + CTA: skala typografii rośnie z szerokością okna */
+/* Pasek mieści 10 pozycji + CTA: ciaśniejsza skala, żeby zmieścić checklistę */
 @media (min-width: 1280px) {
-  .ipm-header__bar { padding-inline: 24px; }
+  .ipm-header__bar { gap: 8px; padding-inline: 16px; }
+  .ipm-nav { gap: 8px; }
+  .ipm-nav__link { font-size: 12.5px; }
+  .ipm-header__actions { gap: 6px; }
+  .ipm-header__actions .ipm-btn { padding: 0 12px; font-size: 13px; }
 }
 
-@media (min-width: 1366px) {
+@media (min-width: 1440px) {
+  .ipm-header__bar { gap: 12px; padding-inline: 24px; }
+  .ipm-nav { gap: 10px; }
+  .ipm-nav__link { font-size: 13.5px; }
+  .ipm-header__actions .ipm-btn { padding: 0 14px; font-size: 14px; }
+}
+
+@media (min-width: 1680px) {
   .ipm-header__bar { gap: 16px; padding-inline: 32px; }
   .ipm-nav { gap: 14px; }
   .ipm-nav__link { font-size: 14px; }
   .ipm-header__actions .ipm-btn { padding: 0 16px; }
 }
 
-@media (min-width: 1536px) {
+@media (min-width: 1920px) {
   .ipm-header__bar { gap: 32px; padding-inline: 40px; }
   .ipm-nav { gap: 18px; }
   .ipm-nav__link { font-size: 15px; }

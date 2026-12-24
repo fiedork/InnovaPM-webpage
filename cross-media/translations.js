@@ -203,6 +203,7 @@ window.crossMediaEnglish = {
   "Po wysłaniu przejdziesz na stronę potwierdzenia Formspree.": "After submitting, you will be taken to the Formspree confirmation page.",
   "Doradztwo strategiczne i technologiczne": "Strategy and technology advisory",
   "Kampanie cross-media": "Cross-media campaigns",
+  "Checklista agenta AI": "AI agent checklist",
   "diagnoza · egzekucja · transfer wiedzy": "diagnosis · execution · knowledge transfer",
   "Do góry ↑": "Back to top ↑",
   "InnovaPM pełni rolę doradcy i punktu kontaktu.": "InnovaPM acts as an advisor and point of contact.",
