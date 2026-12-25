@@ -1,5 +1,11 @@
 # Card image sources
 
+The remaining legacy card asset is locally hosted:
+
+| Local asset | Source |
+| --- | --- |
+| `diagnostyka-fazy-zero.webp` | [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7515716094679035904/) official InnovaPM document cover |
+
 ## Zdjęcia odświeżenia 2026-12
 
 Pliki lokalne w `assets/photos/`, przycięte i ujednolicone kolorystycznie (WebP). Wspólny filtr gradingu (ffmpeg): `eq=saturation=0.72:contrast=1.05:brightness=-0.01,colorbalance=rs=-0.03:bs=0.08:rm=-0.02:bm=0.05:rh=-0.02:bh=0.04`
