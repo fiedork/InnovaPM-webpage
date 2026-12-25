@@ -35,6 +35,7 @@ const required = [
   'assets/photos/case-oze-960.webp',
   'assets/photos/knowhow-photo-480.webp',
   'assets/photos/knowhow-photo-960.webp',
+  'assets/card-images/diagnostyka-fazy-zero.webp',
   'assets/innova-og.jpg',
   'assets/og-checklista-agent-ai.jpg',
   'assets/krzysztof-fiedorowicz.webp',
@@ -63,7 +64,7 @@ for (const pattern of [
   /<meta\s+name="twitter:card"/,
   /<script\s+type="application\/ld\+json">/,
   /<script\s+src="\.\/assets\/analytics\.js(?:\?v=\d+)?"><\/script>/,
-  /<script\s+src="\.\/assets\/home\.js\?v=20261225"><\/script>/,
+  /<script\s+src="\.\/assets\/home\.js\?v=20261226"><\/script>/,
   /<link\s+rel="stylesheet"\s+href="\.\/assets\/site\.css\?v=\d{8}"/,
 ]) {
   if (!pattern.test(html)) errors.push(`missing index requirement: ${pattern}`);

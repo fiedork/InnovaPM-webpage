@@ -307,7 +307,7 @@ ok(
 );
 eq((html.match(/href="\/know-how\/checklista-agent-ai\/"/g) || []).length, 6, 'index.html links to the checklist from nav, footer, tiles and teaser');
 ok(html.includes('Checklista agenta AI'), 'index.html uses the sitelink label Checklista agenta AI');
-ok(html.includes('<script src="./assets/home.js?v=20261225"></script>'), 'index.html references home.js?v=20261225');
+ok(html.includes('<script src="./assets/home.js?v=20261226"></script>'), 'index.html references home.js?v=20261226');
 ok(
   /<loc>https:\/\/innova\.pm\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/.test(read('sitemap.xml')),
   'sitemap lastmod for the home page',
@@ -377,7 +377,7 @@ for (const f of [
   'cross-media/en/index.html',
   'know-how/checklista-agent-ai/index.html',
 ]) {
-  ok(read(f).includes('site.css?v=20261225'), `${f}: references site.css?v=20261225`);
+  ok(read(f).includes('site.css?v=20261226'), `${f}: references site.css?v=20261226`);
 }
 
 // --- SEO/GEO etap 1: metadane, JSON-LD, sekcja objaśnień, grafika OG ---
