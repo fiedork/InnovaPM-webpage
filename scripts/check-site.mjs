@@ -35,7 +35,6 @@ const required = [
   'assets/photos/case-oze-960.webp',
   'assets/photos/knowhow-photo-480.webp',
   'assets/photos/knowhow-photo-960.webp',
-  'assets/card-images/diagnostyka-fazy-zero.webp',
   'assets/innova-og.jpg',
   'assets/og-checklista-agent-ai.jpg',
   'assets/krzysztof-fiedorowicz.webp',
@@ -64,7 +63,7 @@ for (const pattern of [
   /<meta\s+name="twitter:card"/,
   /<script\s+type="application\/ld\+json">/,
   /<script\s+src="\.\/assets\/analytics\.js(?:\?v=\d+)?"><\/script>/,
-  /<script\s+src="\.\/assets\/home\.js\?v=20261222"><\/script>/,
+  /<script\s+src="\.\/assets\/home\.js\?v=20261225"><\/script>/,
   /<link\s+rel="stylesheet"\s+href="\.\/assets\/site\.css\?v=\d{8}"/,
 ]) {
   if (!pattern.test(html)) errors.push(`missing index requirement: ${pattern}`);
@@ -285,8 +284,17 @@ for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     errors.push(`${file} must have exactly one meta description`);
   }
 }
-if (!sitemap.includes('https://innova.pm/polityka-prywatnosci/')) {
-  errors.push('sitemap is missing the canonical privacy URL');
+if (sitemap.includes('https://innova.pm/polityka-prywatnosci/')) {
+  errors.push('sitemap must not declare the noindex privacy URL');
+}
+if (sitemap.includes('/wiedza/')) {
+  errors.push('sitemap must not declare legacy /wiedza/ URLs');
+}
+{
+  const privacy = readFileSync(resolve(root, 'polityka-prywatnosci/index.html'), 'utf8');
+  if (!/<meta\s+name="robots"\s+content="noindex,follow"\s*\/>/.test(privacy)) {
+    errors.push('polityka-prywatnosci/index.html must use robots noindex,follow');
+  }
 }
 if (sitemap.includes('prywatno\u015bci')) {
   errors.push('sitemap must not declare the legacy Unicode privacy URL');
@@ -321,6 +329,32 @@ if (!existsSync(pagesConfigPath)) {
 }
 if (existsSync(resolve(root, '.nojekyll'))) {
   errors.push('.nojekyll would publish internal files while Pages uses the Jekyll branch deploy');
+}
+
+const wiedzaRedirects = [
+  ['wiedza/diagnostyka-fazy-zero/index.html', 'https://innova.pm/know-how/checklista-agent-ai/'],
+  ['wiedza/wdrozenie-ai-msp/index.html', 'https://innova.pm/know-how/checklista-agent-ai/'],
+  ['wiedza/dotacje-feng-sciezka-smart/index.html', 'https://innova.pm/'],
+  ['wiedza/lekkie-pmo-msp/index.html', 'https://innova.pm/'],
+];
+if (existsSync(resolve(root, 'wiedza/index.html'))) {
+  errors.push('do not publish a /wiedza/ index page');
+}
+for (const [file, target] of wiedzaRedirects) {
+  if (!existsSync(resolve(root, file))) {
+    errors.push(`missing redirect stub: ${file}`);
+    continue;
+  }
+  const page = readFileSync(resolve(root, file), 'utf8');
+  for (const pattern of [
+    /<meta name="robots" content="noindex,follow">/,
+    new RegExp(`<link rel="canonical" href="${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">`),
+    new RegExp(`<meta http-equiv="refresh" content="0; url=${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">`),
+    new RegExp(`location\\.replace\\('${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'\\)`),
+    new RegExp(`href="${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`),
+  ]) {
+    if (!pattern.test(page)) errors.push(`${file} redirect requirement missing: ${pattern}`);
+  }
 }
 
 if (errors.length) {
