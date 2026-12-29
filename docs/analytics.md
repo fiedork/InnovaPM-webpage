@@ -63,6 +63,7 @@ Reference: https://support.google.com/analytics/answer/11523339 and https://supp
 | `cross_media` | Links to the cross-media page | `assets/analytics.js` |
 | `checklist` | Links to `/know-how/checklista-agent-ai/` (home page locations include `knowhow_teaser`, `uslugi_checklist`, `wdrozenia_checklist`) | `assets/analytics.js` |
 | `home_wdrozenia`, `home_uslugi`, `home_o_mnie` | Links from the checklist subpage back to the home page (`cta_location: checklist_guide`) | `assets/checklist.js` |
+| `contact` | Closing banner on the checklist subpage, linking to the contact form (`cta_location: checklist_end`) | `assets/analytics.js` |
 
 `first_visit`, clicks and form starts are diagnostic events, not business conversions. Event parameters must never contain names, email addresses, telephone numbers, message text or other personal data.
 
