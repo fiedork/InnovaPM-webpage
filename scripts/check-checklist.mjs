@@ -612,7 +612,7 @@ ok(anchors.some((a) => hrefOf(a) === '/?priorytet=ai#kontakt' && a.includes('dat
 const endCta = guide.slice(guide.indexOf('ipm-ckl-cta--end'));
 ok(guide.indexOf('ipm-ckl-cta--end') > guide.indexOf('ipm-ckl-guide__author'), 'end CTA closes the guide');
 ok(endCta.includes('<strong>Masz wynik i nie wiesz, od którego punktu zacząć?</strong>') && endCta.includes('<span>Przyślij wynik checklisty przed rozmową. W 30 minut wskażę, który brak domknąć najpierw i czy pilotaż ma dziś sens. Bezpłatnie, także wtedy, gdy odpowiedź brzmi „jeszcze nie”.</span>'), 'end CTA copy');
-ok(/<a href="\/\?priorytet=ai#kontakt"[^>]*data-cta-location="checklist_end">Omów wynik ze mną →<\/a>/.test(endCta), 'end CTA link and location');
+ok(/<a href="\/\?priorytet=ai#kontakt"[^>]*data-cta-location="checklist_end">Omów wynik z Człowiekiem →<\/a>/.test(endCta), 'end CTA link and location');
 ok(js.includes('[data-ckl-link]') && js.includes("cta_location: 'checklist_guide'"), 'checklist.js handles data-ckl-link');
 
 // Example in the copy agrees with the scoring logic.
