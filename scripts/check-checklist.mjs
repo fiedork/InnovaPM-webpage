@@ -93,7 +93,7 @@ ok(!/data-i18n=/.test(page), 'checklist subpage contains no data-i18n attributes
 ok(/<link rel="canonical" href="https:\/\/innova\.pm\/know-how\/checklista-agent-ai\/"\s*\/?>/.test(page), 'checklist subpage has self-canonical');
 ok(!/http-equiv="refresh"/.test(page) && !/location\.replace/.test(page), 'checklist subpage is not a redirect');
 ok(
-  page.includes('/assets/checklist.css?v=20261222') && page.includes('<script src="/assets/checklist.js?v=20261222" defer></script>'),
+  page.includes('/assets/checklist.css?v=20261229') && page.includes('<script src="/assets/checklist.js?v=20261222" defer></script>'),
   'checklist CSS and deferred JS linked on subpage',
 );
 ok(
@@ -377,13 +377,13 @@ for (const f of [
   'cross-media/en/index.html',
   'know-how/checklista-agent-ai/index.html',
 ]) {
-  ok(read(f).includes('site.css?v=20261229'), `${f}: references site.css?v=20261229`);
+  ok(read(f).includes('site.css?v=20261231'), `${f}: references site.css?v=20261231`);
 }
 
 // --- SEO/GEO etap 1: metadane, JSON-LD, sekcja objaśnień, grafika OG ---
 const PAGE_URL = 'https://innova.pm/know-how/checklista-agent-ai/';
-const TITLE = 'Checklista: czy firma jest gotowa na agenta AI? 16 kryteriów | InnovaPM';
-const DESC = 'Bezpłatna checklista: 16 kryteriów i 3 warunki STOP. Sprawdź w 10 minut, czy proces w firmie jest gotowy na pilotaż agenta AI. Bez rejestracji.';
+const TITLE = 'Checklista wdrożenia agenta AI: czy proces jest gotowy?';
+const DESC = 'Sprawdź jeden proces przed pilotażem agenta AI: 16 kryteriów, 3 warunki STOP, wynik GO lub STOP i arkusz PDF na zarząd. 10 minut, bez rejestracji.';
 const OG_IMAGE = 'https://innova.pm/assets/og-checklista-agent-ai.jpg';
 const OG_ALT = 'Checklista InnovaPM: czy proces w Twojej firmie jest gotowy na agenta AI? 16 kryteriów, 3 warunki STOP';
 
@@ -437,7 +437,7 @@ eq(webpage.mainEntity?.['@id'], app['@id'], 'WebPage mainEntity');
 eq(webpage.author?.['@id'], PERSON, 'WebPage author');
 eq(webpage.publisher?.['@id'], ORG, 'WebPage publisher');
 eq(webpage.datePublished, '2026-12-19', 'WebPage datePublished');
-eq(webpage.dateModified, '2026-12-22', 'WebPage dateModified');
+eq(webpage.dateModified, '2026-12-29', 'WebPage dateModified');
 eq(webpage.primaryImageOfPage?.url, OG_IMAGE, 'WebPage primaryImageOfPage');
 eq(app.name, 'Checklista gotowości procesu na agenta AI', 'app name');
 eq(app.url, PAGE_URL, 'app url');
@@ -459,6 +459,11 @@ eq(person.name, 'Krzysztof Fiedorowicz', 'person name');
 eq(person.url, 'https://innova.pm/#o-mnie', 'person url');
 eq(org.name, 'InnovaPM', 'org name');
 eq(org.url, 'https://innova.pm/', 'org url');
+eq((page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || ''), 'Checklista wdrożenia agenta AI: czy proces w Twojej firmie jest gotowy?', 'h1 text');
+ok(page.includes('<p class="ipm-section-head__aside">Proces jest gotowy na pilotaż agenta AI, gdy spełnia co najmniej 14 z 16 kryteriów, w tym trzy warunki STOP: ma właściciela biznesowego, jedno źródło prawdy dla danych oraz spisane zasady NDA i RODO bez uzależnienia od jednego dostawcy. Zaznacz to, co jest w firmie ustalone i potwierdzone. Wynik zapiszesz jako PDF na spotkanie zarządu.</p>'), 'answer-first intro');
+ok(page.includes('Podczas bezpłatnej, 30-minutowej konsultacji wskażę główne blokery i ocenię sens 7-dniowej diagnozy.'), 'CTA in first person singular');
+const goSet = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+eq(`${C.evaluate(goSet).tone},${C.evaluate(goSet.slice(1)).tone}`, 'go,warn', 'intro threshold (14 of 16) matches the tool');
 ok(!/FAQPage|aggregateRating|"review"/i.test(page), 'no FAQPage, ratings or reviews');
 
 const guideStart = page.indexOf('<section id="jak-czytac-wynik"');
@@ -478,7 +483,9 @@ const same = (actual, expected, label) => {
 };
 same(all('h2'), [
   'Jak czytać wynik checklisty',
+  'Kiedy agent AI nie jest potrzebny',
   'Dlaczego trzy warunki blokują start',
+  'Jaki dowód potwierdza każdy punkt',
   'Przykład: pierwsza linia obsługi zgłoszeń serwisowych',
   'Co zrobić po ocenie',
 ], 'guide h2');
@@ -487,20 +494,24 @@ same(all('h3'), [
   'Punkt 6: właściciel biznesowy',
   'Punkt 9: jedno źródło prawdy',
   'Punkt 12: NDA, RODO i niezależność od dostawcy',
+  'Przykład z wdrożenia',
 ], 'guide h3');
 same(all('p'), [
   'Checklista ocenia jeden konkretny proces, a nie całą firmę. Jest dla właścicieli, zarządów i liderów operacyjnych, którzy rozważają pilotaż agenta AI i chcą najpierw sprawdzić, czy proces, dane i odpowiedzialność są gotowe.',
   'Agent AI to oprogramowanie, które nie tylko odpowiada na pytania, ale samo wykonuje kolejne kroki zadania: odczytuje dane, korzysta z systemów firmy i przekazuje sprawę dalej w ustalonych granicach.',
+  'Jeśli każdy krok da się opisać regułą, zwykła automatyzacja będzie prostsza i bardziej przewidywalna. Agent ma sens, gdy trzeba zinterpretować treść sprawy i wybrać jedną z kilku dozwolonych ścieżek.',
   'Gdy agent popełni błąd, ktoś musi zdecydować, czy poprawić wytyczne, ograniczyć zakres czy go zatrzymać. Bez osoby rozliczanej z wyniku ta decyzja krąży między IT, wykonawcą i działem, a błąd się powtarza.',
   'Agent opiera się na tym, do czego ma dostęp. Jeśli cena w CRM różni się od cennika na dysku, może podać klientowi nieaktualną i nie zasygnalizować sprzeczności.',
   'Zasady pracy na danych trzeba ustalić przed testami, bo już wtedy do narzędzia mogą trafić prawdziwe dane klientów. Warto też od początku wiedzieć, jak zmienić model lub dostawcę bez budowania procesu od nowa. Przy ocenie gotowych narzędzi pomoże checklista RODO dla MŚP wdrażających AI (UODO, plik DOCX).',
+  'Zaznacz punkt dopiero wtedy, gdy potrafisz pokazać dowód. „Wszyscy to wiedzą” nim nie jest.',
   'Przykład hipotetyczny. Pokazuje sposób oceny i nie opisuje konkretnego klienta.',
   'Firma serwisowa chce, żeby agent klasyfikował zgłoszenia i przygotowywał szkice odpowiedzi. Zespół zaznacza 12 z 16 punktów. Brakuje opiekuna agenta (7), jednego źródła prawdy (9), stanu wyjściowego KPI (14) i kontroli eskalacji (15).',
   'Wynik 12 z 16 wygląda dobrze, ale status to STOP. Instrukcje serwisowe krążą w trzech wersjach i nikt nie wskazał obowiązującej, więc punkt 9 blokuje start.',
   'Po wyznaczeniu jednej bazy instrukcji firma ma 13 punktów i status WARUNKOWO. Gdy wskaże jeszcze opiekuna agenta, zmierzy obecny czas odpowiedzi i ustali cel pilotażu, ma 15 punktów i status GO. Ostatni punkt, kontrolę eskalacji, planuje przed startem pilotażu.',
+  'W firmie handlowo-serwisowej uporządkowanie wiedzy i automatyzacja pierwszej linii skróciły czas reakcji z 24 godzin do kilku minut. Satysfakcja klientów wzrosła o 40%, a awaryjność spadła o 25%. To wynik jednego wdrożenia, a nie obietnica.',
   'Zobacz też opis wdrożenia: automatyzacja pierwszej linii obsługi technicznej.',
   'Jeśli brakuje wielu punktów, zacznij od przeglądu procesów i danych albo umów bezpłatną konsultację. O pierwszych krokach z AI w małej i średniej firmie pisze też PARP.',
-  'Autor: Krzysztof Fiedorowicz, założyciel InnovaPM, ponad 20 lat doświadczenia w projektach strategicznych, PMO i wdrożeniach technologii. Aktualizacja: 22 grudnia 2026.',
+  'Autor: Krzysztof Fiedorowicz, założyciel InnovaPM, ponad 20 lat doświadczenia w projektach strategicznych, PMO i wdrożeniach technologii. Aktualizacja: 29 grudnia 2026.',
 ], 'guide p');
 same(all('li'), [
   'Zapisz wynik jako PDF i omów go z osobą, która odpowiada za proces.',
@@ -509,9 +520,16 @@ same(all('li'), [
 ], 'guide li');
 ok(/<p class="ipm-ckl-guide__note">/.test(guide), 'example note class');
 ok(/<p class="ipm-ckl-guide__author">/.test(guide), 'author class');
-ok(guide.includes('<time datetime="2026-12-22">22 grudnia 2026</time>'), 'author time');
-eq(all('caption').join(), 'Progi wyniku i następny krok', 'table caption');
-const rows = [...guide.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
+ok(guide.includes('<time datetime="2026-12-29">29 grudnia 2026</time>'), 'author time');
+same(all('caption'), [
+  'Progi wyniku i następny krok',
+  'Dobór rozwiązania do sytuacji',
+  'Dowody dla 16 kryteriów',
+], 'table caption');
+const tables = [...guide.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)].map((m) => m[0]);
+eq(tables.length, 3, 'guide tables');
+const rowsOf = (table = '') => [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
+const rows = rowsOf(tables[0]);
 const cells = (r) => [...r.matchAll(/<(th|td)\b([^>]*)>([\s\S]*?)<\/\1>/g)];
 const COLS = ['Wynik', 'Status', 'Co to znaczy', 'Następny krok'];
 const TABLE = [
@@ -532,6 +550,46 @@ TABLE.forEach((expected, i) => {
   const tone = { STOP: 'stop', WARUNKOWO: 'warn', GO: 'go' }[expected[1]];
   ok(row[1]?.[3].includes(`<span class="ipm-ckl-pill is-${tone}">${expected[1]}</span>`), `row ${i} pill`);
 });
+const WHEN_AGENT = [
+  ['Stałe kroki i uporządkowane dane, np. przepisanie zamówienia do ERP', 'Automatyzacja regułowa'],
+  ['Pytania, na które odpowiada zatwierdzona baza wiedzy', 'Asystent lub chatbot'],
+  ['Różne treści zgłoszeń, kilka źródeł danych i kilka możliwych działań', 'Agent AI z nadzorem człowieka'],
+  ['Każda sprawa jest inna, a błędu nie da się cofnąć', 'Decyzja człowieka, AI najwyżej przygotowuje materiał'],
+];
+const EVIDENCE = [
+  ['1. Wąskie gardło', 'Liczba spraw i czas oczekiwania z ostatniego miesiąca'],
+  ['2. Cały proces', 'Mapa od wpływu sprawy do zamknięcia, sprawdzona z wykonawcami'],
+  ['3. Wyjątki', 'Lista wyjątków i ich udział w próbce spraw'],
+  ['4. Gotowe czy własne', 'Krótkie porównanie co najmniej dwóch rozwiązań'],
+  ['5. Zarząd', 'Decyzja z nazwiskiem sponsora i budżetem pilotażu'],
+  ['6. Właściciel biznesowy (STOP)', 'Jedno nazwisko i wskaźnik, z którego ta osoba jest rozliczana'],
+  ['7. Opiekun agenta', 'Zakres zadań, czas w tygodniu i prawo do wstrzymania'],
+  ['8. Zmiana ról', 'Opis nowych zadań omówiony z zespołem'],
+  ['9. Źródło prawdy (STOP)', 'Lista obowiązujących dokumentów i systemów z właścicielami'],
+  ['10. Rejestr decyzji', 'Przykładowy zapis: dane wejściowe, działanie, podstawa'],
+  ['11. Wycofanie', 'Procedura przejęcia sprawy, sprawdzona na próbie'],
+  ['12. NDA, RODO, dostawca (STOP)', 'Spisane zasady danych, warunki umowy i sposób zmiany dostawcy'],
+  ['13. Stopniowa autonomia', 'Lista działań: samodzielne, po akceptacji, zakazane'],
+  ['14. KPI', 'Pomiar sprzed startu i cel na koniec pilotażu'],
+  ['15. Zator decyzyjny', 'Limit czasu akceptacji i osoba zastępująca'],
+  ['16. Ekonomia', 'Koszt zamkniętej sprawy oraz progi: skalujemy, korygujemy, zamykamy'],
+];
+for (const [table, cols, expected] of [
+  [tables[1], ['Sytuacja', 'Od czego zacząć'], WHEN_AGENT],
+  [tables[2], ['Punkt', 'Dowód'], EVIDENCE],
+]) {
+  const [head = '', ...body] = rowsOf(table).map(cells);
+  eq((head || []).map((x) => plain(x[3])).join('|'), cols.join('|'), `${cols[0]} table head`);
+  eq(body.length, expected.length, `${cols[0]} table rows`);
+  expected.forEach((want, i) => {
+    const row = body[i] || [];
+    eq(row.map((x) => plain(x[3])).join('|'), want.join('|'), `${cols[0]} row ${i}`);
+    ok(row[0]?.[1] === 'th' && row[0][2].includes('scope="row"'), `${cols[0]} row ${i} scope`);
+    row.forEach((x, j) => ok(x[2].includes(`data-label="${cols[j]}"`), `${cols[0]} row ${i} data-label ${j}`));
+  });
+}
+eq(EVIDENCE.filter(([n]) => n.includes('(STOP)')).map(([n]) => parseInt(n, 10)).join(), '6,9,12', 'evidence STOP rows match the tool');
+
 const anchors = [...guide.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
 const hrefOf = (a) => a.match(/href="([^"]*)"/)?.[1];
 eq(anchors.map(hrefOf).join(' '), [
@@ -541,6 +599,7 @@ eq(anchors.map(hrefOf).join(' '), [
   '/?priorytet=ai#kontakt',
   'https://www.parp.gov.pl/component/content/article/90973:sztuczna-inteligencja-w-msp-od-czego-zaczac-aby-nie-popelnic-kosztownych-bledow',
   '/#o-mnie',
+  '/?priorytet=ai#kontakt',
 ].join(' '), 'guide links');
 for (const a of anchors) {
   const href = hrefOf(a);
@@ -550,6 +609,10 @@ for (const [href, key] of [['/#wdrozenia', 'home_wdrozenia'], ['/#uslugi', 'home
   ok(anchors.some((a) => hrefOf(a) === href && a.includes(`data-ckl-link="${key}"`)), `data-ckl-link ${key}`);
 }
 ok(anchors.some((a) => hrefOf(a) === '/?priorytet=ai#kontakt' && a.includes('data-cta-location="checklist_guide"')), 'consultation link location');
+const endCta = guide.slice(guide.indexOf('ipm-ckl-cta--end'));
+ok(guide.indexOf('ipm-ckl-cta--end') > guide.indexOf('ipm-ckl-guide__author'), 'end CTA closes the guide');
+ok(endCta.includes('<strong>Masz wynik i nie wiesz, od którego punktu zacząć?</strong>') && endCta.includes('<span>Przyślij wynik checklisty przed rozmową. W 30 minut wskażę, który brak domknąć najpierw i czy pilotaż ma dziś sens. Bezpłatnie, także wtedy, gdy odpowiedź brzmi „jeszcze nie”.</span>'), 'end CTA copy');
+ok(/<a href="\/\?priorytet=ai#kontakt"[^>]*data-cta-location="checklist_end">Omów wynik z Człowiekiem →<\/a>/.test(endCta), 'end CTA link and location');
 ok(js.includes('[data-ckl-link]') && js.includes("cta_location: 'checklist_guide'"), 'checklist.js handles data-ckl-link');
 
 // Example in the copy agrees with the scoring logic.
@@ -580,7 +643,7 @@ try {
 } catch (e) {
   errors.push(`OG image: ${e.message}`);
 }
-ok(/<loc>https:\/\/innova\.pm\/know-how\/checklista-agent-ai\/<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/.test(read('sitemap.xml')), 'sitemap lastmod');
+ok(/<loc>https:\/\/innova\.pm\/know-how\/checklista-agent-ai\/<\/loc>\s*<lastmod>2026-12-29<\/lastmod>/.test(read('sitemap.xml')), 'sitemap lastmod');
 
 if (errors.length) {
   console.error(errors.join('\n'));

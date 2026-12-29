@@ -516,6 +516,10 @@
   margin-top: 0;
 }
 
+.ipm-ckl-guide__text + .ipm-ckl-guide__text {
+  margin-top: 40px;
+}
+
 .ipm-ckl-guide__text h3 {
   margin: 24px 0 6px;
   font-size: 17px;
@@ -545,6 +549,16 @@
 
 .ipm-ckl-guide a:hover {
   color: var(--ipm-blue-dark);
+}
+
+.ipm-ckl-guide .ipm-ckl-cta--end {
+  margin-top: 40px;
+}
+
+.ipm-ckl-guide .ipm-ckl-cta--end a,
+.ipm-ckl-guide .ipm-ckl-cta--end a:hover {
+  color: #ffffff;
+  text-decoration: none;
 }
 
 .ipm-ckl-guide__text .ipm-ckl-guide__note {
@@ -600,6 +614,10 @@
   color: var(--ipm-ink);
 }
 
+.ipm-ckl-guide__table--pairs tbody th {
+  width: 42%;
+}
+
 .ipm-ckl__print-footer {
   display: none;
 }
@@ -642,7 +660,8 @@
     padding: 24px 18px;
   }
 
-  #ipm-ckl-cta {
+  #ipm-ckl-cta,
+  .ipm-ckl-cta--end a {
     width: 100%;
   }
 

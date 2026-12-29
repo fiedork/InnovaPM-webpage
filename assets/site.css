@@ -2422,24 +2422,21 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   grid-template-columns: minmax(0, 1fr);
   gap: 48px;
   align-items: start;
-  margin-top: 36px;
 }
 
 .ipm-cm-hero__copy { min-width: 0; }
 
-/* Nagłówek na pełnej szerokości: „Kampanie cross-media” mieści się w jednej linii (bez łamania na łączniku) */
 .ipm-cm-hero__title {
-  margin-top: 22px;
-  font-size: clamp(2.25rem, 1rem + 4vw, 4.5rem);
+  max-width: 7em;
+  margin: 22px 0 28px;
+  font-size: clamp(2.25rem, 1rem + 4vw, 4rem);
   line-height: 1.04;
   color: #ffffff;
   text-wrap: balance;
 }
 
-/* wąski ekran: pierwsza linia nie mieści się w całości, więc łamiemy na spacji, a nie na łączniku w „cross-media” */
-@media (max-width: 519px) {
-  .ipm-cm-hero__title { max-width: 7em; }
-}
+/* EN: „ZPR cross-media” ma się zmieścić w jednym wierszu */
+html[lang="en"] .ipm-cm-hero__title { max-width: 8.6em; font-size: clamp(2rem, .9rem + 3.4vw, 3.6rem); }
 
 .ipm-cm-hero__title span { display: block; color: var(--ipm-sky); }
 
@@ -2496,68 +2493,118 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   background: var(--ipm-sky);
 }
 
-/* Trzy panele kanałów: jedna ramka, wiersze oddzielone linią 1 px */
+/* Kafelki kanałów z logotypami marek ZPR: ustawione pod kątem, duże zaokrąglenia, logotypy bez ramek */
 .ipm-cm-panels {
+  display: grid;
+  gap: 16px;
   min-width: 0;
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid rgba(255, 255, 255, .22);
 }
 
 .ipm-cm-panel {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 22px;
+  min-width: 0;
+  padding: 26px;
+  color: var(--ipm-ink);
+  background: #ffffff;
+  border-radius: 28px;
 }
 
-.ipm-cm-panel + .ipm-cm-panel { border-top: 1px solid rgba(255, 255, 255, .22); }
+.ipm-cm-panel--radio {
+  padding: 10px 10px 26px;
+  color: #ffffff;
+  background: linear-gradient(165deg, var(--ipm-blue) 30%, var(--ipm-blue-dark) 100%);
+}
+
+.ipm-cm-panel--social { background: linear-gradient(150deg, #ffffff 0%, var(--ipm-sky-soft) 60%); }
+
+.ipm-cm-panel--radio > :not(.ipm-cm-logos) { margin-inline: 18px; }
 
 .ipm-cm-panel__top {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  font-size: 12px;
+  gap: 12px;
+  min-height: 24px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.4;
-  letter-spacing: .14em;
-  color: var(--ipm-sky);
+  letter-spacing: .04em;
+  color: var(--ipm-blue);
 }
 
-.ipm-cm-panel__body {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+.ipm-cm-panel--radio .ipm-cm-panel__top { margin-top: 16px; color: #ffffff; }
+
+/* logotypy ZPR w szarości, bezpośrednio na tle kafelka */
+.ipm-cm-panel .ipm-cm-logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin-top: 14px;
 }
+
+.ipm-cm-panel--radio .ipm-cm-logos {
+  margin-top: 16px;
+  padding: 18px 12px 16px;
+  background: #ffffff;
+  border-radius: 20px;
+}
+
+.ipm-cm-panel .ipm-cm-logo {
+  width: auto;
+  height: 76px;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.ipm-cm-panel .ipm-cm-logo img { flex: none; width: 116px; height: 116px; }
+.ipm-cm-panel .ipm-cm-logo[data-logo="vox"] img { width: 76px; height: 76px; }
+.ipm-cm-panel .ipm-cm-logo[data-logo="eskarock"] img { width: 108px; height: 108px; }
+.ipm-cm-panel .ipm-cm-logo[data-logo="murator"] img { width: 136px; height: 136px; }
+.ipm-cm-panel--radio .ipm-cm-logo:first-child { grid-column: 1 / -1; height: 84px; }
+.ipm-cm-panel--radio .ipm-cm-logo:first-child img { width: 196px; height: 196px; }
+.ipm-cm-panel--digital .ipm-cm-logo:last-child { grid-column: 1 / -1; height: 40px; }
+
+.ipm-cm-panel__wave { display: block; width: auto; height: auto; margin-top: 24px; }
+.ipm-cm-panel__wave path { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; }
+.ipm-cm-panel__wave .is-next { stroke: var(--ipm-sky); opacity: .75; }
+
+.ipm-cm-panel__body { margin-top: 18px; }
 
 .ipm-cm-panel__headline {
-  min-width: 0;
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .ipm-cm-panel__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
 }
 
 .ipm-cm-panel__tags span {
-  padding: 6px 10px;
-  font-size: 13px;
+  padding: 7px 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
-  color: rgba(255, 255, 255, .9);
-  border: 1px solid rgba(255, 255, 255, .3);
-  border-radius: var(--ipm-radius);
+  color: #ffffff;
+  background: rgba(2, 6, 23, .28);
+  border-radius: 10px;
 }
 
-.ipm-cm-panel__note {
-  font-size: 14px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, .8);
+.ipm-cm-panel__note { margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 1.5; color: var(--ipm-text); }
+
+.ipm-cm-panel--social .ipm-cm-panel__body {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .ipm-cm-panel__play {
@@ -2565,40 +2612,43 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
-  font-size: 26px;
-  color: var(--ipm-sky);
-  border: 1px solid rgba(255, 255, 255, .3);
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+  color: #ffffff;
+  background: var(--ipm-blue);
+  border-radius: 50%;
+}
+
+@media (min-width: 600px) {
+  .ipm-cm-panels { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 20px 26px; }
+  .ipm-cm-panel { box-shadow: 0 28px 48px -16px rgba(2, 6, 23, .6); }
+  .ipm-cm-panel--radio { grid-row: 1 / span 2; transform: rotate(-3deg); }
+  .ipm-cm-panel--digital,
+  .ipm-cm-panel--social { transform: rotate(3deg); }
 }
 
 @media (min-width: 768px) {
   .ipm-cm-hero { padding-block: 72px 88px; }
   .ipm-cm-hero__lead { font-size: 20px; }
-  .ipm-cm-panel { padding: 26px 28px; }
-  .ipm-cm-panel__headline { font-size: 22px; }
 }
 
 @media (min-width: 1000px) {
-  .ipm-cm-hero { padding-block: 88px 104px; }
+  .ipm-cm-hero { padding-block: 80px 96px; }
 
   .ipm-cm-hero__grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
-    gap: 72px;
-    margin-top: 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 64px;
+    align-items: center;
   }
-
-  .ipm-cm-panel__body { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .ipm-cm-panel__play { width: 56px; height: 56px; }
 }
 
+/* szerokie ekrany: karty wychodzą poza kolumnę treści w prawo */
 @media (min-width: 1200px) {
-  .ipm-cm-panel__body { flex-direction: row; align-items: center; gap: 20px; }
+  .ipm-cm-panels { width: calc(100% + (100vw - 1120px) / 2 - 64px); max-width: 650px; }
 }
 
-/* --- Logotypy marek: białe pola, szarość → kolor tylko na urządzeniach z hoverem --- */
-.ipm-cm-logos { display: flex; gap: 1px; flex: none; }
-
+/* --- Logotypy marek: białe pola (pliki są w odcieniach szarości) --- */
 .ipm-cm-logo {
   display: flex;
   flex: none;
@@ -2617,27 +2667,11 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   object-fit: contain;
 }
 
-@media (hover: hover) {
-  .ipm-cm-brand__logo img,
-  .channel-card .ipm-cm-logo img { filter: grayscale(1); }
-
-  .ipm-cm-brand:hover .ipm-cm-brand__logo img,
-  .ipm-cm-brand:focus-visible .ipm-cm-brand__logo img,
-  .channel-card:hover .ipm-cm-logo img,
-  .channel-card:focus-within .ipm-cm-logo img { filter: none; }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ipm-cm-brand__logo img,
-  .channel-card .ipm-cm-logo img { transition: filter .3s ease; }
-}
-
-/* --- Marki ZPR: siatka z linią 1 px --- */
+/* --- Marki ZPR: osobne kafelki --- */
 .ipm-cm-brands__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--ipm-line);
-  border-left: 1px solid var(--ipm-line);
+  gap: 12px;
 }
 
 .ipm-cm-brand {
@@ -2648,10 +2682,12 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   min-width: 0;
   padding: 24px 8px 20px;
   text-align: center;
-  background: #ffffff;
-  border-right: 1px solid var(--ipm-line);
-  border-bottom: 1px solid var(--ipm-line);
+  background: var(--ipm-mist);
+  border-radius: 20px;
+  transition: background-color .2s ease;
 }
+
+.ipm-cm-brand:hover { background: var(--ipm-sky-soft); }
 
 .ipm-cm-brand:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ipm-cm-brand:focus-visible { outline-offset: -3px; }
@@ -2667,6 +2703,9 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 }
 
 .ipm-cm-brand:hover .ipm-cm-brand__caption { color: var(--ipm-blue); }
+
+.ipm-cm-brands { padding-block: 64px; }
+.ipm-cm-brands .ipm-section-head { margin-bottom: 32px; }
 
 .ipm-cm-brands .brand-owner-note {
   max-width: 900px;
@@ -2707,30 +2746,35 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   min-width: 0;
   padding: 26px 24px 28px;
   background: #ffffff;
-  border: 1px solid var(--ipm-line);
-  border-top: 3px solid var(--ipm-blue);
+  border-radius: 28px;
 }
 
 .ipm-cm-channels .card-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
 .ipm-cm-channels .card-number {
-  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ipm-blue);
+  color: #ffffff;
+  background: var(--ipm-blue);
+  border-radius: 14px;
 }
 
 .ipm-cm-channels .category-label {
   font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
-  letter-spacing: .14em;
+  letter-spacing: .06em;
   text-align: right;
   color: var(--ipm-text);
 }
@@ -2751,24 +2795,24 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   font-weight: 600;
   line-height: 1.3;
   color: var(--ipm-ink);
-  background: var(--ipm-mist);
-  border: 1px solid var(--ipm-line);
-  border-radius: var(--ipm-radius);
+  background: var(--ipm-sky-soft);
+  border-radius: 10px;
 }
 
 .ipm-cm-channels .mini-brands {
   display: flex;
   margin-top: 24px;
-  padding-left: 1px;
+  padding: 6px 8px;
+  background: var(--ipm-mist);
+  border-radius: 16px;
 }
 
 .ipm-cm-channels .mini-brands .ipm-cm-logo {
   flex: 1 1 0;
   width: auto;
-  height: 64px;
-  margin-left: -1px;
-  padding: 6px;
-  border: 1px solid var(--ipm-line);
+  height: 76px;
+  padding: 2px;
+  background: transparent;
 }
 
 .ipm-cm-channels .channel-card > .brand-list {
@@ -2789,9 +2833,9 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 
 /* Pozostałe możliwości: natywny <details> */
 .ipm-cm-more {
-  margin-top: 32px;
+  margin-top: 24px;
   background: #ffffff;
-  border: 1px solid var(--ipm-line);
+  border-radius: 20px;
 }
 
 .ipm-cm-more > summary {
@@ -2863,22 +2907,16 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
   .ipm-cm-channels__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* --- Scenariusze: trzy kafle --- */
-.ipm-cm-scenarios__grid {
+/* --- Scenariusze: wiersze cel | opis | zestaw kanałów --- */
+.ipm-cm-scenario {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 18px;
+  padding: 32px 0 36px;
+  border-top: 1px solid var(--ipm-grey);
 }
 
-.ipm-cm-scenario {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  padding: 30px 26px 32px;
-  background: var(--ipm-mist);
-  border-top: 3px solid var(--ipm-blue);
-}
+.ipm-cm-scenario:last-child { border-bottom: 1px solid var(--ipm-grey); }
 
 .ipm-cm-scenario__index {
   font-size: 13px;
@@ -2890,30 +2928,34 @@ body.has-cookie-banner #mobile-sticky-cta { display: none; }
 }
 
 .ipm-cm-scenario h3 {
-  margin-top: 20px;
+  margin-top: 12px;
   font-size: clamp(1.5rem, 1.1rem + 1vw, 1.875rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.ipm-cm-scenario > p { flex: 1 0 auto; margin-top: 16px; font-size: 16px; line-height: 1.6; }
+.ipm-cm-scenario > p { max-width: 44ch; font-size: 17px; line-height: 1.6; }
 
 .ipm-cm-scenario__mix {
-  width: 100%;
-  margin: 24px 0 22px;
-  padding-top: 20px;
-  font-size: 15px;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
   color: var(--ipm-ink);
-  border-top: 1px solid var(--ipm-grey);
+  background: var(--ipm-sky-soft);
+  border-radius: 14px;
 }
 
-.ipm-cm-scenario__mix b { padding-inline: 2px; font-weight: 800; color: var(--ipm-blue); }
+.ipm-cm-scenario__mix b { padding-inline: 4px; font-weight: 800; color: var(--ipm-blue); }
 
 @media (min-width: 900px) {
-  .ipm-cm-scenarios__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ipm-cm-scenario { padding: 36px 30px 36px; }
+  .ipm-cm-scenario {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 48px;
+    align-items: center;
+    padding: 36px 0;
+  }
 }
 
 /* --- Proces: komponent z strony głównej + przycisk pod krokami --- */

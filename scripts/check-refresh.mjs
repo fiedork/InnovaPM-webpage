@@ -10,6 +10,11 @@ import {
 } from './make-refresh-baseline.mjs';
 
 // Task 7: stat captions on case studies (owner-approved new text)
+// Decyzja właściciela 2026-12-29: bez imienia i nazwiska w leadzie hero (zostaje w FAQ, kontakcie i klauzuli)
+const REMOVED_WORDS = {
+  'cross-media/index.html': ['(Krzysztof', 'Fiedorowicz)'],
+  'cross-media/en/index.html': ['(Krzysztof', 'Fiedorowicz)'],
+};
 const ALLOWED_ADDED_TEXT = [
   '+40%', 'satysfakcji klienta',
   '3 mies.', 'do gotowego MVP',
@@ -127,7 +132,13 @@ for (const page of PAGES) {
   const current = extractPageData(html);
 
   const allowedForPage = page === 'index.html' ? ALLOWED_ADDED_TEXT : [];
-  const { missing, extra } = diffWords(expected.words, current.words, allowedForPage);
+  const expectedWords = [...expected.words];
+  for (const word of REMOVED_WORDS[page] ?? []) {
+    const at = expectedWords.indexOf(word);
+    if (at < 0) errors.push(`${page}: removed word not in baseline: ${word}`);
+    else expectedWords.splice(at, 1);
+  }
+  const { missing, extra } = diffWords(expectedWords, current.words, allowedForPage);
   if (missing.length > 0) {
     errors.push(`${page}: missing words (${missing.length}): ${formatPreview(missing)}`);
   }
