@@ -516,6 +516,10 @@
   margin-top: 0;
 }
 
+.ipm-ckl-guide__text + .ipm-ckl-guide__text {
+  margin-top: 40px;
+}
+
 .ipm-ckl-guide__text h3 {
   margin: 24px 0 6px;
   font-size: 17px;
@@ -598,6 +602,10 @@
   width: 22%;
   font-weight: 700;
   color: var(--ipm-ink);
+}
+
+.ipm-ckl-guide__table--pairs tbody th {
+  width: 42%;
 }
 
 .ipm-ckl__print-footer {
