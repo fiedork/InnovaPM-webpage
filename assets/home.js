@@ -42,6 +42,7 @@
     'hero.trust1': '30-min initial consultation',
     'hero.trust2': 'Real implementation instead of big promises',
     'hero.trust3': 'Capability transfer to your team',
+    'hero.plan_unit': 'Week',
     'hero.card1_title': 'Diagnosis (7 days)',
     'hero.card1_desc': 'priorities and blockers',
     'hero.card2_title': 'Plan (90 days)',
