@@ -551,6 +551,16 @@
   color: var(--ipm-blue-dark);
 }
 
+.ipm-ckl-guide .ipm-ckl-cta--end {
+  margin-top: 40px;
+}
+
+.ipm-ckl-guide .ipm-ckl-cta--end a,
+.ipm-ckl-guide .ipm-ckl-cta--end a:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
 .ipm-ckl-guide__text .ipm-ckl-guide__note {
   padding: 10px 14px;
   margin-bottom: 14px;
@@ -650,7 +660,8 @@
     padding: 24px 18px;
   }
 
-  #ipm-ckl-cta {
+  #ipm-ckl-cta,
+  .ipm-ckl-cta--end a {
     width: 100%;
   }
 
