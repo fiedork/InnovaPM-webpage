@@ -225,7 +225,7 @@
   <script src="./assets/analytics.js?v=20261222"></script>
 
   <!-- Stylesheet and scroll-reveal enhancement -->
-  <link rel="stylesheet" href="./assets/site.css?v=20261230" />
+  <link rel="stylesheet" href="./assets/site.css?v=20261231" />
   <script src="./assets/reveal.js" defer></script>
 </head>
 <body class="ipm-body">
@@ -310,21 +310,56 @@
             <span data-i18n="hero.h1_1">Doradztwo strategiczne, technologia i wdrożenia AI dla MŚP</span>
             <span class="ipm-hero__accent" data-i18n="hero.h1_2">Od diagnozy do planu działań na 90 dni.</span>
           </h1>
-          <p class="ipm-hero__lead" data-i18n="hero.lead">
-            Chaos projektowy, dług technologiczny czy presja na AI bez wyników? Pomagam uporządkować priorytety i wdrożenia — od bezpłatnej 30-minutowej konsultacji wstępnej i 7-dniowej diagnozy do 90-dniowej mapy działań z mierzalnymi KPI.
-          </p>
-          <div class="ipm-hero__actions">
-            <a href="#kontakt" data-cta-location="hero" class="ipm-btn ipm-btn--primary cta-primary">
-              <span data-i18n="hero.cta_primary">Umów bezpłatną konsultację 30 min</span>
-              <svg class="ipm-btn__arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </a>
-            <a href="#wdrozenia" class="ipm-btn ipm-btn--outline-on-dark" data-i18n="hero.cta_secondary">Zobacz przykłady wdrożeń</a>
+          <div class="ipm-hero__grid">
+            <div class="ipm-hero__copy">
+              <p class="ipm-hero__lead" data-i18n="hero.lead">
+                Chaos projektowy, dług technologiczny czy presja na AI bez wyników? Pomagam uporządkować priorytety i wdrożenia — od bezpłatnej 30-minutowej konsultacji wstępnej i 7-dniowej diagnozy do 90-dniowej mapy działań z mierzalnymi KPI.
+              </p>
+              <div class="ipm-hero__actions">
+                <a href="#kontakt" data-cta-location="hero" class="ipm-btn ipm-btn--primary cta-primary">
+                  <span data-i18n="hero.cta_primary">Umów bezpłatną konsultację 30 min</span>
+                  <svg class="ipm-btn__arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+                <a href="#wdrozenia" class="ipm-btn ipm-btn--outline-on-dark" data-i18n="hero.cta_secondary">Zobacz przykłady wdrożeń</a>
+              </div>
+              <ul class="ipm-hero__trust">
+                <li data-i18n="hero.trust1">Konsultacja wstępna 30 min</li>
+                <li data-i18n="hero.trust2">Realne wdrożenie zamiast wielkich obietnic</li>
+                <li data-i18n="hero.trust3">Transfer kompetencji do zespołu</li>
+              </ul>
+            </div>
+
+            <!-- Harmonogram: 13 tygodni (90 dni); numery tygodni i paski rysuje CSS -->
+            <div class="ipm-plan">
+              <div class="ipm-plan__axis" aria-hidden="true">
+                <span class="ipm-plan__unit" data-i18n="hero.plan_unit">Tydzień</span>
+                <span class="ipm-plan__weeks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+              </div>
+              <ol class="ipm-plan__rows">
+                <li class="ipm-plan__row">
+                  <div>
+                    <p class="ipm-plan__title" data-i18n="hero.card1_title">Diagnoza (7 dni)</p>
+                    <p class="ipm-plan__desc" data-i18n="hero.card1_desc">priorytety i blokery</p>
+                  </div>
+                  <span class="ipm-plan__track" aria-hidden="true"><span class="ipm-plan__bar"></span></span>
+                </li>
+                <li class="ipm-plan__row">
+                  <div>
+                    <p class="ipm-plan__title" data-i18n="hero.card2_title">Plan (90 dni)</p>
+                    <p class="ipm-plan__desc" data-i18n="hero.card2_desc">mapa działań i KPI</p>
+                  </div>
+                  <span class="ipm-plan__track" aria-hidden="true"><span class="ipm-plan__bar"></span></span>
+                </li>
+                <li class="ipm-plan__row">
+                  <div>
+                    <p class="ipm-plan__title" data-i18n="hero.card3_title">Pilot (4–8 tyg.)</p>
+                    <p class="ipm-plan__desc" data-i18n="hero.card3_desc">wdrożenie, nie raport</p>
+                  </div>
+                  <span class="ipm-plan__track" aria-hidden="true"><span class="ipm-plan__bar"></span></span>
+                </li>
+              </ol>
+            </div>
           </div>
-          <ul class="ipm-hero__trust">
-            <li data-i18n="hero.trust1">Konsultacja wstępna 30 min</li>
-            <li data-i18n="hero.trust2">Realne wdrożenie zamiast wielkich obietnic</li>
-            <li data-i18n="hero.trust3">Transfer kompetencji do zespołu</li>
-          </ul>
 
           <div class="ipm-stats">
             <div class="ipm-stats__item">
@@ -346,26 +381,6 @@
           </div>
         </div>
       </section>
-
-      <!-- PAS TRZECH KROKÓW -->
-      <div class="ipm-steps-band">
-        <div class="ipm-container">
-          <ol class="ipm-steps">
-            <li class="ipm-steps__item">
-              <p class="ipm-steps__title" data-i18n="hero.card1_title">Diagnoza (7 dni)</p>
-              <p class="ipm-steps__desc" data-i18n="hero.card1_desc">priorytety i blokery</p>
-            </li>
-            <li class="ipm-steps__item">
-              <p class="ipm-steps__title" data-i18n="hero.card2_title">Plan (90 dni)</p>
-              <p class="ipm-steps__desc" data-i18n="hero.card2_desc">mapa działań i KPI</p>
-            </li>
-            <li class="ipm-steps__item">
-              <p class="ipm-steps__title" data-i18n="hero.card3_title">Pilot (4–8 tyg.)</p>
-              <p class="ipm-steps__desc" data-i18n="hero.card3_desc">wdrożenie, nie raport</p>
-            </li>
-          </ol>
-        </div>
-      </div>
 
 <!-- DLA KOGO -->
       <section id="dla-kogo" class="ipm-section ipm-section--light">
@@ -646,12 +661,12 @@
           <p class="ipm-cases-note ipm-reveal" data-i18n="cases.disclaimer">Opisy pokazują zakres prac i wyniki poszczególnych wdrożeń. Dane identyfikujące klientów, daty realizacji i pełne metody pomiaru nie są podane w opisach.</p>
 
           <div class="ipm-cases">
-            <article class="ipm-case ipm-case--featured ipm-reveal">
+            <article class="ipm-case ipm-reveal">
               <div class="ipm-case__media ipm-on-dark">
                 <img
                   src="./assets/photos/case-oze-960.webp"
                   srcset="./assets/photos/case-oze-480.webp 480w, ./assets/photos/case-oze-960.webp 960w"
-                  sizes="(min-width: 1240px) 600px, (min-width: 900px) calc((100vw - 80px) * .535), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
+                  sizes="(min-width: 1000px) 340px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
                   alt="Farma fotowoltaiczna: rzędy paneli słonecznych na otwartym terenie"
                   width="960"
                   height="640"
@@ -691,7 +706,7 @@
                 <img
                   src="./assets/photos/case-support-960.webp"
                   srcset="./assets/photos/case-support-480.webp 480w, ./assets/photos/case-support-960.webp 960w"
-                  sizes="(min-width: 1240px) 540px, (min-width: 900px) calc(50vw - 60px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
+                  sizes="(min-width: 1000px) 340px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
                   alt="Technicy serwisujący maszynę w hali produkcyjnej"
                   width="960"
                   height="640"
@@ -732,7 +747,7 @@
                 <img
                   src="./assets/photos/case-saas-960.webp"
                   srcset="./assets/photos/case-saas-480.webp 480w, ./assets/photos/case-saas-960.webp 960w"
-                  sizes="(min-width: 1240px) 540px, (min-width: 900px) calc(50vw - 60px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
+                  sizes="(min-width: 1000px) 340px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
                   alt="Zespół przy biurkach z monitorami w otwartym biurze"
                   width="960"
                   height="640"
@@ -1088,6 +1103,6 @@
   </aside>
 
   <!-- Cookie banner visibility and consent are handled once, by assets/analytics.js -->
-  <script src="./assets/home.js?v=20261226"></script>
+  <script src="./assets/home.js?v=20261229"></script>
 </body>
 </html>

@@ -64,7 +64,7 @@ for (const pattern of [
   /<meta\s+name="twitter:card"/,
   /<script\s+type="application\/ld\+json">/,
   /<script\s+src="\.\/assets\/analytics\.js(?:\?v=\d+)?"><\/script>/,
-  /<script\s+src="\.\/assets\/home\.js\?v=20261226"><\/script>/,
+  /<script\s+src="\.\/assets\/home\.js\?v=20261229"><\/script>/,
   /<link\s+rel="stylesheet"\s+href="\.\/assets\/site\.css\?v=\d{8}"/,
 ]) {
   if (!pattern.test(html)) errors.push(`missing index requirement: ${pattern}`);

@@ -122,3 +122,10 @@ Kolejność i treść jak dziś. Język wizualny wg makiety.
 - Szczegółowy układ sekcji nieobecnych w makiecie (Dla kogo, Jak działamy, Współpraca, FAQ, Know-how, Kontakt, stopka) — w języku kierunku A, zgodnie z briefem powyżej.
 - Wybór konkretnych zdjęć w ramach kryteriów (z akceptacją właściciela).
 - Struktura plików CSS/JS w ramach decyzji „jeden wspólny arkusz”.
+
+## Aktualizacja 2026-12-29: elementy wariantu A „Portfel”
+
+Decyzja właściciela: do obecnego wyglądu przeniesiono dwa elementy makiety „Portfel”.
+
+- **Hero**: trzy kroki (`hero.card1–3_*`) są harmonogramem na 13 tygodni w hero i zastępują biały pas pod hero. Pasek pilota: 4 tygodnie pełnym kolorem, do 8 jaśniejszym. Jedyny nowy tekst: `hero.plan_unit` („Tydzień” / „Week”).
+- **Wdrożenia**: każde wdrożenie to wiersz raportu ze zdjęciem i wynikiem oraz kolumnami „Przed” i „Po”; zastępuje układ 1 duży + 2 mniejsze kafle.
