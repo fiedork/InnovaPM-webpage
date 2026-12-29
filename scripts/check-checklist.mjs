@@ -377,7 +377,7 @@ for (const f of [
   'cross-media/en/index.html',
   'know-how/checklista-agent-ai/index.html',
 ]) {
-  ok(read(f).includes('site.css?v=20261226'), `${f}: references site.css?v=20261226`);
+  ok(read(f).includes('site.css?v=20261230'), `${f}: references site.css?v=20261230`);
 }
 
 // --- SEO/GEO etap 1: metadane, JSON-LD, sekcja objaśnień, grafika OG ---
