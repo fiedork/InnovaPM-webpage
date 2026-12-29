@@ -32,8 +32,6 @@ const ALLOWED_ADDED_TEXT = [
   'Szkolenia z AI i PM, interim management',
   'Sprawdź, czy proces jest gotowy na agenta AI',
   'Oceń podobny proces w swojej firmie',
-  // Harmonogram w hero (wariant A „Portfel”, wybór właściciela 2026-12-29)
-  'Tydzień',
 ];
 const ALLOWED_NEW_I18N_KEYS = [
   'cases.c1_stat_val', 'cases.c1_stat_lbl',
@@ -43,7 +41,6 @@ const ALLOWED_NEW_I18N_KEYS = [
   'nav.checklist',
   'services.s1_sub', 'services.s2_sub', 'services.s3_sub', 'services.s4_sub',
   'services.s2_link', 'cases.c1_link',
-  'hero.plan_unit',
 ];
 const EXACT_COPY = {
   'cases.c1_stat_val': { pl: '+40%', en: '+40%' },
@@ -57,7 +54,6 @@ const EXACT_COPY = {
   'services.s3_sub': { pl: 'Dotacje na innowacje i ulga B+R', en: 'Innovation grants and R&D tax relief' },
   'services.s4_sub': { pl: 'Szkolenia z AI i PM, interim management', en: 'AI and PM training, interim management' },
   'services.s2_link': { pl: 'Sprawdź, czy proces jest gotowy na agenta AI', en: 'Check if your process is ready for an AI agent (in Polish)' },
-  'hero.plan_unit': { pl: 'Tydzień', en: 'Week' },
   'cases.c1_link': { pl: 'Oceń podobny proces w swojej firmie', en: 'Assess a similar process in your company (in Polish)' },
 };
 
